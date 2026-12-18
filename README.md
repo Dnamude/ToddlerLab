@@ -1864,6 +1864,563 @@
   transform: translateY(-2px);
 }
 
+/* ==========================================================================
+   ToddlerLab: Fan Factory Module Styles
+   Scoped strictly to #view-fan & .menu-card[data-view="fan"]
+   ========================================================================== */
+.menu-card[data-view="fan"] {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #ecfeff 65%, #cffafe 100%);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+}
+
+.menu-card[data-view="fan"]:hover {
+  transform: translateY(-2px);
+}
+
+#view-fan button:focus-visible,
+#view-fan input:focus-visible,
+#view-fan select:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+#view-fan #fan-stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#view-fan #fan-stage-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+
+#view-fan #fan-stage-canvas:active {
+  cursor: grabbing;
+}
+
+#view-fan .fan-hud-top {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 12;
+  gap: 0.45rem;
+}
+
+#view-fan .fan-hud-top > * {
+  pointer-events: auto;
+}
+
+#view-fan #fan-order-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 3px solid #38bdf8;
+  border-radius: 1.25rem;
+  padding: 0.3rem 0.6rem;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.18);
+  max-width: 480px;
+  flex: 0 1 480px;
+}
+
+#view-fan #fan-order-bar.hidden {
+  display: none !important;
+}
+
+#view-fan .fan-hud-icon-btn {
+  background: #e0f2fe;
+  border: 2px solid #7dd3fc;
+  border-radius: 9999px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-order-text {
+  font-weight: 900;
+  color: #0369a1;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#view-fan .fan-order-checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
+}
+
+#view-fan .fan-star-pill {
+  background: #fef08a;
+  border: 2px solid #facc15;
+  color: #854d0e;
+  font-weight: 900;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+}
+
+#view-fan #fan-count-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 3px solid #38bdf8;
+  padding: 0.25rem 0.5rem 0.25rem 0.9rem;
+  border-radius: 9999px;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.15);
+}
+
+#view-fan #fan-count-pill {
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #0369a1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+#view-fan #fan-count-number {
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #0284c7;
+}
+
+#view-fan .fan-count-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  border: none;
+  font-weight: 900;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  box-shadow: 0 3px 10px rgba(14, 165, 233, 0.32);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+#view-fan .fan-count-btn.active {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+#view-fan #fan-speed-bar {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 2px solid #bae6fd;
+  padding: 0.3rem 0.55rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.14);
+  z-index: 15;
+  max-width: calc(100% - 1rem);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#view-fan .fan-speed-btn {
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  font-weight: 900;
+  font-size: 0.8125rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 9999px;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-speed-btn.active {
+  background: #0ea5e9;
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.32);
+}
+
+#view-fan .fan-mini-toggle {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 9999px;
+  color: #334155;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-mini-toggle[aria-pressed="true"] {
+  background: #fef08a;
+  border-color: #eab308;
+  color: #713f12;
+}
+
+#view-fan #fan-dock {
+  background: #ffffff;
+  border-top: 3px solid #bae6fd;
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow: 0 -8px 24px rgba(14, 165, 233, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.75rem;
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.4rem;
+}
+
+#view-fan .fan-tab-btn {
+  flex: 1 1 0;
+  min-width: 82px;
+  background: #f0fdf4;
+  border: 2.5px solid #bbf7d0;
+  color: #166534;
+  font-weight: 900;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+
+#view-fan .fan-tab-btn:nth-child(2) {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+#view-fan .fan-tab-btn:nth-child(3) {
+  background: #fdf4ff;
+  border-color: #f5d0fe;
+  color: #86198f;
+}
+
+#view-fan .fan-tab-btn:nth-child(4) {
+  background: #fffbeb;
+  border-color: #fef08a;
+  color: #78350f;
+}
+
+#view-fan .fan-tab-btn.active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-width: 3px;
+}
+
+#view-fan .fan-tab-btn:nth-child(1).active { border-color: #15803d; background: #dcfce7; }
+#view-fan .fan-tab-btn:nth-child(2).active { border-color: #1d4ed8; background: #dbeafe; }
+#view-fan .fan-tab-btn:nth-child(3).active { border-color: #a21caf; background: #fae8ff; }
+#view-fan .fan-tab-btn:nth-child(4).active { border-color: #b45309; background: #fef3c7; }
+
+#view-fan .fan-badge-count {
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 0.08rem 0.35rem;
+  border-radius: 9999px;
+  min-width: 18px;
+  text-align: center;
+}
+
+#view-fan .fan-panels {
+  padding-top: 0.25rem;
+}
+
+#view-fan .fan-panels > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+#view-fan .fan-panels > div.hidden {
+  display: none !important;
+}
+
+#view-fan .fan-blade-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#view-fan .fan-stepper-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: #e0f2fe;
+  border: 2.5px solid #38bdf8;
+  color: #0369a1;
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#view-fan #fan-blade-display {
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: #0369a1;
+  min-width: 26px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-scroll-tray {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.15rem 0.1rem;
+  scroll-snap-type: x proximity;
+  align-items: center;
+}
+
+#view-fan .fan-preset-chip,
+#view-fan .fan-shape-chip,
+#view-fan .fan-style-chip {
+  flex-shrink: 0;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: #334155;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  scroll-snap-align: start;
+  white-space: nowrap;
+}
+
+#view-fan .fan-preset-chip {
+  min-width: 38px;
+  padding: 0.4rem 0.55rem;
+}
+
+#view-fan .fan-preset-chip.active,
+#view-fan .fan-shape-chip.active,
+#view-fan .fan-style-chip.active {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.16);
+}
+
+#view-fan .fan-color-target-btn {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 9999px;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-color-target-btn.active {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1e40af;
+}
+
+#view-fan .fan-rainbow-btn {
+  background: linear-gradient(135deg, #f43f5e, #fbbf24, #22c55e, #38bdf8, #a855f7);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  font-weight: 900;
+  font-size: 0.78rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+#view-fan .fan-swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+#view-fan .fan-swatch:hover,
+#view-fan .fan-swatch.active {
+  transform: scale(1.14);
+  border-color: #0f172a;
+}
+
+#view-fan .fan-style-opt-row {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#view-fan .fan-style-opt-btn {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  color: #334155;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-style-opt-btn.active {
+  background: #fae8ff;
+  border-color: #a21caf;
+  color: #701a75;
+}
+
+#view-fan .fan-sticker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#view-fan .fan-sticker-tip {
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+#view-fan .fan-sticker-act-btn {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  color: #475569;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#view-fan .fan-sticker-item {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 0.9rem;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: grab;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  scroll-snap-align: start;
+}
+
+#view-fan .fan-sticker-item:active {
+  cursor: grabbing;
+}
+
+@media (pointer: coarse) {
+  #view-fan .fan-tab-btn,
+  #view-fan .fan-speed-btn,
+  #view-fan .fan-mini-toggle,
+  #view-fan .fan-stepper-btn,
+  #view-fan .fan-preset-chip,
+  #view-fan .fan-shape-chip,
+  #view-fan .fan-style-chip,
+  #view-fan .fan-color-target-btn,
+  #view-fan .fan-swatch,
+  #view-fan .fan-style-opt-btn,
+  #view-fan .fan-sticker-act-btn,
+  #view-fan .fan-sticker-item,
+  #view-fan .fan-count-btn,
+  #view-fan .fan-hud-icon-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-fan *,
+  .menu-card[data-view="fan"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
     </style>
 </head>
 <body>
@@ -1983,6 +2540,29 @@
                     </div>
                     <span class="menu-title">Number Blocks</span>
                     <span class="menu-sub">Stack, Add &amp; Split!</span>
+                </div>
+
+                <div data-view="fan" class="menu-card border-b-8 border-cyan-400 squish-btn">
+                    <span class="absolute top-2.5 right-3 bg-cyan-100 text-cyan-800 text-xs font-black px-2 py-0.5 rounded-full">New!</span>
+                    <div class="menu-icon">
+                        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="28" cy="26" r="22" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+                            <path d="M25.5 34H30.5V46H25.5V34Z" fill="#64748b"/>
+                            <rect x="17" y="45" width="22" height="6" rx="3" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.6"/>
+                            <g transform="translate(28,25)">
+                                <path d="M0 0C3 -10 10 -15 15 -14C19 -13 20 -8 16 -3C12 2 5 3 0 0Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+                                <path d="M0 0C10 3 15 10 14 15C13 19 8 20 3 16C-2 12 -3 5 0 0Z" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/>
+                                <path d="M0 0C-3 10 -10 15 -15 14C-19 13 -20 8 -16 3C-12 -2 -5 -3 0 0Z" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+                                <path d="M0 0C-10 -3 -15 -10 -14 -15C-13 -19 -8 -20 -3 -16C2 -12 3 -5 0 0Z" fill="#22c55e" stroke="#166534" stroke-width="1.2"/>
+                                <circle cx="0" cy="0" r="6.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.8"/>
+                                <circle cx="-2" cy="-1.2" r="1.2" fill="#1e293b"/>
+                                <circle cx="2" cy="-1.2" r="1.2" fill="#1e293b"/>
+                                <path d="M-2 1.8C-0.8 3.2 0.8 3.2 2 1.8" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="menu-title">Fan Factory</span>
+                    <span class="menu-sub">Count, Color &amp; Spin!</span>
                 </div>
 
                 <div data-view="quiz" class="menu-card border-b-8 border-amber-400 squish-btn">
@@ -2533,7 +3113,125 @@
         </div>
     </div>
 
-    <!-- VOICE & AUDIO SETTINGS MODAL (Main Settings + 12 Per-Game Submenus) -->
+    <!-- VIEW: FAN FACTORY -->
+    <div id="view-fan" class="view-section bg-cyan-50">
+        <div class="top-bar">
+            <button data-action="home" class="home-btn squish-btn"><span>🏠</span><span>Home</span></button>
+            <div class="mode-switch">
+                <button id="fan-mode-build" type="button" class="mode-pill active">🛠️ Build Fan</button>
+                <button id="fan-mode-orders" type="button" class="mode-pill">⭐ Fan Orders</button>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button class="options-quick-btn bg-white hover:bg-slate-100 text-slate-700 font-black px-2.5 py-1.5 rounded-full shadow-sm border-2 border-slate-200 squish-btn text-sm" title="Options &amp; Settings" aria-label="Options and Settings">⚙️</button>
+                <div class="audio-vis-pill" title="Audio Activity"><span class="vis-bar bar-1"></span><span class="vis-bar bar-2"></span><span class="vis-bar bar-3"></span><span class="vis-bar bar-4"></span></div>
+            </div>
+        </div>
+
+        <div id="fan-stage-wrap">
+            <canvas id="fan-stage-canvas" role="img" aria-label="Interactive custom fan workshop canvas"></canvas>
+            <div id="fan-live-status" class="sr-only" aria-live="polite"></div>
+
+            <div class="fan-hud-top">
+                <div id="fan-order-bar" class="hidden">
+                    <button id="fan-order-speak-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Hear order prompt" title="Hear Order">🔊</button>
+                    <div class="flex-1 min-w-0 flex flex-col items-center">
+                        <div id="fan-order-text" class="fan-order-text">Build a fan with 4 blades!</div>
+                        <div id="fan-order-checks" class="fan-order-checks"></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <span id="fan-order-stars" class="fan-star-pill">⭐ 0</span>
+                        <button id="fan-order-next-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Next order" title="Next Order">⏭️</button>
+                    </div>
+                </div>
+
+                <div id="fan-count-row">
+                    <div id="fan-count-pill" title="Tap to count blades!">
+                        <span id="fan-count-number">3</span>
+                        <span id="fan-count-label">Blades</span>
+                    </div>
+                    <button id="fan-count-btn" type="button" class="fan-count-btn squish-btn">
+                        <span>🔢</span><span>Count!</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="fan-speed-bar" role="group" aria-label="Fan Speed and Wind Controls">
+                <button type="button" class="fan-speed-btn active squish-btn" data-speed="0" aria-pressed="true">⏹️ Off</button>
+                <button type="button" class="fan-speed-btn squish-btn" data-speed="1" aria-pressed="false">🍃 1</button>
+                <button type="button" class="fan-speed-btn squish-btn" data-speed="2" aria-pressed="false">💨 2</button>
+                <button type="button" class="fan-speed-btn squish-btn" data-speed="3" aria-pressed="false">🌪️ 3</button>
+                <div class="w-px h-5 bg-slate-300 mx-0.5 flex-shrink-0"></div>
+                <button id="fan-oscillate-btn" type="button" class="fan-mini-toggle squish-btn" aria-pressed="false" title="Oscillate Side to Side">↔️ Sway</button>
+                <button id="fan-cage-btn" type="button" class="fan-mini-toggle squish-btn" aria-pressed="false" title="Toggle Safety Cage">🕸️ Cage</button>
+            </div>
+        </div>
+
+        <div id="fan-dock" aria-label="Fan Design Controls">
+            <div class="fan-tabs" role="tablist">
+                <button type="button" class="fan-tab-btn active squish-btn" data-tab="blades" role="tab" aria-selected="true" aria-controls="fan-panel-blades">🌀 Blades</button>
+                <button type="button" class="fan-tab-btn squish-btn" data-tab="colors" role="tab" aria-selected="false" aria-controls="fan-panel-colors">🎨 Colors</button>
+                <button type="button" class="fan-tab-btn squish-btn" data-tab="style" role="tab" aria-selected="false" aria-controls="fan-panel-style">🏗️ Style</button>
+                <button type="button" class="fan-tab-btn squish-btn" data-tab="stickers" role="tab" aria-selected="false" aria-controls="fan-panel-stickers">⭐ Stickers <span id="fan-sticker-count-badge" class="fan-badge-count">0</span></button>
+            </div>
+
+            <div class="fan-panels">
+                <div id="fan-panel-blades" role="tabpanel">
+                    <div class="fan-blade-controls">
+                        <button id="fan-blade-minus" type="button" class="fan-stepper-btn squish-btn" aria-label="Remove one blade">−</button>
+                        <span id="fan-blade-display">3</span>
+                        <button id="fan-blade-plus" type="button" class="fan-stepper-btn squish-btn" aria-label="Add one blade">+</button>
+                        <div class="flex-1 min-w-0 overflow-x-auto">
+                            <div id="fan-blade-presets" class="fan-scroll-tray"></div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <div id="fan-blade-shapes" class="fan-scroll-tray"></div>
+                    </div>
+                </div>
+
+                <div id="fan-panel-colors" class="hidden" role="tabpanel">
+                    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                        <div id="fan-color-targets" class="flex gap-1.5 flex-shrink-0">
+                            <button type="button" class="fan-color-target-btn active squish-btn" data-target="all">All Blades</button>
+                            <button type="button" class="fan-color-target-btn squish-btn" data-target="each">Tap Blade</button>
+                            <button type="button" class="fan-color-target-btn squish-btn" data-target="body">Stand</button>
+                            <button type="button" class="fan-color-target-btn squish-btn" data-target="hub">Center</button>
+                        </div>
+                        <button id="fan-rainbow-btn" type="button" class="fan-rainbow-btn squish-btn">🌈 Rainbow!</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <div id="fan-color-swatches" class="fan-scroll-tray"></div>
+                    </div>
+                </div>
+
+                <div id="fan-panel-style" class="hidden" role="tabpanel">
+                    <div class="overflow-x-auto">
+                        <div id="fan-style-grid" class="fan-scroll-tray"></div>
+                    </div>
+                    <div class="fan-style-opt-row">
+                        <button id="fan-style-cage-toggle" type="button" class="fan-style-opt-btn squish-btn">🕸️ Cage: Off</button>
+                        <button id="fan-style-osc-toggle" type="button" class="fan-style-opt-btn squish-btn">↔️ Sway: Off</button>
+                        <button id="fan-style-dir-toggle" type="button" class="fan-style-opt-btn squish-btn">🔁 Spin: Right</button>
+                    </div>
+                </div>
+
+                <div id="fan-panel-stickers" class="hidden" role="tabpanel">
+                    <div class="fan-sticker-header">
+                        <span class="fan-sticker-tip">Tap or drag a sticker onto your fan!</span>
+                        <div class="flex gap-1.5 flex-shrink-0">
+                            <button id="fan-sticker-undo-btn" type="button" class="fan-sticker-act-btn squish-btn">↩️ Undo</button>
+                            <button id="fan-sticker-clear-btn" type="button" class="fan-sticker-act-btn squish-btn">🧹 Clear</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <div id="fan-sticker-tray" class="fan-scroll-tray"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOICE & AUDIO SETTINGS MODAL (Main Settings + 13 Per-Game Submenus) -->
     <div id="voice-settings-modal" class="fixed top-0 left-0 right-0 z-50 hidden flex items-center justify-center bg-slate-900/65">
         <div id="voice-settings-card" class="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl border-4 border-indigo-200 flex flex-col gap-3 max-h-full overflow-hidden">
             <div class="flex items-center justify-between border-b pb-3 flex-shrink-0 gap-2">
@@ -2679,6 +3377,16 @@
                                 <div class="min-w-0">
                                     <div class="text-xs font-black text-slate-800 truncate">Solar System</div>
                                     <div id="submenu-summary-solar" class="text-[10px] font-bold text-slate-500 truncate">Photo • 14 • 1x</div>
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 font-black text-base leading-none flex-shrink-0">›</span>
+                        </button>
+                        <button type="button" data-open-submenu="fan" class="game-submenu-trigger min-w-0 p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/70 border-2 border-slate-200 hover:border-indigo-300 text-left flex items-center justify-between gap-1.5 squish-btn transition-colors">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-xl leading-none flex-shrink-0">🌀</span>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-black text-slate-800 truncate">Fan Factory</div>
+                                    <div id="submenu-summary-fan" class="text-[10px] font-bold text-slate-500 truncate">1–10 Blades • Numbers On</div>
                                 </div>
                             </div>
                             <span class="text-indigo-500 font-black text-base leading-none flex-shrink-0">›</span>
@@ -2939,6 +3647,7 @@
                         <option value="things">🚒 Vehicles &amp; Things</option>
                         <option value="opposites">🐘 Opposites</option>
                         <option value="solar">🪐 Solar System</option>
+                        <option value="fan">🌀 Fan Factory</option>
                     </select>
                 </div>
 
@@ -3606,6 +4315,55 @@
                             <div class="text-[11px] font-bold text-slate-500 leading-tight">Display planet fun facts below the stage</div>
                         </div>
                         <input id="opt-solar-fact-banner" type="checkbox">
+                        <div class="toggle-slider"></div>
+                    </label>
+                </div>
+
+                <!-- 13. FAN FACTORY SUBMENU -->
+                <div data-game-submenu="fan" class="game-submenu-panel hidden flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 rounded-2xl border border-slate-200/80">
+                        <div class="flex flex-col min-w-0">
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🎮</span><span>Starting Mode</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Open in Build Fan or Fan Orders challenge mode</div>
+                        </div>
+                        <select id="opt-fan-default-mode" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[148px] sm:max-w-none truncate">
+                            <option value="build">Build Fan (Default)</option>
+                            <option value="orders">Fan Orders</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 rounded-2xl border border-slate-200/80">
+                        <div class="flex flex-col min-w-0">
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🔢</span><span>Maximum Fan Blades</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Highest blade count available in the counter</div>
+                        </div>
+                        <select id="opt-fan-max-blades" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[148px] sm:max-w-none truncate">
+                            <option value="6">Up to 6 Blades</option>
+                            <option value="8">Up to 8 Blades</option>
+                            <option value="10">Up to 10 Blades (Default)</option>
+                        </select>
+                    </div>
+                    <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
+                        <div class="flex flex-col pr-2 min-w-0">
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🏷️</span><span>Show Blade Numbers (1, 2, 3…)</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Display upright counting badges on each blade</div>
+                        </div>
+                        <input id="opt-fan-blade-numbers" type="checkbox">
+                        <div class="toggle-slider"></div>
+                    </label>
+                    <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
+                        <div class="flex flex-col pr-2 min-w-0">
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🌬️</span><span>Gentle Fan Breeze Sound</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Play soft breeze and hum audio while blades spin</div>
+                        </div>
+                        <input id="opt-fan-sound-hum" type="checkbox">
+                        <div class="toggle-slider"></div>
+                    </label>
+                    <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
+                        <div class="flex flex-col pr-2 min-w-0">
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🫧</span><span>Wind Ribbons &amp; Floating Bubbles</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Animate wind streams and bubbles when spinning</div>
+                        </div>
+                        <input id="opt-fan-wind-effects" type="checkbox">
                         <div class="toggle-slider"></div>
                     </label>
                 </div>
@@ -5023,6 +5781,8 @@ const geminiTTS = {
                 GAMES.solar.slice(0, 4).forEach(s => phrases.push(s.speech));
             } else if (viewName === 'blocks' && window.NumberBlocks && window.NumberBlocks.Data && window.NumberBlocks.Data.getWarmupPhrases) {
                 (window.NumberBlocks.Data.getWarmupPhrases() || []).slice(0, 6).forEach(p => phrases.push(p));
+            } else if (viewName === 'fan' && window.FanWorkshop && window.FanWorkshop.Data && Array.isArray(window.FanWorkshop.Data.WARMUP_PHRASES)) {
+                window.FanWorkshop.Data.WARMUP_PHRASES.slice(0, 6).forEach(p => phrases.push(p));
             } else if (viewName === 'quiz' && typeof quizGame !== 'undefined' && quizGame.getPool) {
                 quizGame.getPool().slice(0, 8).forEach(q => phrases.push(q.prompt));
             }
@@ -6819,6 +7579,13 @@ const DEFAULT_SETTINGS = {
     showSolarCredits: false,  // Display NASA telescope & mission source badge on Solar System photos
     solarShowFactBanner: true,
 
+    // 13. Fan Factory ('fan')
+    fanDefaultMode: 'build',   // 'build' | 'orders'
+    fanMaxBlades: 10,          // 6 | 8 | 10
+    fanShowBladeNumbers: true, // Display upright 1..N counting badges on blades
+    fanSoundHum: true,         // Gentle breeze & hum audio while fan spins
+    fanWindEffects: true,      // Animated wind ribbons & floating bubbles
+
     _nbV2Upgraded: true,
     _submenusV1Upgraded: true
 };
@@ -6835,7 +7602,8 @@ const GAME_SETTINGS_KEYS = {
     fruits: ['fruitsBites', 'fruitsSet', 'fruitsBiteSpeech', 'fruitsCrumbs'],
     things: ['thingsSet', 'thingsAudioMode', 'thingsStageTap', 'thingsShowSoundPill'],
     opposites: ['oppositesSet', 'oppositesTapMode', 'oppositesDynamicScale', 'oppositesShowTitle'],
-    solar: ['solarDefaultMode', 'solarSet', 'solarOrbitSpeed', 'solarAutoSpin', 'showSolarCredits', 'solarShowFactBanner']
+    solar: ['solarDefaultMode', 'solarSet', 'solarOrbitSpeed', 'solarAutoSpin', 'showSolarCredits', 'solarShowFactBanner'],
+    fan: ['fanDefaultMode', 'fanMaxBlades', 'fanShowBladeNumbers', 'fanSoundHum', 'fanWindEffects']
 };
 
 const GAME_OPEN_TITLES = {
@@ -6850,7 +7618,8 @@ const GAME_OPEN_TITLES = {
     things: 'Vehicles and Things!',
     opposites: 'Opposites!',
     solar: 'Solar System!',
-    blocks: 'Number Blocks!'
+    blocks: 'Number Blocks!',
+    fan: 'Fan Factory!'
 };
 
 const app = {
@@ -6959,6 +7728,12 @@ const app = {
         if (window.NumberBlocks && window.NumberBlocks.Audio && typeof window.NumberBlocks.Audio.syncMasterGain === 'function') {
             window.NumberBlocks.Audio.syncMasterGain();
         }
+        if (window.FanWorkshop && window.FanWorkshop.Game && typeof window.FanWorkshop.Game.applySettings === 'function') {
+            window.FanWorkshop.Game.applySettings();
+        }
+        if (window.FanWorkshop && window.FanWorkshop.Audio && typeof window.FanWorkshop.Audio.syncMasterGain === 'function') {
+            window.FanWorkshop.Audio.syncMasterGain();
+        }
     },
 
     getSpeechRateValue() {
@@ -7011,7 +7786,8 @@ const app = {
             fruits: '#fdf2f8',
             things: '#faf5ff',
             opposites: '#ecfeff',
-            solar: '#090d1f'
+            solar: '#090d1f',
+            fan: '#ecfeff'
         };
         const themeColor = themeMap[viewName] || '#e0f2fe';
         const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -7038,6 +7814,9 @@ const app = {
         if (window.NumberBlocks && window.NumberBlocks.Audio && typeof window.NumberBlocks.Audio.setSpeechDucking === 'function') {
             window.NumberBlocks.Audio.setSpeechDucking(!!isSpeaking);
         }
+        if (window.FanWorkshop && window.FanWorkshop.Audio && typeof window.FanWorkshop.Audio.setSpeechDucking === 'function') {
+            window.FanWorkshop.Audio.setSpeechDucking(!!isSpeaking);
+        }
     },
 
     switchView(viewName) {
@@ -7057,6 +7836,7 @@ const app = {
         if (this.currentView === 'solar' && typeof solarGame !== 'undefined') solarGame.stop();
         if (this.currentView === 'numbers' && typeof numberGame !== 'undefined') numberGame.clearAutoTimers();
         if (this.currentView === 'blocks' && window.NumberBlocks && window.NumberBlocks.Game) window.NumberBlocks.Game.stop();
+        if (this.currentView === 'fan' && window.FanWorkshop && window.FanWorkshop.Game) window.FanWorkshop.Game.stop();
 
         const target = document.getElementById(`view-${viewName}`);
         if (target) target.classList.add('active-view');
@@ -7089,6 +7869,7 @@ const app = {
         else if (viewName === 'opposites') oppositesGame.open();
         else if (viewName === 'solar') solarGame.open();
         else if (viewName === 'blocks' && window.NumberBlocks && window.NumberBlocks.Game) window.NumberBlocks.Game.open();
+        else if (viewName === 'fan' && window.FanWorkshop && window.FanWorkshop.Game) window.FanWorkshop.Game.open();
 
         this.isOpeningView = false;
         this.pendingGameIntro = null;
@@ -7110,6 +7891,9 @@ const app = {
             endFired = true;
             if (window.NumberBlocks && window.NumberBlocks.Audio && typeof window.NumberBlocks.Audio.setSpeechDucking === 'function') {
                 window.NumberBlocks.Audio.setSpeechDucking(false);
+            }
+            if (window.FanWorkshop && window.FanWorkshop.Audio && typeof window.FanWorkshop.Audio.setSpeechDucking === 'function') {
+                window.FanWorkshop.Audio.setSpeechDucking(false);
             }
             if (typeof onEndCallback === 'function') {
                 try { onEndCallback(); } catch (e) {}
@@ -7147,6 +7931,9 @@ const app = {
             : 1.0;
         if (voiceVol > 0.01 && window.NumberBlocks && window.NumberBlocks.Audio && typeof window.NumberBlocks.Audio.setSpeechDucking === 'function') {
             window.NumberBlocks.Audio.setSpeechDucking(true);
+        }
+        if (voiceVol > 0.01 && window.FanWorkshop && window.FanWorkshop.Audio && typeof window.FanWorkshop.Audio.setSpeechDucking === 'function') {
+            window.FanWorkshop.Audio.setSpeechDucking(true);
         }
 
         const rate = this.getSpeechRateValue() || 1.0;
@@ -7206,6 +7993,9 @@ const app = {
             endFired = true;
             if (window.NumberBlocks && window.NumberBlocks.Audio && typeof window.NumberBlocks.Audio.setSpeechDucking === 'function') {
                 window.NumberBlocks.Audio.setSpeechDucking(false);
+            }
+            if (window.FanWorkshop && window.FanWorkshop.Audio && typeof window.FanWorkshop.Audio.setSpeechDucking === 'function') {
+                window.FanWorkshop.Audio.setSpeechDucking(false);
             }
             if (typeof onEndCallback === 'function') {
                 try { onEndCallback(); } catch (e) {}
@@ -11966,7 +12756,8 @@ window.addEventListener('DOMContentLoaded', () => {
         fruits:    { icon: '🍎', title: 'Yummy Foods Options',      shortTitle: 'Yummy Foods',     subtitle: 'Bites to finish, set & crumb effects' },
         things:    { icon: '🚗', title: 'Vehicles & Things Options', shortTitle: 'Vehicles',       subtitle: 'Items set, tap audio & sound pill' },
         opposites: { icon: '⚖️', title: 'Opposites Options',        shortTitle: 'Opposites',       subtitle: 'Pair set, card tap & dynamic scale' },
-        solar:     { icon: '🪐', title: 'Solar System Options',     shortTitle: 'Solar System',    subtitle: 'View mode, orbit speed & fact banner' }
+        solar:     { icon: '🪐', title: 'Solar System Options',     shortTitle: 'Solar System',    subtitle: 'View mode, orbit speed & fact banner' },
+        fan:       { icon: '🌀', title: 'Fan Factory Options',      shortTitle: 'Fan Factory',     subtitle: 'Blade cap, blade numbers, breeze & mode' }
     };
 
     let activeSettingsSubmenu = null;
@@ -11995,6 +12786,7 @@ window.addEventListener('DOMContentLoaded', () => {
         setTxt('submenu-summary-opposites', `${s.oppositesSet === 'starter' ? 'Starter 8' : 'All 20'} • ${s.oppositesTapMode === 'compare' ? 'Compare' : 'Single Tap'}`);
         const solSet = s.solarSet === 'planets_only' ? '8+Sun' : (s.solarSet === 'with_pluto' ? 'Pluto Set' : 'All 14');
         setTxt('submenu-summary-solar', `${solSet} • ${s.solarOrbitSpeed || 1}×`);
+        setTxt('submenu-summary-fan', `1–${s.fanMaxBlades || 10} Blades • ${s.fanShowBladeNumbers !== false ? 'Numbers On' : 'Numbers Off'}`);
 
         document.querySelectorAll('.game-submenu-trigger').forEach(btn => {
             btn.classList.toggle('is-current-game', btn.dataset.openSubmenu === app.currentView);
@@ -12159,6 +12951,13 @@ window.addEventListener('DOMContentLoaded', () => {
         setChk('opt-solar-credits', s.showSolarCredits);
         setChk('opt-solar-fact-banner', s.solarShowFactBanner !== false);
 
+        // 13. Fan Factory ('fan')
+        setVal('opt-fan-default-mode', s.fanDefaultMode || 'build');
+        setVal('opt-fan-max-blades', s.fanMaxBlades || 10);
+        setChk('opt-fan-blade-numbers', s.fanShowBladeNumbers !== false);
+        setChk('opt-fan-sound-hum', s.fanSoundHum !== false);
+        setChk('opt-fan-wind-effects', s.fanWindEffects !== false);
+
         updateSubmenuSummaries();
     };
 
@@ -12192,6 +12991,11 @@ window.addEventListener('DOMContentLoaded', () => {
             if (opts.modeChanged || opts.reset) {
                 solarGame.setMode(app.settings.solarDefaultMode || 'photo');
             }
+        } else if (gk === 'fan' && window.FanWorkshop && window.FanWorkshop.Game) {
+            if (opts.modeChanged || opts.reset) {
+                window.FanWorkshop.Game.setMode(app.settings.fanDefaultMode || 'build');
+            }
+            window.FanWorkshop.Game.applySettings();
         }
     };
 
@@ -12282,6 +13086,9 @@ window.addEventListener('DOMContentLoaded', () => {
             if (lbl) lbl.textContent = `${Math.round(v * 100)}%`;
             if (window.NumberBlocks && window.NumberBlocks.Audio && typeof window.NumberBlocks.Audio.syncMasterGain === 'function') {
                 window.NumberBlocks.Audio.syncMasterGain();
+            }
+            if (window.FanWorkshop && window.FanWorkshop.Audio && typeof window.FanWorkshop.Audio.syncMasterGain === 'function') {
+                window.FanWorkshop.Audio.syncMasterGain();
             }
             if (evtName === 'change') app.saveSettings();
         });
@@ -12388,6 +13195,13 @@ window.addEventListener('DOMContentLoaded', () => {
     bindCheckOpt('opt-solar-autospin', 'solarAutoSpin');
     bindCheckOpt('opt-solar-credits', 'showSolarCredits');
     bindCheckOpt('opt-solar-fact-banner', 'solarShowFactBanner');
+
+    // 13. Fan Factory ('fan')
+    bindSelectOpt('opt-fan-default-mode', 'fanDefaultMode', v => v, () => refreshActiveGameAfterSettings('fan', { modeChanged: true }));
+    bindSelectOpt('opt-fan-max-blades', 'fanMaxBlades', v => parseInt(v, 10) || 10, () => refreshActiveGameAfterSettings('fan'));
+    bindCheckOpt('opt-fan-blade-numbers', 'fanShowBladeNumbers', () => refreshActiveGameAfterSettings('fan'));
+    bindCheckOpt('opt-fan-sound-hum', 'fanSoundHum', () => refreshActiveGameAfterSettings('fan'));
+    bindCheckOpt('opt-fan-wind-effects', 'fanWindEffects', () => refreshActiveGameAfterSettings('fan'));
 
     // Reset Current Game Submenu
     document.getElementById('opt-reset-game-btn')?.addEventListener('click', () => {
@@ -21051,6 +21865,4688 @@ window.ToddlerLearningHub = {
     }
   }
 
+})();
+
+
+// =============================================================================
+// FAN FACTORY WORKSHOP MODULE (Data, Audio, Canvas Renderer & Controller)
+// =============================================================================
+(function () {
+  'use strict';
+
+  window.FanWorkshop = window.FanWorkshop || {};
+
+  // ==========================================
+  // DATA MODULE
+  // ==========================================
+  const COLORS = [
+    { id: 'red', name: 'Red', hex: '#ef4444', light: '#fca5a5', dark: '#b91c1c', stroke: '#991b1b', text: '#ffffff' },
+    { id: 'orange', name: 'Orange', hex: '#f97316', light: '#fdba74', dark: '#c2410c', stroke: '#9a3412', text: '#ffffff' },
+    { id: 'yellow', name: 'Yellow', hex: '#eab308', light: '#fde047', dark: '#a16207', stroke: '#854d0e', text: '#0f172a' },
+    { id: 'green', name: 'Green', hex: '#22c55e', light: '#86efac', dark: '#15803d', stroke: '#166534', text: '#ffffff' },
+    { id: 'teal', name: 'Teal', hex: '#14b8a6', light: '#5eead4', dark: '#0f766e', stroke: '#115e59', text: '#ffffff' },
+    { id: 'blue', name: 'Blue', hex: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', stroke: '#1e40af', text: '#ffffff' },
+    { id: 'purple', name: 'Purple', hex: '#a855f7', light: '#d8b4fe', dark: '#7e22ce', stroke: '#6b21a8', text: '#ffffff' },
+    { id: 'pink', name: 'Pink', hex: '#ec4899', light: '#f472b6', dark: '#be185d', stroke: '#9d174d', text: '#ffffff' },
+    { id: 'white', name: 'White', hex: '#f8fafc', light: '#ffffff', dark: '#cbd5e1', stroke: '#94a3b8', text: '#0f172a' },
+    { id: 'gold', name: 'Gold', hex: '#fbbf24', light: '#fef08a', dark: '#b45309', stroke: '#92400e', text: '#0f172a' }
+  ];
+
+  const BLADE_SHAPES = [
+    { id: 'classic', name: 'Classic', icon: '🌀' },
+    { id: 'round', name: 'Round', icon: '🍃' },
+    { id: 'pinwheel', name: 'Pinwheel', icon: '🎡' },
+    { id: 'turbo', name: 'Turbo', icon: '⚡' },
+    { id: 'petal', name: 'Flower', icon: '🌸' },
+    { id: 'star', name: 'Star', icon: '⭐' }
+  ];
+
+  const FAN_STYLES = [
+    { id: 'desk', name: 'Desk Fan', icon: '🌀' },
+    { id: 'ceiling', name: 'Ceiling', icon: '🏠' },
+    { id: 'pedestal', name: 'Tall Fan', icon: '🗼' },
+    { id: 'pinwheel', name: 'Pinwheel', icon: '🎡' },
+    { id: 'rocket', name: 'Rocket', icon: '🚀' }
+  ];
+
+  const STICKERS = [
+    { id: 'star', name: 'Star', emoji: '⭐' },
+    { id: 'heart', name: 'Heart', emoji: '❤️' },
+    { id: 'rainbow', name: 'Rainbow', emoji: '🌈' },
+    { id: 'dino', name: 'Dino', emoji: '🦖' },
+    { id: 'rocket', name: 'Rocket', emoji: '🚀' },
+    { id: 'car', name: 'Car', emoji: '🚗' },
+    { id: 'butterfly', name: 'Butterfly', emoji: '🦋' },
+    { id: 'flower', name: 'Flower', emoji: '🌸' },
+    { id: 'sun', name: 'Sun', emoji: '☀️' },
+    { id: 'crown', name: 'Crown', emoji: '👑' },
+    { id: 'kitty', name: 'Kitty', emoji: '🐱' },
+    { id: 'puppy', name: 'Puppy', emoji: '🐶' },
+    { id: 'strawberry', name: 'Strawberry', emoji: '🍓' },
+    { id: 'lightning', name: 'Lightning', emoji: '⚡' },
+    { id: 'balloon', name: 'Balloon', emoji: '🎈' },
+    { id: 'soccer', name: 'Soccer', emoji: '⚽' }
+  ];
+
+  const ORDERS = [
+    {
+      id: 'order_1',
+      prompt: 'Build a fan with 4 blades!',
+      checks: [{ type: 'blades', value: 4, label: '4 Blades' }]
+    },
+    {
+      id: 'order_2',
+      prompt: 'Make a Red fan with 3 blades!',
+      checks: [
+        { type: 'blades', value: 3, label: '3 Blades' },
+        { type: 'color', value: 'red', label: 'Red Fan' }
+      ]
+    },
+    {
+      id: 'order_3',
+      prompt: 'Put 5 blades and 1 sticker on your fan!',
+      checks: [
+        { type: 'blades', value: 5, label: '5 Blades' },
+        { type: 'stickers', value: 1, label: '1 Sticker' }
+      ]
+    },
+    {
+      id: 'order_4',
+      prompt: 'Build a Rainbow fan with 5 blades!',
+      checks: [
+        { type: 'blades', value: 5, label: '5 Blades' },
+        { type: 'rainbow', value: true, label: 'Rainbow' }
+      ]
+    },
+    {
+      id: 'order_5',
+      prompt: 'Make a Blue ceiling fan!',
+      checks: [
+        { type: 'style', value: 'ceiling', label: 'Ceiling Fan' },
+        { type: 'color', value: 'blue', label: 'Blue Fan' }
+      ]
+    },
+    {
+      id: 'order_6',
+      prompt: 'Build a speedy fan with 4 blades and turn it on!',
+      checks: [
+        { type: 'blades', value: 4, label: '4 Blades' },
+        { type: 'speed', value: 2, label: 'Fast Spin!' }
+      ]
+    },
+    {
+      id: 'order_7',
+      prompt: 'Create a 6-blade yellow fan with 2 stickers!',
+      checks: [
+        { type: 'blades', value: 6, label: '6 Blades' },
+        { type: 'color', value: 'yellow', label: 'Yellow' },
+        { type: 'stickers', value: 2, label: '2 Stickers' }
+      ]
+    },
+    {
+      id: 'order_8',
+      prompt: 'Build a Rocket fan with 4 blades!',
+      checks: [
+        { type: 'style', value: 'rocket', label: 'Rocket Fan' },
+        { type: 'blades', value: 4, label: '4 Blades' }
+      ]
+    },
+    {
+      id: 'order_9',
+      prompt: 'Make a colorful Rainbow fan with 6 blades and 3 stickers!',
+      checks: [
+        { type: 'blades', value: 6, label: '6 Blades' },
+        { type: 'rainbow', value: true, label: 'Rainbow' },
+        { type: 'stickers', value: 3, label: '3 Stickers' }
+      ]
+    },
+    {
+      id: 'order_10',
+      prompt: 'Build a tall pedestal fan with 5 blades!',
+      checks: [
+        { type: 'style', value: 'pedestal', label: 'Tall Fan' },
+        { type: 'blades', value: 5, label: '5 Blades' }
+      ]
+    },
+    {
+      id: 'order_11',
+      prompt: 'Make a pink pinwheel fan with 4 blades and spin it fast!',
+      checks: [
+        { type: 'style', value: 'pinwheel', label: 'Pinwheel' },
+        { type: 'color', value: 'pink', label: 'Pink' },
+        { type: 'blades', value: 4, label: '4 Blades' },
+        { type: 'speed', value: 2, label: 'Spinning!' }
+      ]
+    },
+    {
+      id: 'order_12',
+      prompt: 'Build a grand 7-blade fan with gold color!',
+      checks: [
+        { type: 'blades', value: 7, label: '7 Blades' },
+        { type: 'color', value: 'gold', label: 'Gold' }
+      ]
+    },
+    {
+      id: 'order_13',
+      prompt: 'Make a fun fan with 3 blades, 2 stickers, and speed 3!',
+      checks: [
+        { type: 'blades', value: 3, label: '3 Blades' },
+        { type: 'stickers', value: 2, label: '2 Stickers' },
+        { type: 'speed', value: 3, label: 'Fast Spin!' }
+      ]
+    },
+    {
+      id: 'order_14',
+      prompt: 'Build an 8-blade rainbow ceiling fan!',
+      checks: [
+        { type: 'blades', value: 8, label: '8 Blades' },
+        { type: 'style', value: 'ceiling', label: 'Ceiling Fan' },
+        { type: 'rainbow', value: true, label: 'Rainbow' }
+      ]
+    },
+    {
+      id: 'order_15',
+      prompt: 'Make a teal desk fan with 4 blades and 1 sticker!',
+      checks: [
+        { type: 'style', value: 'desk', label: 'Desk Fan' },
+        { type: 'color', value: 'teal', label: 'Teal' },
+        { type: 'blades', value: 4, label: '4 Blades' },
+        { type: 'stickers', value: 1, label: '1 Sticker' }
+      ]
+    },
+    {
+      id: 'order_16',
+      prompt: 'Build the ultimate 8-blade rainbow rocket fan at full speed!',
+      checks: [
+        { type: 'blades', value: 8, label: '8 Blades' },
+        { type: 'style', value: 'rocket', label: 'Rocket' },
+        { type: 'rainbow', value: true, label: 'Rainbow' },
+        { type: 'speed', value: 3, label: 'Fast Spin!' }
+      ]
+    }
+  ];
+
+  const WARMUP_PHRASES = [
+    "Fan Factory! Let's build and count fan blades!",
+    "One, two, three, let's make a breeze!",
+    "Rainbow blades are so pretty!",
+    "Turn on the fan and feel the cool air!",
+    "Great job building that fan!",
+    "Pick your favorite colors!",
+    "Add some fun stickers!",
+    "Spin it fast! Whoosh!",
+    "What a wonderful fan creation!",
+    "Let's count together!"
+  ];
+
+  function getColorById(id) {
+    return COLORS.find(c => c.id === id) || COLORS[0];
+  }
+
+  function getBladeShapeById(id) {
+    return BLADE_SHAPES.find(s => s.id === id) || BLADE_SHAPES[0];
+  }
+
+  function getFanStyleById(id) {
+    return FAN_STYLES.find(f => f.id === id) || FAN_STYLES[0];
+  }
+
+  function getStickerById(id) {
+    return STICKERS.find(st => st.id === id) || STICKERS[0];
+  }
+
+  function getNumberWord(n) {
+    if (window.tlhNumberToWords && typeof window.tlhNumberToWords === 'function') {
+      return window.tlhNumberToWords(n);
+    }
+    const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+    return words[n] || String(n);
+  }
+
+  function getOrder(index, maxBlades = 10) {
+    const clampedMax = Math.max(2, Math.min(10, maxBlades));
+    if (index < ORDERS.length) {
+      const order = JSON.parse(JSON.stringify(ORDERS[index]));
+      // Clamp blade checks to clampedMax if needed
+      order.checks.forEach(chk => {
+        if (chk.type === 'blades' && chk.value > clampedMax) {
+          chk.value = clampedMax;
+          chk.label = `${clampedMax} Blades`;
+          order.prompt = order.prompt.replace(/\d+\s+blades?/i, `${clampedMax} blades`);
+        }
+      });
+      return order;
+    }
+
+    // Procedurally generate order for index >= ORDERS.length
+    const bladeCount = 2 + (index % (clampedMax - 1));
+    const isRainbow = (index % 3 === 0);
+    const useColor = !isRainbow && (index % 2 === 0);
+    const colorObj = useColor ? COLORS[index % COLORS.length] : null;
+    const styleObj = FAN_STYLES[index % FAN_STYLES.length];
+    const stickerCount = (index % 4 === 0) ? 1 : ((index % 7 === 0) ? 2 : 0);
+    const speedVal = (index % 5 === 0) ? 2 : 0;
+
+    const checks = [{ type: 'blades', value: bladeCount, label: `${bladeCount} Blades` }];
+    const useStyle = (index % 3 === 1);
+    const adjParts = [];
+    if (isRainbow) {
+      checks.push({ type: 'rainbow', value: true, label: 'Rainbow' });
+      adjParts.push('Rainbow');
+    } else if (colorObj) {
+      checks.push({ type: 'color', value: colorObj.id, label: colorObj.name });
+      adjParts.push(colorObj.name);
+    }
+    let noun = 'fan';
+    if (useStyle) {
+      checks.push({ type: 'style', value: styleObj.id, label: styleObj.name });
+      noun = styleObj.name.toLowerCase();
+    }
+    const lead = adjParts.length ? `Build a ${adjParts.join(' ')} ${noun} with ${bladeCount} blades` : `Build a ${noun} with ${bladeCount} blades`;
+    const tailParts = [];
+    if (stickerCount > 0) {
+      checks.push({ type: 'stickers', value: stickerCount, label: `${stickerCount} Sticker${stickerCount > 1 ? 's' : ''}` });
+      tailParts.push(`${stickerCount} sticker${stickerCount > 1 ? 's' : ''}`);
+    }
+    if (speedVal > 0) {
+      checks.push({ type: 'speed', value: speedVal, label: 'Spinning!' });
+      tailParts.push('turn it on');
+    }
+    const prompt = tailParts.length ? `${lead} and ${tailParts.join(' and ')}!` : `${lead}!`;
+
+    return {
+      id: `proc_order_${index}`,
+      prompt,
+      checks
+    };
+  }
+
+  window.FanWorkshop.Data = {
+    COLORS,
+    BLADE_SHAPES,
+    FAN_STYLES,
+    STICKERS,
+    ORDERS,
+    WARMUP_PHRASES,
+    getColorById,
+    getBladeShapeById,
+    getFanStyleById,
+    getStickerById,
+    getNumberWord,
+    getOrder
+  };
+
+
+  // ==========================================
+  // AUDIO MODULE
+  // ==========================================
+  let audioCtx = null;
+  let masterGainNode = null;
+  let noiseNode = null;
+  let noiseFilter = null;
+  let noiseGain = null;
+  let humOsc = null;
+  let humGain = null;
+  let lfoNode = null;
+  let lfoGain = null;
+  let isHumActive = false;
+  let currentDuckFactor = 1.0;
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    return audioCtx;
+  }
+
+  function unlock() {
+    try {
+      const ctx = getAudioContext();
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume();
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  function getSettings() {
+    try {
+      if (window.app && window.app.settings) {
+        return window.app.settings;
+      }
+    } catch (e) {}
+    return { sfxEnabled: true, sfxVolume: 0.8, fanSoundHum: true };
+  }
+
+  function syncMasterGain() {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      if (!masterGainNode) {
+        masterGainNode = ctx.createGain();
+        masterGainNode.connect(ctx.destination);
+      }
+      const settings = getSettings();
+      const enabled = settings.sfxEnabled !== false;
+      const vol = typeof settings.sfxVolume === 'number' ? settings.sfxVolume : 0.8;
+      const targetGain = enabled ? (vol * currentDuckFactor) : 0;
+      masterGainNode.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.05);
+    } catch (e) {}
+  }
+
+  function setSpeechDucking(isDucking) {
+    currentDuckFactor = isDucking ? 0.28 : 1.0;
+    syncMasterGain();
+  }
+
+  function initHumGraph(ctx) {
+    if (noiseNode) return; // already initialized
+    try {
+      syncMasterGain();
+
+      // Create pink/white noise buffer for breeze
+      const bufferSize = ctx.sampleRate * 2;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+        data[i] *= 0.11;
+        b6 = white * 0.115926;
+      }
+
+      noiseNode = ctx.createBufferSource();
+      noiseNode.buffer = buffer;
+      noiseNode.loop = true;
+
+      noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'lowpass';
+      noiseFilter.frequency.value = 250;
+
+      noiseGain = ctx.createGain();
+      noiseGain.gain.value = 0;
+
+      noiseNode.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(masterGainNode);
+      noiseNode.start();
+
+      // Soft warm hum oscillator
+      humOsc = ctx.createOscillator();
+      humOsc.type = 'sine';
+      humOsc.frequency.value = 65;
+
+      humGain = ctx.createGain();
+      humGain.gain.value = 0;
+
+      humOsc.connect(humGain);
+      humGain.connect(masterGainNode);
+      humOsc.start();
+
+      // LFO for gentle modulation
+      lfoNode = ctx.createOscillator();
+      lfoNode.frequency.value = 1.5;
+      lfoGain = ctx.createGain();
+      lfoGain.gain.value = 15;
+      lfoNode.connect(lfoGain);
+      lfoGain.connect(noiseFilter.frequency);
+      lfoNode.start();
+    } catch (e) {}
+  }
+
+  function updateHum(rpmNorm, bladeCount, isActive) {
+    try {
+      const settings = getSettings();
+      const sfxEnabled = settings.sfxEnabled !== false;
+      const fanSoundHum = settings.fanSoundHum !== false;
+
+      if (!isActive || rpmNorm < 0.03 || !sfxEnabled || !fanSoundHum) {
+        if (isHumActive && noiseGain && humGain && audioCtx) {
+          noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+          humGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+        }
+        return;
+      }
+
+      const ctx = getAudioContext();
+      if (!ctx || ctx.state === 'suspended') return;
+
+      if (!isHumActive) {
+        initHumGraph(ctx);
+        isHumActive = true;
+      }
+
+      syncMasterGain();
+
+      const norm = Math.max(0, Math.min(1, rpmNorm));
+      const targetNoiseGain = 0.08 + norm * 0.12;
+      const targetHumGain = 0.04 + norm * 0.08;
+      const targetCutoff = 180 + norm * 770;
+
+      if (noiseGain && humGain && noiseFilter) {
+        noiseGain.gain.setTargetAtTime(targetNoiseGain, ctx.currentTime, 0.08);
+        humGain.gain.setTargetAtTime(targetHumGain, ctx.currentTime, 0.08);
+        noiseFilter.frequency.setTargetAtTime(targetCutoff, ctx.currentTime, 0.08);
+        if (lfoNode) {
+          lfoNode.frequency.setTargetAtTime(1.0 + norm * (bladeCount * 0.4), ctx.currentTime, 0.1);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function stopHum() {
+    try {
+      if (noiseGain && humGain && audioCtx) {
+        noiseGain.gain.setValueAtTime(0, audioCtx.currentTime);
+        humGain.gain.setValueAtTime(0, audioCtx.currentTime);
+      }
+      if (noiseNode) {
+        try { noiseNode.stop(); } catch (e) {}
+        noiseNode = null;
+      }
+      if (humOsc) {
+        try { humOsc.stop(); } catch (e) {}
+        humOsc = null;
+      }
+      if (lfoNode) {
+        try { lfoNode.stop(); } catch (e) {}
+        lfoNode = null;
+      }
+      isHumActive = false;
+    } catch (e) {}
+  }
+
+  // One-shot helper
+  function playTone(freqs, type = 'sine', duration = 0.15, vol = 0.15) {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const settings = getSettings();
+      if (settings.sfxEnabled === false) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      if (Array.isArray(freqs) && freqs.length > 0) {
+        osc.frequency.setValueAtTime(freqs[0], now);
+        freqs.forEach((f, idx) => {
+          if (idx > 0) {
+            osc.frequency.setValueAtTime(f, now + (duration / freqs.length) * idx);
+          }
+        });
+      } else {
+        osc.frequency.setValueAtTime(freqs || 440, now);
+      }
+
+      const finalGain = vol;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(finalGain, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      if (!masterGainNode) {
+        masterGainNode = ctx.createGain();
+        masterGainNode.connect(ctx.destination);
+      }
+      syncMasterGain();
+
+      osc.connect(gain);
+      gain.connect(masterGainNode);
+
+      osc.start(now);
+      osc.stop(now + duration);
+    } catch (e) {}
+  }
+
+  function playBladeAdd(count) {
+    const baseFreq = 300 + Math.min(count, 10) * 35;
+    playTone([baseFreq, baseFreq * 1.25], 'sine', 0.18, 0.2);
+  }
+
+  function playBladeRemove(count) {
+    playTone([400, 280], 'triangle', 0.15, 0.15);
+  }
+
+  function playCountStep(stepIndex) {
+    const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+    const freq = scale[(Math.max(1, stepIndex) - 1) % scale.length];
+    playTone([freq, freq * 1.05], 'sine', 0.16, 0.2);
+  }
+
+  function playStickerPop() {
+    playTone([523.25, 659.25, 1046.50], 'triangle', 0.22, 0.18);
+  }
+
+  function playColorSplash() {
+    playTone([349.23, 440.00, 523.25, 698.46], 'sine', 0.25, 0.18);
+  }
+
+  function playSpeedClick(level) {
+    const base = 400 + level * 150;
+    playTone([base, base * 1.3], 'square', 0.06, 0.1);
+  }
+
+  function playBladeTick() {
+    playTone([800, 600], 'sine', 0.03, 0.05);
+  }
+
+  function playOrderWin() {
+    playTone([523.25, 659.25, 783.99, 1046.50], 'sine', 0.4, 0.25);
+  }
+
+  function speak(text, onEnd) {
+    try {
+      if (window.app && typeof window.app.speak === 'function') {
+        window.app.speak(text, null, onEnd);
+        return;
+      }
+    } catch (e) {}
+    // Fallback if app.speak not present
+    if (typeof onEnd === 'function') {
+      setTimeout(onEnd, 1000);
+    }
+  }
+
+  window.FanWorkshop.Audio = {
+    unlock,
+    syncMasterGain,
+    setSpeechDucking,
+    updateHum,
+    stopHum,
+    playBladeAdd,
+    playBladeRemove,
+    playCountStep,
+    playStickerPop,
+    playColorSplash,
+    playSpeedClick,
+    playBladeTick,
+    playOrderWin,
+    speak
+  };
+
+})();
+
+(function () {
+  'use strict';
+
+  var FALLBACK_COLOR = {
+    hex: '#38bdf8',
+    light: '#bae6fd',
+    dark: '#0284c7',
+    stroke: '#0369a1',
+    text: '#ffffff'
+  };
+
+  var SPARKLE_PALETTE = [
+    '#fbbf24', '#f472b6', '#38bdf8', '#34d399', '#a78bfa', '#fb7185', '#facc15'
+  ];
+
+  var canvas = null;
+  var ctx = null;
+
+  var metrics = {
+    width: 640,
+    height: 480,
+    cx: 320,
+    cy: 220,
+    bladeRadius: 150,
+    hubRadius: 32,
+    dpr: 1
+  };
+
+  // Internal particle pools
+  var breezeRibbons = [];
+  var bubbles = [];
+  var windSparkles = [];
+  var burstSparkles = [];
+  var ribbonTimer = 0;
+  var bubbleTimer = 0;
+  var windSparkleTimer = 0;
+  var lastRenderMs = 0;
+
+  function clamp(val, min, max) {
+    return val < min ? min : (val > max ? max : val);
+  }
+
+  function normalizeAngle(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  function shadeHex(hex, percent) {
+    if (typeof hex !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(hex)) {
+      return hex || FALLBACK_COLOR.hex;
+    }
+    var num = parseInt(hex.slice(1), 16);
+    var r = (num >> 16) & 255;
+    var g = (num >> 8) & 255;
+    var b = num & 255;
+    if (percent > 0) {
+      r = Math.round(r + (255 - r) * percent);
+      g = Math.round(g + (255 - g) * percent);
+      b = Math.round(b + (255 - b) * percent);
+    } else {
+      var f = 1 + percent;
+      r = Math.round(r * f);
+      g = Math.round(g * f);
+      b = Math.round(b * f);
+    }
+    r = clamp(r, 0, 255);
+    g = clamp(g, 0, 255);
+    b = clamp(b, 0, 255);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  function resolveColor(id) {
+    if (!id) return FALLBACK_COLOR;
+    if (typeof id === 'object' && id.hex) {
+      return {
+        hex: id.hex,
+        light: id.light || shadeHex(id.hex, 0.45),
+        dark: id.dark || shadeHex(id.hex, -0.25),
+        stroke: id.stroke || shadeHex(id.hex, -0.38),
+        text: id.text || '#ffffff'
+      };
+    }
+    var dataApi = window.FanWorkshop && window.FanWorkshop.Data;
+    if (dataApi && typeof dataApi.getColorById === 'function') {
+      var found = dataApi.getColorById(id);
+      if (found && found.hex) {
+        return {
+          hex: found.hex,
+          light: found.light || shadeHex(found.hex, 0.45),
+          dark: found.dark || shadeHex(found.hex, -0.25),
+          stroke: found.stroke || shadeHex(found.hex, -0.38),
+          text: found.text || '#ffffff'
+        };
+      }
+    }
+    if (typeof id === 'string' && id.charAt(0) === '#') {
+      return {
+        hex: id,
+        light: shadeHex(id, 0.45),
+        dark: shadeHex(id, -0.25),
+        stroke: shadeHex(id, -0.38),
+        text: '#ffffff'
+      };
+    }
+    return FALLBACK_COLOR;
+  }
+
+  function computeMetrics() {
+    if (!canvas) return metrics;
+    var w = Math.max(240, canvas.clientWidth || canvas.width || 640);
+    var h = Math.max(220, canvas.clientHeight || canvas.height || 480);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Reserve top margin (~76px) for stage HUD and bottom margin (~64px) for #fan-speed-bar
+    var topPad = h < 360 ? Math.max(48, h * 0.15) : 76;
+    var bottomPad = h < 360 ? Math.max(46, h * 0.14) : 64;
+    var availH = Math.max(120, h - topPad - bottomPad);
+    var availW = Math.max(140, w - 32);
+
+    // Total vertical span: 1.06 * R above cy + ~1.34 * R below cy = 2.40 * R
+    var bladeRadius = Math.max(48, Math.min(availW / 2.26, availH / 2.48, 184));
+    var hubRadius = Math.max(16, bladeRadius * 0.215);
+    var cx = w * 0.5;
+    var totalSpan = 2.40 * bladeRadius;
+    var cy = topPad + Math.max(0, (availH - totalSpan) * 0.5) + bladeRadius * 1.06;
+
+    metrics = {
+      width: w,
+      height: h,
+      cx: cx,
+      cy: cy,
+      bladeRadius: bladeRadius,
+      hubRadius: hubRadius,
+      dpr: dpr
+    };
+    return metrics;
+  }
+
+  function init(canvasEl) {
+    canvas = canvasEl;
+    if (canvas) {
+      ctx = canvas.getContext('2d');
+      resize();
+    }
+  }
+
+  function resize() {
+    if (!canvas) return metrics;
+    var w = canvas.clientWidth || 0;
+    var h = canvas.clientHeight || 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w > 0 && h > 0) {
+      var targetW = Math.round(w * dpr);
+      var targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+    }
+    return computeMetrics();
+  }
+
+  function getMetrics() {
+    return {
+      width: metrics.width,
+      height: metrics.height,
+      cx: metrics.cx,
+      cy: metrics.cy,
+      bladeRadius: metrics.bladeRadius,
+      hubRadius: metrics.hubRadius,
+      dpr: metrics.dpr
+    };
+  }
+
+  // Computes exact layout geometry for the active fanStyle so renderFrame and hitTest agree 100%.
+  function getStyleGeometry(state, m) {
+    var s = state || {};
+    var style = s.fanStyle || 'desk';
+    var R = m.bladeRadius;
+    var hr = m.hubRadius;
+    var oscSin = s.oscillateOn ? Math.sin(s.oscPhase || 0) : 0;
+    var headCx = m.cx + oscSin * 12;
+    var headCy = m.cy;
+    var headScaleX = 1 - 0.12 * Math.abs(oscSin);
+
+    var speedBtns = [];
+    var bodyRects = [];
+    var pullChain = null;
+    var baseY = m.cy + R * 1.12;
+    var floorY = m.cy + R * 1.32;
+
+    if (style === 'desk') {
+      baseY = m.cy + R * 1.14;
+      floorY = baseY + R * 0.21;
+      var baseRx = R * 0.66;
+      var baseRy = R * 0.21;
+      bodyRects.push({
+        type: 'ellipse',
+        cx: m.cx,
+        cy: baseY,
+        rx: baseRx * 1.05,
+        ry: baseRy * 1.15
+      });
+      bodyRects.push({
+        type: 'rect',
+        x: m.cx - hr * 0.65,
+        y: headCy,
+        w: hr * 1.3,
+        h: baseY - headCy
+      });
+
+      var btnSpacing = Math.min(R * 0.24, Math.max(26, baseRx * 0.37));
+      var btnY = baseY + baseRy * 0.08;
+      var btnR = clamp(R * 0.095, 11, 17);
+      for (var i = 0; i < 4; i++) {
+        var bx = m.cx + (i - 1.5) * btnSpacing;
+        speedBtns.push({
+          speedLevel: i,
+          cx: bx,
+          cy: btnY,
+          r: btnR,
+          hitR: btnR * 1.45
+        });
+      }
+    } else if (style === 'pedestal') {
+      var podY = m.cy + R * 0.68;
+      var footY = m.cy + R * 1.12;
+      baseY = podY;
+      floorY = footY + R * 0.11;
+      bodyRects.push({
+        type: 'rect',
+        x: m.cx - hr * 0.52,
+        y: headCy,
+        w: hr * 1.04,
+        h: footY - headCy
+      });
+      bodyRects.push({
+        type: 'ellipse',
+        cx: m.cx,
+        cy: footY,
+        rx: R * 0.56,
+        ry: R * 0.12
+      });
+      // Control pod buttons arranged vertically along the pole pod or 2x2 / vertical stack
+      var podW = clamp(R * 0.28, 30, 44);
+      var podH = clamp(R * 0.56, 76, 108);
+      bodyRects.push({
+        type: 'rect',
+        x: m.cx - podW * 0.65,
+        y: podY - podH * 0.55,
+        w: podW * 1.3,
+        h: podH * 1.1
+      });
+      var pBtnR = clamp(podH * 0.095, 8, 12);
+      var pStep = (podH * 0.72) / 3;
+      for (var j = 0; j < 4; j++) {
+        // 3 at top down to 0 at bottom, or 0..3 top-to-bottom; let's do 3,2,1,0 top-to-bottom or 0,1,2,3!
+        // Consistent 0, 1, 2, 3 left-to-right or top-to-bottom: 0, 1, 2, 3 top-to-bottom is intuitive
+        var pby = podY - podH * 0.36 + j * pStep;
+        speedBtns.push({
+          speedLevel: j,
+          cx: m.cx,
+          cy: pby,
+          r: pBtnR,
+          hitR: Math.max(16, pBtnR * 1.7)
+        });
+      }
+    } else if (style === 'ceiling') {
+      var ceilingTopY = 14;
+      var canopyY = ceilingTopY + 8;
+      var rodTop = canopyY;
+      var rodBottom = headCy - hr * 0.85;
+      baseY = (rodTop + rodBottom) * 0.5;
+      floorY = m.height - 40;
+      bodyRects.push({
+        type: 'rect',
+        x: m.cx - R * 0.32,
+        y: 0,
+        w: R * 0.64,
+        h: canopyY + 26
+      });
+      bodyRects.push({
+        type: 'rect',
+        x: headCx - hr * 0.5,
+        y: canopyY,
+        w: hr,
+        h: Math.max(20, headCy - canopyY)
+      });
+
+      var stretch = clamp(s.pullChainStretch || 0, 0, 1.5);
+      var chainX = headCx + hr * 1.12 * headScaleX;
+      var chainTopY = headCy + hr * 0.35;
+      var chainBottomY = headCy + R * 0.72 + stretch * 22;
+      var fobR = clamp(R * 0.085, 10, 16);
+      pullChain = {
+        x: chainX,
+        topY: chainTopY,
+        bottomY: chainBottomY,
+        fobR: fobR,
+        hitPad: Math.max(24, fobR * 2.1)
+      };
+    } else if (style === 'pinwheel') {
+      baseY = m.cy + R * 0.76;
+      floorY = m.cy + R * 1.16;
+      bodyRects.push({
+        type: 'rect',
+        x: m.cx - clamp(R * 0.12, 12, 20),
+        y: headCy,
+        w: clamp(R * 0.24, 24, 40),
+        h: floorY - headCy
+      });
+      bodyRects.push({
+        type: 'ellipse',
+        cx: m.cx,
+        cy: floorY - R * 0.04,
+        rx: R * 0.34,
+        ry: R * 0.09
+      });
+    } else if (style === 'rocket') {
+      baseY = m.cy + R * 0.92;
+      floorY = m.cy + R * 1.16;
+      // Rocket shroud + side fins + launch stand
+      bodyRects.push({
+        type: 'ring',
+        cx: headCx,
+        cy: headCy,
+        scaleX: headScaleX,
+        innerR: R * 0.88,
+        outerR: R * 1.14
+      });
+      bodyRects.push({
+        type: 'ellipse',
+        cx: m.cx,
+        cy: baseY + R * 0.14,
+        rx: R * 0.56,
+        ry: R * 0.13
+      });
+      bodyRects.push({
+        type: 'rect',
+        x: m.cx - R * 0.34,
+        y: headCy + R * 0.55,
+        w: R * 0.68,
+        h: R * 0.55
+      });
+    }
+
+    return {
+      style: style,
+      headCx: headCx,
+      headCy: headCy,
+      headScaleX: headScaleX,
+      oscSin: oscSin,
+      baseY: baseY,
+      floorY: floorY,
+      speedBtns: speedBtns,
+      pullChain: pullChain,
+      bodyRects: bodyRects
+    };
+  }
+
+  // Drawing helpers
+  function roundRectPath(c, x, y, w, h, r) {
+    var rad = Math.min(r, w * 0.5, h * 0.5);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.lineTo(x + w - rad, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rad);
+    c.lineTo(x + w, y + h - rad);
+    c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    c.lineTo(x + rad, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rad);
+    c.lineTo(x, y + rad);
+    c.quadraticCurveTo(x, y, x + rad, y);
+    c.closePath();
+  }
+
+  function drawStarPath(c, cx, cy, outerR, innerR, points, rotOffset) {
+    var pts = points || 5;
+    var step = Math.PI / pts;
+    var a = rotOffset || -Math.PI * 0.5;
+    c.beginPath();
+    for (var i = 0; i < pts * 2; i++) {
+      var r = (i % 2 === 0) ? outerR : innerR;
+      var px = cx + Math.cos(a + i * step) * r;
+      var py = cy + Math.sin(a + i * step) * r;
+      if (i === 0) c.moveTo(px, py);
+      else c.lineTo(px, py);
+    }
+    c.closePath();
+  }
+
+  // 1. Cheerful Workshop Backdrop
+  function drawBackdrop(c, state, m, geo, nowMs) {
+    var w = m.width;
+    var h = m.height;
+    var skyGrad = c.createLinearGradient(0, 0, 0, h);
+    skyGrad.addColorStop(0, '#e0f7ff');
+    skyGrad.addColorStop(0.55, '#f0fdfa');
+    skyGrad.addColorStop(1, '#fefce8');
+    c.fillStyle = skyGrad;
+    c.fillRect(0, 0, w, h);
+
+    // Subtle sunlit glow & diagonal workshop sunbeams
+    c.save();
+    var sunX = w * 0.16;
+    var sunY = h * 0.12;
+    var sunGlow = c.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(w, h) * 0.55);
+    sunGlow.addColorStop(0, 'rgba(254, 249, 195, 0.72)');
+    sunGlow.addColorStop(0.45, 'rgba(254, 249, 195, 0.18)');
+    sunGlow.addColorStop(1, 'rgba(254, 249, 195, 0)');
+    c.fillStyle = sunGlow;
+    c.fillRect(0, 0, w, h);
+
+    c.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    for (var b = 0; b < 3; b++) {
+      c.beginPath();
+      var bx = w * (0.08 + b * 0.22);
+      c.moveTo(bx, 0);
+      c.lineTo(bx + w * 0.09, 0);
+      c.lineTo(bx + w * 0.34, h);
+      c.lineTo(bx + w * 0.18, h);
+      c.closePath();
+      c.fill();
+    }
+
+    // Gentle drifting soft clouds
+    var cloudSeeds = [
+      { yFrac: 0.20, scale: 1.0, speed: 0.005, offset: 0.12 },
+      { yFrac: 0.33, scale: 0.75, speed: 0.0035, offset: 0.68 },
+      { yFrac: 0.16, scale: 0.62, speed: 0.0042, offset: 0.44 }
+    ];
+    for (var k = 0; k < cloudSeeds.length; k++) {
+      var cs = cloudSeeds[k];
+      var span = w + 220;
+      var cxCloud = ((cs.offset * span + (nowMs || 0) * cs.speed) % span) - 110;
+      var cyCloud = h * cs.yFrac;
+      var sc = cs.scale * clamp(w / 700, 0.65, 1.15);
+      c.fillStyle = 'rgba(255, 255, 255, 0.68)';
+      c.beginPath();
+      c.arc(cxCloud, cyCloud, 24 * sc, 0, Math.PI * 2);
+      c.arc(cxCloud + 22 * sc, cyCloud - 8 * sc, 28 * sc, 0, Math.PI * 2);
+      c.arc(cxCloud + 46 * sc, cyCloud + 1 * sc, 22 * sc, 0, Math.PI * 2);
+      c.arc(cxCloud + 24 * sc, cyCloud + 8 * sc, 22 * sc, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+
+    if (geo.style === 'ceiling') {
+      // Subtle warm room ceiling beam at top
+      c.save();
+      var beamH = 18;
+      var beamGrad = c.createLinearGradient(0, 0, 0, beamH);
+      beamGrad.addColorStop(0, '#f5d0a9');
+      beamGrad.addColorStop(0.75, '#fde68a');
+      beamGrad.addColorStop(1, '#d97706');
+      c.fillStyle = beamGrad;
+      c.fillRect(0, 0, w, beamH);
+      c.fillStyle = 'rgba(180, 83, 9, 0.16)';
+      c.fillRect(0, beamH, w, 5);
+      c.restore();
+    } else {
+      // Warm tabletop / workshop floor surface below fan
+      c.save();
+      var tableTop = clamp(geo.floorY - m.bladeRadius * 0.06, h * 0.55, h - 72);
+      var tableGrad = c.createLinearGradient(0, tableTop, 0, h);
+      tableGrad.addColorStop(0, '#fef3c7');
+      tableGrad.addColorStop(0.2, '#fde68a');
+      tableGrad.addColorStop(1, '#f3d19c');
+      c.fillStyle = tableGrad;
+      c.fillRect(0, tableTop, w, h - tableTop);
+
+      // Clean tabletop highlight edge
+      c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      c.fillRect(0, tableTop, w, 3);
+      c.strokeStyle = 'rgba(217, 119, 6, 0.22)';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(0, tableTop);
+      c.lineTo(w, tableTop);
+      c.stroke();
+
+      // Contact shadow directly beneath the fan
+      var shadowRx = geo.style === 'pinwheel' ? m.bladeRadius * 0.38 : m.bladeRadius * 0.62;
+      var shadowRy = m.bladeRadius * 0.095;
+      var shadowGrad = c.createRadialGradient(m.cx, geo.floorY, 2, m.cx, geo.floorY, shadowRx);
+      shadowGrad.addColorStop(0, 'rgba(146, 64, 14, 0.22)');
+      shadowGrad.addColorStop(0.7, 'rgba(146, 64, 14, 0.08)');
+      shadowGrad.addColorStop(1, 'rgba(146, 64, 14, 0)');
+      c.fillStyle = shadowGrad;
+      c.beginPath();
+      c.ellipse(m.cx, geo.floorY, shadowRx, shadowRy, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+  }
+
+  // 2. Wind Physics & Particles
+  function updateAndDrawWind(c, state, m, geo, dt, nowMs) {
+    var windActive = state.windEffects !== false && Math.abs(state.angularVelocity || 0) > 0.6;
+    var speedAbs = Math.abs(state.angularVelocity || 0);
+    var rpmNorm = typeof state.rpmNorm === 'number'
+      ? clamp(state.rpmNorm, 0, 1)
+      : clamp(speedAbs / 18, 0, 1);
+    var bladeCount = Math.max(1, state.bladeCount || 3);
+    var bladeFactor = clamp(bladeCount / 4, 0.45, 1.45);
+    var R = m.bladeRadius;
+
+    if (windActive) {
+      // Spawn Breeze Ribbons
+      ribbonTimer += dt * (2.5 + rpmNorm * 8.5 * bladeFactor);
+      while (ribbonTimer >= 1 && breezeRibbons.length < 16) {
+        ribbonTimer -= 1;
+        breezeRibbons.push({
+          x: geo.headCx + (Math.random() - 0.35) * R * 0.65,
+          y: geo.headCy + (Math.random() - 0.5) * R * 1.45,
+          vx: (95 + rpmNorm * 260) * (0.85 + Math.random() * 0.35),
+          len: R * (0.38 + rpmNorm * 0.55 + Math.random() * 0.25),
+          amp: 6 + Math.random() * 10,
+          freq: 4 + Math.random() * 4,
+          phase: Math.random() * Math.PI * 2,
+          life: 0,
+          maxLife: 0.75 + Math.random() * 0.55,
+          tint: Math.random() < 0.45 ? 'cyan' : 'white',
+          width: 2 + Math.random() * 2.5
+        });
+      }
+
+      // Spawn Iridescent Bubbles
+      if (rpmNorm > 0.12) {
+        bubbleTimer += dt * (1.2 + rpmNorm * 4.5 * bladeFactor);
+        while (bubbleTimer >= 1 && bubbles.length < 18) {
+          bubbleTimer -= 1;
+          bubbles.push({
+            x: geo.headCx + (Math.random() - 0.2) * R * 0.6,
+            y: geo.headCy + (Math.random() - 0.5) * R * 1.35,
+            vx: 55 + rpmNorm * 145 + Math.random() * 40,
+            vy: -14 - Math.random() * 24,
+            r: 6 + Math.random() * 11,
+            wobblePhase: Math.random() * Math.PI * 2,
+            wobbleFreq: 2.5 + Math.random() * 2,
+            hueShift: Math.random() * 360,
+            life: 0,
+            maxLife: 1.6 + Math.random() * 1.3
+          });
+        }
+      }
+
+      // Spawn Wind Sparkles on fast speed 3
+      if ((state.speedLevel >= 3 || rpmNorm > 0.68)) {
+        windSparkleTimer += dt * (8 + rpmNorm * 14);
+        while (windSparkleTimer >= 1 && windSparkles.length < 24) {
+          windSparkleTimer -= 1;
+          windSparkles.push({
+            x: geo.headCx + (Math.random() - 0.2) * R * 0.7,
+            y: geo.headCy + (Math.random() - 0.5) * R * 1.5,
+            vx: 150 + Math.random() * 220,
+            vy: (Math.random() - 0.5) * 45,
+            size: 3.5 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI,
+            color: SPARKLE_PALETTE[Math.floor(Math.random() * SPARKLE_PALETTE.length)],
+            life: 0,
+            maxLife: 0.55 + Math.random() * 0.45
+          });
+        }
+      }
+    } else {
+      ribbonTimer = 0;
+      bubbleTimer = 0;
+      windSparkleTimer = 0;
+    }
+
+    // Update & Draw Breeze Ribbons
+    c.save();
+    c.lineCap = 'round';
+    for (var i = breezeRibbons.length - 1; i >= 0; i--) {
+      var rb = breezeRibbons[i];
+      rb.life += dt;
+      if (rb.life >= rb.maxLife || rb.x - rb.len > m.width + 40) {
+        breezeRibbons.splice(i, 1);
+        continue;
+      }
+      rb.x += rb.vx * dt;
+      var tNorm = rb.life / rb.maxLife;
+      var alpha = Math.sin(tNorm * Math.PI) * (0.35 + rpmNorm * 0.35) * clamp(bladeFactor, 0.7, 1.15);
+      if (!windActive) alpha *= 0.6;
+      if (alpha <= 0.01) continue;
+
+      c.strokeStyle = rb.tint === 'cyan'
+        ? 'rgba(125, 211, 252, ' + alpha.toFixed(3) + ')'
+        : 'rgba(255, 255, 255, ' + (alpha * 1.15).toFixed(3) + ')';
+      c.lineWidth = rb.width;
+      c.beginPath();
+      var segs = 10;
+      for (var sIdx = 0; sIdx <= segs; sIdx++) {
+        var frac = sIdx / segs;
+        var px = rb.x - rb.len * (1 - frac);
+        var py = rb.y + Math.sin(rb.phase + frac * Math.PI * 2 + rb.life * rb.freq) * rb.amp;
+        if (sIdx === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.stroke();
+    }
+    c.restore();
+
+    // Update & Draw Floating Iridescent Bubbles
+    c.save();
+    for (var j = bubbles.length - 1; j >= 0; j--) {
+      var bb = bubbles[j];
+      bb.life += dt;
+      if (bb.life >= bb.maxLife || bb.x - bb.r > m.width + 30) {
+        bubbles.splice(j, 1);
+        continue;
+      }
+      bb.x += bb.vx * dt;
+      bb.y += bb.vy * dt + Math.sin(bb.wobblePhase + bb.life * bb.wobbleFreq) * 18 * dt;
+      var bNorm = bb.life / bb.maxLife;
+      var bAlpha = Math.sin(bNorm * Math.PI) * 0.78;
+      if (bAlpha <= 0.02) continue;
+
+      c.globalAlpha = bAlpha;
+      var hue = (bb.hueShift + (nowMs || 0) * 0.06) % 360;
+      var grad = c.createRadialGradient(
+        bb.x - bb.r * 0.3, bb.y - bb.r * 0.3, bb.r * 0.1,
+        bb.x, bb.y, bb.r
+      );
+      grad.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+      grad.addColorStop(0.65, 'hsla(' + hue.toFixed(0) + ', 90%, 82%, 0.18)');
+      grad.addColorStop(1, 'hsla(' + ((hue + 80) % 360).toFixed(0) + ', 95%, 72%, 0.55)');
+
+      c.fillStyle = grad;
+      c.beginPath();
+      c.arc(bb.x, bb.y, bb.r, 0, Math.PI * 2);
+      c.fill();
+
+      c.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      c.lineWidth = 1.25;
+      c.stroke();
+
+      // Specular crescent
+      c.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      c.beginPath();
+      c.ellipse(bb.x - bb.r * 0.34, bb.y - bb.r * 0.34, bb.r * 0.24, bb.r * 0.12, -Math.PI * 0.25, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+
+    // Update & Draw Wind Sparkles
+    c.save();
+    for (var k = windSparkles.length - 1; k >= 0; k--) {
+      var ws = windSparkles[k];
+      ws.life += dt;
+      if (ws.life >= ws.maxLife) {
+        windSparkles.splice(k, 1);
+        continue;
+      }
+      ws.x += ws.vx * dt;
+      ws.y += ws.vy * dt;
+      ws.rot += dt * 4;
+      var wNorm = ws.life / ws.maxLife;
+      c.globalAlpha = Math.sin(wNorm * Math.PI) * 0.85;
+      c.fillStyle = ws.color;
+      drawStarPath(c, ws.x, ws.y, ws.size, ws.size * 0.42, 4, ws.rot);
+      c.fill();
+    }
+    c.restore();
+  }
+
+  // Draw physical clickable speed button (used on Desk & Pedestal)
+  function drawSpeedButton(c, btn, activeSpeed, bodyCol) {
+    var isActive = activeSpeed === btn.speedLevel;
+    var r = btn.r;
+    c.save();
+
+    // Outer recessed bezel
+    c.fillStyle = isActive ? '#0f172a' : 'rgba(15, 23, 42, 0.25)';
+    c.beginPath();
+    c.arc(btn.cx, btn.cy + 1.5, r + 2, 0, Math.PI * 2);
+    c.fill();
+
+    // Glowing halo for active speed button
+    if (isActive) {
+      var glowColor = btn.speedLevel === 0 ? 'rgba(251, 146, 60, 0.55)' : 'rgba(74, 222, 128, 0.65)';
+      var halo = c.createRadialGradient(btn.cx, btn.cy, r * 0.5, btn.cx, btn.cy, r * 1.65);
+      halo.addColorStop(0, glowColor);
+      halo.addColorStop(1, 'rgba(74, 222, 128, 0)');
+      c.fillStyle = halo;
+      c.beginPath();
+      c.arc(btn.cx, btn.cy, r * 1.65, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Tactile button cap
+    var btnGrad = c.createLinearGradient(btn.cx, btn.cy - r, btn.cx, btn.cy + r);
+    if (isActive) {
+      if (btn.speedLevel === 0) {
+        btnGrad.addColorStop(0, '#fed7aa');
+        btnGrad.addColorStop(1, '#fb923c');
+      } else {
+        btnGrad.addColorStop(0, '#fef08a');
+        btnGrad.addColorStop(0.5, '#86efac');
+        btnGrad.addColorStop(1, '#22c55e');
+      }
+    } else {
+      btnGrad.addColorStop(0, '#ffffff');
+      btnGrad.addColorStop(1, '#e2e8f0');
+    }
+
+    c.fillStyle = btnGrad;
+    c.beginPath();
+    c.arc(btn.cx, btn.cy, r, 0, Math.PI * 2);
+    c.fill();
+
+    c.strokeStyle = isActive
+      ? (btn.speedLevel === 0 ? '#c2410c' : '#15803d')
+      : bodyCol.stroke;
+    c.lineWidth = isActive ? 2 : 1.5;
+    c.stroke();
+
+    // Specular pill
+    c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+    c.beginPath();
+    c.ellipse(btn.cx, btn.cy - r * 0.42, r * 0.52, r * 0.2, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Crisp numeral label
+    c.fillStyle = isActive ? '#0f172a' : '#334155';
+    c.font = '800 ' + Math.round(r * 1.05) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(String(btn.speedLevel), btn.cx, btn.cy + 0.5);
+    c.restore();
+  }
+
+  // 4. Render Fan Body / Stand / Mount behind the blades
+  function drawFanBody(c, state, m, geo, nowMs) {
+    var bodyCol = resolveColor(state.bodyColor || 'teal');
+    var R = m.bladeRadius;
+    var hr = m.hubRadius;
+    var style = geo.style;
+    var activeSpeed = typeof state.speedLevel === 'number' ? state.speedLevel : 0;
+    var speedAbs = Math.abs(state.angularVelocity || 0);
+    var rpmNorm = typeof state.rpmNorm === 'number' ? clamp(state.rpmNorm, 0, 1) : clamp(speedAbs / 18, 0, 1);
+
+    c.save();
+
+    if (style === 'desk') {
+      // Rear motor housing peeking behind hub
+      c.save();
+      c.translate(geo.headCx, geo.headCy);
+      c.scale(geo.headScaleX, 1);
+      var motGrad = c.createRadialGradient(-hr * 0.3, -hr * 0.3, 4, 0, 0, hr * 1.35);
+      motGrad.addColorStop(0, bodyCol.light);
+      motGrad.addColorStop(0.65, bodyCol.hex);
+      motGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = motGrad;
+      c.beginPath();
+      c.arc(0, 0, hr * 1.28, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.5;
+      c.stroke();
+      c.restore();
+
+      // Curved sturdy neck flexing from base to oscillating head
+      var neckW = hr * 0.62;
+      var baseTopY = geo.baseY - R * 0.10;
+      c.beginPath();
+      c.moveTo(m.cx - neckW * 0.72, baseTopY);
+      c.quadraticCurveTo(m.cx - neckW * 0.4, (baseTopY + geo.headCy) * 0.52, geo.headCx - neckW * 0.48, geo.headCy);
+      c.lineTo(geo.headCx + neckW * 0.48, geo.headCy);
+      c.quadraticCurveTo(m.cx + neckW * 0.4, (baseTopY + geo.headCy) * 0.52, m.cx + neckW * 0.72, baseTopY);
+      c.closePath();
+
+      var neckGrad = c.createLinearGradient(m.cx - neckW, 0, m.cx + neckW, 0);
+      neckGrad.addColorStop(0, bodyCol.dark);
+      neckGrad.addColorStop(0.35, bodyCol.light);
+      neckGrad.addColorStop(0.7, bodyCol.hex);
+      neckGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = neckGrad;
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      // Rounded retro-cute oval base with 3D skirt
+      var baseRx = R * 0.66;
+      var baseRy = R * 0.20;
+      // Lower skirt
+      c.fillStyle = bodyCol.dark;
+      c.beginPath();
+      c.ellipse(m.cx, geo.baseY + R * 0.05, baseRx, baseRy, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      // Top face of oval base
+      var baseGrad = c.createLinearGradient(m.cx, geo.baseY - baseRy, m.cx, geo.baseY + baseRy);
+      baseGrad.addColorStop(0, bodyCol.light);
+      baseGrad.addColorStop(0.45, bodyCol.hex);
+      baseGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = baseGrad;
+      c.beginPath();
+      c.ellipse(m.cx, geo.baseY, baseRx, baseRy, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      // Specular rim highlight on base
+      c.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.ellipse(m.cx, geo.baseY - 2, baseRx * 0.85, baseRy * 0.65, 0, Math.PI * 1.1, Math.PI * 1.9);
+      c.stroke();
+
+      // 4 clickable physical speed buttons
+      for (var i = 0; i < geo.speedBtns.length; i++) {
+        drawSpeedButton(c, geo.speedBtns[i], activeSpeed, bodyCol);
+      }
+    } else if (style === 'pedestal') {
+      var footY = m.cy + R * 1.12;
+      var podY = geo.baseY;
+
+      // Weighted floor base
+      var footRx = R * 0.56;
+      var footRy = R * 0.115;
+      c.fillStyle = bodyCol.dark;
+      c.beginPath();
+      c.ellipse(m.cx, footY + 4, footRx, footRy, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.2;
+      c.stroke();
+
+      var footGrad = c.createLinearGradient(m.cx, footY - footRy, m.cx, footY + footRy);
+      footGrad.addColorStop(0, bodyCol.light);
+      footGrad.addColorStop(0.5, bodyCol.hex);
+      footGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = footGrad;
+      c.beginPath();
+      c.ellipse(m.cx, footY, footRx, footRy, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.2;
+      c.stroke();
+
+      // Lower outer pole (colored)
+      var outerPoleW = clamp(hr * 0.55, 12, 22);
+      var outerGrad = c.createLinearGradient(m.cx - outerPoleW * 0.5, 0, m.cx + outerPoleW * 0.5, 0);
+      outerGrad.addColorStop(0, bodyCol.dark);
+      outerGrad.addColorStop(0.35, bodyCol.light);
+      outerGrad.addColorStop(0.7, bodyCol.hex);
+      outerGrad.addColorStop(1, bodyCol.dark);
+      roundRectPath(c, m.cx - outerPoleW * 0.5, podY, outerPoleW, footY - podY, 4);
+      c.fillStyle = outerGrad;
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2;
+      c.stroke();
+
+      // Upper telescoping chrome pole up to oscillating head
+      var innerW = outerPoleW * 0.65;
+      c.beginPath();
+      c.moveTo(m.cx - innerW * 0.5, podY);
+      c.lineTo(geo.headCx - innerW * 0.45, geo.headCy);
+      c.lineTo(geo.headCx + innerW * 0.45, geo.headCy);
+      c.lineTo(m.cx + innerW * 0.5, podY);
+      c.closePath();
+      var chromeGrad = c.createLinearGradient(m.cx - innerW, 0, m.cx + innerW, 0);
+      chromeGrad.addColorStop(0, '#94a3b8');
+      chromeGrad.addColorStop(0.35, '#f8fafc');
+      chromeGrad.addColorStop(0.7, '#cbd5e1');
+      chromeGrad.addColorStop(1, '#64748b');
+      c.fillStyle = chromeGrad;
+      c.fill();
+      c.strokeStyle = '#475569';
+      c.lineWidth = 2;
+      c.stroke();
+
+      // Rear motor dome
+      c.save();
+      c.translate(geo.headCx, geo.headCy);
+      c.scale(geo.headScaleX, 1);
+      c.fillStyle = bodyCol.hex;
+      c.beginPath();
+      c.arc(0, 0, hr * 1.24, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.2;
+      c.stroke();
+      c.restore();
+
+      // Control pod on the pole
+      var podW = clamp(R * 0.28, 30, 44);
+      var podH = clamp(R * 0.56, 76, 108);
+      var podGrad = c.createLinearGradient(m.cx - podW * 0.5, podY - podH * 0.5, m.cx + podW * 0.5, podY + podH * 0.5);
+      podGrad.addColorStop(0, bodyCol.light);
+      podGrad.addColorStop(0.5, bodyCol.hex);
+      podGrad.addColorStop(1, bodyCol.dark);
+      roundRectPath(c, m.cx - podW * 0.5, podY - podH * 0.5, podW, podH, podW * 0.45);
+      c.fillStyle = podGrad;
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.2;
+      c.stroke();
+
+      for (var p = 0; p < geo.speedBtns.length; p++) {
+        drawSpeedButton(c, geo.speedBtns[p], activeSpeed, bodyCol);
+      }
+    } else if (style === 'ceiling') {
+      var ceilingY = 18;
+      // Downrod
+      var rodW = clamp(hr * 0.42, 10, 16);
+      var rodGrad = c.createLinearGradient(m.cx - rodW * 0.5, 0, m.cx + rodW * 0.5, 0);
+      rodGrad.addColorStop(0, '#94a3b8');
+      rodGrad.addColorStop(0.4, '#f8fafc');
+      rodGrad.addColorStop(1, '#64748b');
+      c.beginPath();
+      c.moveTo(m.cx - rodW * 0.5, ceilingY);
+      c.lineTo(geo.headCx - rodW * 0.5, geo.headCy);
+      c.lineTo(geo.headCx + rodW * 0.5, geo.headCy);
+      c.lineTo(m.cx + rodW * 0.5, ceilingY);
+      c.closePath();
+      c.fillStyle = rodGrad;
+      c.fill();
+      c.strokeStyle = '#475569';
+      c.lineWidth = 2;
+      c.stroke();
+
+      // Ceiling canopy dome
+      var canopyW = clamp(R * 0.46, 54, 86);
+      var canopyH = clamp(R * 0.16, 18, 28);
+      var canGrad = c.createLinearGradient(m.cx, ceilingY, m.cx, ceilingY + canopyH);
+      canGrad.addColorStop(0, bodyCol.light);
+      canGrad.addColorStop(0.6, bodyCol.hex);
+      canGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = canGrad;
+      c.beginPath();
+      c.moveTo(m.cx - canopyW * 0.5, ceilingY);
+      c.quadraticCurveTo(m.cx - canopyW * 0.45, ceilingY + canopyH, m.cx - rodW * 0.75, ceilingY + canopyH);
+      c.lineTo(m.cx + rodW * 0.75, ceilingY + canopyH);
+      c.quadraticCurveTo(m.cx + canopyW * 0.45, ceilingY + canopyH, m.cx + canopyW * 0.5, ceilingY);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.2;
+      c.stroke();
+
+      // Motor housing behind blades
+      c.save();
+      c.translate(geo.headCx, geo.headCy);
+      c.scale(geo.headScaleX, 1);
+      var housingGrad = c.createRadialGradient(-hr * 0.3, -hr * 0.3, 4, 0, 0, hr * 1.45);
+      housingGrad.addColorStop(0, bodyCol.light);
+      housingGrad.addColorStop(0.6, bodyCol.hex);
+      housingGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = housingGrad;
+      c.beginPath();
+      c.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.5;
+      c.stroke();
+      c.restore();
+
+      // Dangling beaded brass/gold pull-chain with cute star/acorn fob
+      if (geo.pullChain) {
+        var pc = geo.pullChain;
+        var swayX = Math.sin((nowMs || 0) * 0.003 + rpmNorm * 3) * (2 + rpmNorm * 6);
+        var chainLen = pc.bottomY - pc.topY;
+        var beadCount = Math.max(5, Math.floor(chainLen / 8.5));
+        for (var bIdx = 0; bIdx <= beadCount; bIdx++) {
+          var bf = bIdx / beadCount;
+          var bx = pc.x + swayX * bf;
+          var by = pc.topY + chainLen * bf;
+          c.fillStyle = '#d97706';
+          c.beginPath();
+          c.arc(bx, by, 3.1, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#fef08a';
+          c.beginPath();
+          c.arc(bx - 0.8, by - 0.8, 1.3, 0, Math.PI * 2);
+          c.fill();
+        }
+        // Acorn / Star fob at end
+        var fx = pc.x + swayX;
+        var fy = pc.bottomY + pc.fobR * 0.55;
+        // Cute wooden acorn/star fob
+        var fobGrad = c.createRadialGradient(fx - 3, fy - 3, 2, fx, fy, pc.fobR);
+        fobGrad.addColorStop(0, '#fef08a');
+        fobGrad.addColorStop(0.55, '#f59e0b');
+        fobGrad.addColorStop(1, '#b45309');
+        c.fillStyle = fobGrad;
+        c.beginPath();
+        c.ellipse(fx, fy, pc.fobR * 0.78, pc.fobR, 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#92400e';
+        c.lineWidth = 2;
+        c.stroke();
+
+        // Acorn cap
+        c.fillStyle = bodyCol.hex;
+        c.beginPath();
+        c.ellipse(fx, fy - pc.fobR * 0.68, pc.fobR * 0.86, pc.fobR * 0.42, 0, Math.PI, Math.PI * 2);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = bodyCol.stroke;
+        c.lineWidth = 1.8;
+        c.stroke();
+
+        // Tiny star embossing on fob
+        c.fillStyle = '#fffbeb';
+        drawStarPath(c, fx, fy + pc.fobR * 0.14, pc.fobR * 0.42, pc.fobR * 0.19, 5);
+        c.fill();
+      }
+    } else if (style === 'pinwheel') {
+      var stickW = clamp(R * 0.11, 12, 20);
+      var stickTopY = geo.headCy;
+      var stickBotY = geo.floorY - R * 0.04;
+
+      // Playful striped wooden dowel stick
+      c.save();
+      c.beginPath();
+      c.moveTo(geo.headCx - stickW * 0.5, stickTopY);
+      c.lineTo(m.cx - stickW * 0.5, stickBotY);
+      c.lineTo(m.cx + stickW * 0.5, stickBotY);
+      c.lineTo(geo.headCx + stickW * 0.5, stickTopY);
+      c.closePath();
+      c.clip();
+
+      var woodGrad = c.createLinearGradient(m.cx - stickW, 0, m.cx + stickW, 0);
+      woodGrad.addColorStop(0, '#f59e0b');
+      woodGrad.addColorStop(0.4, '#fef3c7');
+      woodGrad.addColorStop(1, '#d97706');
+      c.fillStyle = woodGrad;
+      c.fillRect(m.cx - stickW * 2, stickTopY, stickW * 4, stickBotY - stickTopY);
+
+      // Candy stripes along dowel
+      c.fillStyle = bodyCol.hex;
+      c.globalAlpha = 0.65;
+      for (var sy = stickTopY - 20; sy < stickBotY + 30; sy += 28) {
+        c.beginPath();
+        c.moveTo(m.cx - stickW * 1.5, sy);
+        c.lineTo(m.cx + stickW * 1.5, sy + 14);
+        c.lineTo(m.cx + stickW * 1.5, sy + 24);
+        c.lineTo(m.cx - stickW * 1.5, sy + 10);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+
+      // Stick outline
+      c.beginPath();
+      c.moveTo(geo.headCx - stickW * 0.5, stickTopY);
+      c.lineTo(m.cx - stickW * 0.5, stickBotY);
+      c.lineTo(m.cx + stickW * 0.5, stickBotY);
+      c.lineTo(geo.headCx + stickW * 0.5, stickTopY);
+      c.closePath();
+      c.strokeStyle = '#92400e';
+      c.lineWidth = 2;
+      c.stroke();
+
+      // Cute wooden holder stand at bottom
+      var holderGrad = c.createLinearGradient(m.cx, stickBotY - 12, m.cx, stickBotY + 12);
+      holderGrad.addColorStop(0, bodyCol.light);
+      holderGrad.addColorStop(0.6, bodyCol.hex);
+      holderGrad.addColorStop(1, bodyCol.dark);
+      c.fillStyle = holderGrad;
+      c.beginPath();
+      c.ellipse(m.cx, stickBotY, R * 0.32, R * 0.09, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2.2;
+      c.stroke();
+
+      // Wooden collar & fluttering ribbon tail tied to the stick
+      var collarY = geo.headCy + hr * 1.15;
+      var collarX = m.cx + (geo.headCx - m.cx) * 0.72;
+      var ribTime = (nowMs || 0) * (0.004 + rpmNorm * 0.014);
+      var ribSpread = 0.25 + rpmNorm * 0.95;
+
+      var ribColors = [bodyCol.hex, '#facc15'];
+      for (var rIdx = 0; rIdx < 2; rIdx++) {
+        var dir = rIdx === 0 ? 1 : -1;
+        var ribLen = R * (0.58 + rIdx * 0.1);
+        c.save();
+        c.strokeStyle = ribColors[rIdx];
+        c.lineWidth = clamp(R * 0.055, 6, 10);
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(collarX, collarY);
+        for (var seg = 1; seg <= 10; seg++) {
+          var f = seg / 10;
+          var rx = collarX + (dir * 18 + rpmNorm * R * 0.55) * f + Math.sin(ribTime + f * 4 + rIdx) * (6 + rpmNorm * 12) * f;
+          var ry = collarY + ribLen * (1 - rpmNorm * 0.45) * f + Math.cos(ribTime + f * 3.5 + rIdx) * (4 + ribSpread * 8) * f;
+          c.lineTo(rx, ry);
+        }
+        c.stroke();
+        c.restore();
+      }
+
+      // Cute wooden collar knot
+      roundRectPath(c, collarX - stickW * 0.78, collarY - 7, stickW * 1.56, 14, 7);
+      c.fillStyle = bodyCol.light;
+      c.fill();
+      c.strokeStyle = bodyCol.stroke;
+      c.lineWidth = 2;
+      c.stroke();
+    } else if (style === 'rocket') {
+      // Launch pad base & thruster struts
+      var padY = geo.baseY + R * 0.14;
+      var padGrad = c.createLinearGradient(m.cx, padY - 16, m.cx, padY + 16);
+      padGrad.addColorStop(0, '#e2e8f0');
+      padGrad.addColorStop(0.5, '#94a3b8');
+      padGrad.addColorStop(1, '#475569');
+      c.fillStyle = padGrad;
+      c.beginPath();
+      c.ellipse(m.cx, padY, R * 0.56, R * 0.12, 0, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = '#334155';
+      c.lineWidth = 2.2;
+      c.stroke();
+
+      // Struts up to nacelle
+      c.strokeStyle = '#64748b';
+      c.lineWidth = clamp(R * 0.08, 8, 14);
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(m.cx - R * 0.28, padY - 2);
+      c.lineTo(geo.headCx - R * 0.18, geo.headCy + R * 0.85);
+      c.moveTo(m.cx + R * 0.28, padY - 2);
+      c.lineTo(geo.headCx + R * 0.18, geo.headCy + R * 0.85);
+      c.stroke();
+
+      // Side rocket stabilizer fins + breeze thrusters
+      c.save();
+      c.translate(geo.headCx, geo.headCy);
+      c.scale(geo.headScaleX, 1);
+
+      var finSides = [-1, 1];
+      for (var fs = 0; fs < 2; fs++) {
+        var side = finSides[fs];
+        // Glowing breeze thruster flame when spinning
+        if (speedAbs > 0.6) {
+          var flamePulse = 0.85 + 0.15 * Math.sin((nowMs || 0) * 0.025 + fs);
+          var flameLen = R * (0.22 + rpmNorm * 0.34) * flamePulse;
+          var fx = side * R * 1.03;
+          var fy = R * 0.34;
+          var fGrad = c.createLinearGradient(fx, fy, fx, fy + flameLen);
+          fGrad.addColorStop(0, '#ffffff');
+          fGrad.addColorStop(0.3, '#38bdf8');
+          fGrad.addColorStop(0.75, '#fb923c');
+          fGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+          c.fillStyle = fGrad;
+          c.beginPath();
+          c.moveTo(fx - 10, fy);
+          c.quadraticCurveTo(fx, fy + flameLen * 1.15, fx + 10, fy);
+          c.closePath();
+          c.fill();
+        }
+
+        // Stabilizer fin
+        c.fillStyle = bodyCol.hex;
+        c.beginPath();
+        c.moveTo(side * R * 0.88, -R * 0.18);
+        c.quadraticCurveTo(side * R * 1.24, R * 0.02, side * R * 1.14, R * 0.36);
+        c.lineTo(side * R * 0.84, R * 0.28);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = bodyCol.stroke;
+        c.lineWidth = 2.4;
+        c.stroke();
+
+        // Thruster pod nozzle
+        roundRectPath(c, side * R * 0.95 - 10, R * 0.18, 20, 22, 6);
+        c.fillStyle = '#475569';
+        c.fill();
+        c.strokeStyle = '#1e293b';
+        c.lineWidth = 2;
+        c.stroke();
+      }
+
+      // Rocket-nacelle shroud ring behind the blades
+      var shroudOuter = R * 1.06;
+      var shroudInner = R * 0.90;
+      var shroudGrad = c.createLinearGradient(0, -shroudOuter, 0, shroudOuter);
+      shroudGrad.addColorStop(0, '#f8fafc');
+      shroudGrad.addColorStop(0.5, '#cbd5e1');
+      shroudGrad.addColorStop(1, '#64748b');
+
+      c.fillStyle = shroudGrad;
+      c.beginPath();
+      c.arc(0, 0, shroudOuter, 0, Math.PI * 2);
+      c.arc(0, 0, shroudInner, 0, Math.PI * 2, true);
+      c.fill();
+      c.strokeStyle = '#334155';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.arc(0, 0, shroudOuter, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath();
+      c.arc(0, 0, shroudInner, 0, Math.PI * 2);
+      c.stroke();
+
+      // Colored accent band & cute rivets on shroud
+      c.strokeStyle = bodyCol.hex;
+      c.lineWidth = Math.max(4, (shroudOuter - shroudInner) * 0.34);
+      c.beginPath();
+      c.arc(0, 0, (shroudOuter + shroudInner) * 0.5, 0, Math.PI * 2);
+      c.stroke();
+
+      var rivetR = (shroudOuter + shroudInner) * 0.5;
+      for (var rv = 0; rv < 8; rv++) {
+        var ra = rv * (Math.PI / 4) + Math.PI / 8;
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.arc(Math.cos(ra) * rivetR, Math.sin(ra) * rivetR, 2.3, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+
+    c.restore();
+  }
+
+  // 5. All 6 Blade Shapes (drawn along +X from r0 to R)
+  function traceBladeShape(c, shape, r0, R) {
+    c.beginPath();
+    if (shape === 'round') {
+      // Chubby friendly rounded paddle
+      c.moveTo(r0, -R * 0.08);
+      c.bezierCurveTo(R * 0.32, -R * 0.14, R * 0.42, -R * 0.40, R * 0.72, -R * 0.38);
+      c.bezierCurveTo(R * 0.99, -R * 0.35, R * 1.02, -R * 0.12, R * 1.00, 0);
+      c.bezierCurveTo(R * 1.02, R * 0.12, R * 0.99, R * 0.35, R * 0.72, R * 0.38);
+      c.bezierCurveTo(R * 0.42, R * 0.40, R * 0.32, R * 0.14, r0, R * 0.08);
+      c.closePath();
+    } else if (shape === 'pinwheel') {
+      // Origami folded-triangle pinwheel vane
+      c.moveTo(r0, 0);
+      c.lineTo(R * 0.44, -R * 0.35);
+      c.quadraticCurveTo(R * 0.80, -R * 0.36, R * 0.99, -R * 0.04);
+      c.quadraticCurveTo(R * 0.92, R * 0.24, R * 0.56, R * 0.24);
+      c.lineTo(r0, R * 0.08);
+      c.closePath();
+    } else if (shape === 'turbo') {
+      // Sleek swept scimitar jet-turbine fin
+      c.moveTo(r0, -R * 0.09);
+      c.bezierCurveTo(R * 0.38, -R * 0.28, R * 0.72, -R * 0.34, R * 0.98, -R * 0.14);
+      c.quadraticCurveTo(R * 1.03, -R * 0.03, R * 0.96, R * 0.09);
+      c.bezierCurveTo(R * 0.74, R * 0.06, R * 0.46, R * 0.18, r0, R * 0.10);
+      c.closePath();
+    } else if (shape === 'petal') {
+      // Lush heart-notched flower petal blade
+      c.moveTo(r0, -R * 0.07);
+      c.bezierCurveTo(R * 0.34, -R * 0.16, R * 0.56, -R * 0.42, R * 0.86, -R * 0.32);
+      c.bezierCurveTo(R * 1.02, -R * 0.26, R * 1.03, -R * 0.06, R * 0.89, 0);
+      c.bezierCurveTo(R * 1.03, R * 0.06, R * 1.02, R * 0.26, R * 0.86, R * 0.32);
+      c.bezierCurveTo(R * 0.56, R * 0.42, R * 0.34, R * 0.16, r0, R * 0.07);
+      c.closePath();
+    } else if (shape === 'star') {
+      // Playful chunky 5-point-inspired star-tip blade
+      c.moveTo(r0, -R * 0.08);
+      c.lineTo(R * 0.46, -R * 0.13);
+      c.quadraticCurveTo(R * 0.58, -R * 0.37, R * 0.67, -R * 0.34);
+      c.lineTo(R * 0.74, -R * 0.16);
+      c.quadraticCurveTo(R * 0.96, -R * 0.09, R * 1.01, 0);
+      c.quadraticCurveTo(R * 0.96, R * 0.09, R * 0.74, R * 0.16);
+      c.lineTo(R * 0.67, R * 0.34);
+      c.quadraticCurveTo(R * 0.58, R * 0.37, R * 0.46, R * 0.13);
+      c.lineTo(r0, R * 0.08);
+      c.closePath();
+    } else {
+      // 'classic' real teardrop/paddle fan blade with curved sweep
+      c.moveTo(r0, -R * 0.085);
+      c.bezierCurveTo(R * 0.36, -R * 0.24, R * 0.68, -R * 0.34, R * 0.94, -R * 0.21);
+      c.bezierCurveTo(R * 1.03, -R * 0.13, R * 1.03, R * 0.13, R * 0.92, R * 0.23);
+      c.bezierCurveTo(R * 0.68, R * 0.32, R * 0.38, R * 0.18, r0, R * 0.085);
+      c.closePath();
+    }
+  }
+
+  function drawSingleBlade(c, shape, r0, R, col, isHighlighted, isCounted, nowMs) {
+    c.save();
+
+    // Highlight halo or Counted shimmer outline
+    if (isHighlighted || isCounted) {
+      c.save();
+      traceBladeShape(c, shape, r0, R);
+      if (isHighlighted) {
+        c.shadowColor = 'rgba(250, 204, 21, 0.92)';
+        c.shadowBlur = 18;
+        c.strokeStyle = '#fde047';
+        c.lineWidth = 7;
+        c.stroke();
+      } else {
+        var shimmer = 0.55 + 0.35 * Math.sin((nowMs || 0) * 0.008);
+        c.strokeStyle = 'rgba(253, 224, 71, ' + shimmer.toFixed(2) + ')';
+        c.lineWidth = 5;
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    // Main fill gradient
+    var grad = c.createLinearGradient(r0, -R * 0.32, R, R * 0.32);
+    grad.addColorStop(0, col.light);
+    grad.addColorStop(0.52, col.hex);
+    grad.addColorStop(1, col.dark);
+
+    traceBladeShape(c, shape, r0, R);
+    c.fillStyle = grad;
+    c.fill();
+
+    // Shape-specific surface shading & highlights
+    if (shape === 'pinwheel') {
+      // Two-tone origami fold facet
+      c.save();
+      traceBladeShape(c, shape, r0, R);
+      c.clip();
+      c.fillStyle = col.light;
+      c.globalAlpha = 0.55;
+      c.beginPath();
+      c.moveTo(r0, 0);
+      c.lineTo(R * 0.44, -R * 0.35);
+      c.lineTo(R * 0.99, -R * 0.04);
+      c.closePath();
+      c.fill();
+
+      c.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(r0, 0);
+      c.lineTo(R * 0.97, -R * 0.03);
+      c.stroke();
+      c.restore();
+    } else if (shape === 'turbo') {
+      // Aerodynamic accent stripe
+      c.save();
+      traceBladeShape(c, shape, r0, R);
+      c.clip();
+      c.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+      c.lineWidth = clamp(R * 0.042, 3, 7);
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(R * 0.28, -R * 0.08);
+      c.quadraticCurveTo(R * 0.62, -R * 0.16, R * 0.90, -R * 0.06);
+      c.stroke();
+      c.restore();
+    } else if (shape === 'petal') {
+      // Delicate inner petal vein highlight
+      c.save();
+      traceBladeShape(c, shape, r0, R);
+      c.clip();
+      c.strokeStyle = 'rgba(255, 255, 255, 0.50)';
+      c.lineWidth = 2;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(R * 0.26, -R * 0.02);
+      c.quadraticCurveTo(R * 0.56, -R * 0.14, R * 0.82, -R * 0.14);
+      c.moveTo(R * 0.26, R * 0.02);
+      c.quadraticCurveTo(R * 0.56, R * 0.14, R * 0.82, R * 0.14);
+      c.stroke();
+      c.restore();
+    } else if (shape === 'star') {
+      // Inner star sparkle highlight
+      c.save();
+      c.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      drawStarPath(c, R * 0.72, 0, R * 0.12, R * 0.055, 5, 0);
+      c.fill();
+      c.restore();
+    } else {
+      // Glossy highlight streak for classic & round
+      c.save();
+      traceBladeShape(c, shape, r0, R);
+      c.clip();
+      c.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+      c.lineWidth = clamp(R * 0.05, 4, 8);
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(R * 0.28, -R * 0.08);
+      c.quadraticCurveTo(R * 0.58, -R * 0.22, R * 0.86, -R * 0.12);
+      c.stroke();
+      c.restore();
+    }
+
+    // Crisp outline
+    traceBladeShape(c, shape, r0, R);
+    c.strokeStyle = isHighlighted ? '#ca8a04' : col.stroke;
+    c.lineWidth = isHighlighted ? 3 : 2.3;
+    c.lineJoin = 'round';
+    c.stroke();
+
+    c.restore();
+  }
+
+  // Motion blur sweep arcs behind fast-spinning blades
+  function drawMotionBlur(c, state, m, geo, bladeCount, bladeAngleFn) {
+    var vel = state.angularVelocity || 0;
+    var absVel = Math.abs(vel);
+    if (absVel <= 7) return;
+
+    var blurNorm = clamp((absVel - 7) / 11, 0, 1);
+    var sign = vel >= 0 ? 1 : -1;
+    var sweep = 0.22 + blurNorm * 0.42;
+    var R = m.bladeRadius;
+    var innerR = m.hubRadius * 1.1;
+
+    c.save();
+    c.translate(geo.headCx, geo.headCy);
+    c.scale(geo.headScaleX, 1);
+
+    for (var i = 0; i < bladeCount; i++) {
+      var colId = (state.bladeColors && state.bladeColors[i]) || 'blue';
+      var col = resolveColor(colId);
+      var a = bladeAngleFn(i);
+      var aStart = a - sign * sweep;
+      var aEnd = a;
+
+      c.fillStyle = col.hex;
+      c.globalAlpha = 0.10 + blurNorm * 0.16;
+      c.beginPath();
+      c.arc(0, 0, R * 0.96, aStart, aEnd, sign < 0);
+      c.arc(0, 0, innerR, aEnd, aStart, sign >= 0);
+      c.closePath();
+      c.fill();
+    }
+    c.restore();
+  }
+
+  // 7. Center Hub / Cap
+  function drawHub(c, state, m, geo) {
+    var hubCol = resolveColor(state.hubColor || 'yellow');
+    var hr = m.hubRadius;
+
+    c.save();
+    c.translate(geo.headCx, geo.headCy);
+    c.scale(geo.headScaleX, 1);
+
+    // Soft drop shadow under hub
+    c.fillStyle = 'rgba(15, 23, 42, 0.16)';
+    c.beginPath();
+    c.arc(0, 3, hr * 1.04, 0, Math.PI * 2);
+    c.fill();
+
+    // Metallic trim ring
+    var rimGrad = c.createLinearGradient(-hr, -hr, hr, hr);
+    rimGrad.addColorStop(0, '#f8fafc');
+    rimGrad.addColorStop(0.5, '#cbd5e1');
+    rimGrad.addColorStop(1, '#64748b');
+    c.fillStyle = rimGrad;
+    c.beginPath();
+    c.arc(0, 0, hr * 1.04, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = '#475569';
+    c.lineWidth = 1.8;
+    c.stroke();
+
+    // Glossy domed cap
+    var capR = hr * 0.88;
+    var capGrad = c.createRadialGradient(-capR * 0.32, -capR * 0.34, capR * 0.1, 0, 0, capR);
+    capGrad.addColorStop(0, hubCol.light);
+    capGrad.addColorStop(0.52, hubCol.hex);
+    capGrad.addColorStop(1, hubCol.dark);
+    c.fillStyle = capGrad;
+    c.beginPath();
+    c.arc(0, 0, capR, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = hubCol.stroke;
+    c.lineWidth = 2;
+    c.stroke();
+
+    // Specular crescent highlight
+    c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+    c.beginPath();
+    c.ellipse(-capR * 0.28, -capR * 0.34, capR * 0.36, capR * 0.18, -Math.PI * 0.22, 0, Math.PI * 2);
+    c.fill();
+
+    c.restore();
+  }
+
+  // 8. Die-cut Stickers Rendering
+  function getStickerSpringScale(bornAt, nowMs) {
+    if (!bornAt || !nowMs) return 1;
+    var elapsed = nowMs - bornAt;
+    if (elapsed < 0 || elapsed >= 350) return 1;
+    var t = elapsed / 350;
+    if (t < 0.35) {
+      return 0.35 + (t / 0.35) * 0.88; // quick pop to 1.23
+    }
+    var rem = (t - 0.35) / 0.65;
+    return 1 + Math.cos(rem * Math.PI * 1.5) * 0.23 * (1 - rem);
+  }
+
+  function drawDieCutSticker(c, sx, sy, emoji, scale, radius) {
+    var r = (radius || 19) * scale;
+    c.save();
+    c.translate(sx, sy);
+
+    // Soft drop shadow
+    c.fillStyle = 'rgba(15, 23, 42, 0.22)';
+    c.beginPath();
+    c.arc(0, 2.5, r, 0, Math.PI * 2);
+    c.fill();
+
+    // Die-cut white sticker backing
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+    c.lineWidth = 1.5;
+    c.stroke();
+
+    // Crisp emoji
+    var fontSize = Math.round(r * 1.28);
+    c.font = fontSize + 'px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(emoji || '⭐', 0, 1.5);
+    c.restore();
+  }
+
+  function drawStickers(c, state, m, geo, nowMs, targetFilter) {
+    var stickers = state.stickers;
+    if (!stickers || !stickers.length) return;
+
+    var bladeCount = Math.max(1, state.bladeCount || 3);
+    var angle = state.angle || 0;
+    var stickerBaseR = clamp(m.bladeRadius * 0.125, 13, 21);
+
+    for (var i = 0; i < stickers.length; i++) {
+      var st = stickers[i];
+      if (!st) continue;
+      var target = st.target || 'blade';
+      if (targetFilter && target !== targetFilter) continue;
+
+      var xNorm = st.xNorm !== undefined ? st.xNorm : (st.localX || 0);
+      var yNorm = st.yNorm !== undefined ? st.yNorm : (st.localY || 0);
+      var sx = geo.headCx;
+      var sy = geo.headCy;
+
+      if (target === 'hub') {
+        var ca = Math.cos(angle);
+        var sa = Math.sin(angle);
+        sx = geo.headCx + (xNorm * ca - yNorm * sa) * m.hubRadius * geo.headScaleX;
+        sy = geo.headCy + (xNorm * sa + yNorm * ca) * m.hubRadius;
+      } else if (target === 'blade') {
+        var bi = (((st.bladeIndex || 0) % bladeCount) + bladeCount) % bladeCount;
+        var bladeBaseAngle = bi * ((Math.PI * 2) / bladeCount);
+        var popS = (state.bladePopScales && typeof state.bladePopScales[bi] === 'number')
+          ? state.bladePopScales[bi]
+          : 1;
+        var hiS = state.highlightedBlade === bi ? 1.1 : 1.0;
+        var sAngle = angle + bladeBaseAngle + (st.angleOffset || 0);
+        var sr = (st.radiusRatio || 0.56) * m.bladeRadius * popS * hiS;
+        sx = geo.headCx + Math.cos(sAngle) * sr * geo.headScaleX;
+        sy = geo.headCy + Math.sin(sAngle) * sr;
+      } else if (target === 'body') {
+        sx = m.cx + xNorm * m.bladeRadius;
+        sy = geo.baseY + yNorm * m.bladeRadius;
+      }
+
+      var spring = getStickerSpringScale(st.bornAt, nowMs);
+      drawDieCutSticker(c, sx, sy, st.emoji, spring, stickerBaseR);
+    }
+  }
+
+  function drawDraggingSticker(c, state, m, nowMs) {
+    var drag = state.draggingSticker;
+    if (!drag) return;
+    var dx = drag.x !== undefined ? drag.x : drag.canvasX;
+    var dy = drag.y !== undefined ? drag.y : drag.canvasY;
+    if (typeof dx !== 'number' || typeof dy !== 'number') return;
+
+    var dragR = clamp(m.bladeRadius * 0.145, 16, 24);
+    var pulse = 1 + 0.08 * Math.sin((nowMs || 0) * 0.012);
+
+    c.save();
+    // Glowing drop-ring preview
+    var ringR = dragR * 1.45 * pulse;
+    var isGoodTarget = drag.validTarget !== false && drag.targetZone !== 'bg';
+    var ringGrad = c.createRadialGradient(dx, dy, dragR * 0.6, dx, dy, ringR);
+    ringGrad.addColorStop(0, isGoodTarget ? 'rgba(56, 189, 248, 0.35)' : 'rgba(248, 113, 113, 0.22)');
+    ringGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    c.fillStyle = ringGrad;
+    c.beginPath();
+    c.arc(dx, dy, ringR, 0, Math.PI * 2);
+    c.fill();
+
+    c.setLineDash([5, 4]);
+    c.strokeStyle = isGoodTarget ? '#0284c7' : '#ef4444';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(dx, dy, dragR * 1.25, 0, Math.PI * 2);
+    c.stroke();
+    c.setLineDash([]);
+    c.restore();
+
+    drawDieCutSticker(c, dx, dy - 6, drag.emoji, 1.14, dragR);
+  }
+
+  // 9. Optional Translucent Safety Cage
+  function drawSafetyCage(c, m, geo) {
+    var cageR = m.bladeRadius * 1.07;
+    var innerR = m.hubRadius * 1.05;
+
+    c.save();
+    c.translate(geo.headCx, geo.headCy);
+    c.scale(geo.headScaleX, 1);
+
+    // 12 radial chrome guard spokes
+    c.strokeStyle = 'rgba(255, 255, 255, 0.56)';
+    c.lineWidth = 2;
+    for (var s = 0; s < 12; s++) {
+      var a = (s * Math.PI * 2) / 12;
+      c.beginPath();
+      c.moveTo(Math.cos(a) * innerR, Math.sin(a) * innerR);
+      c.lineTo(Math.cos(a) * cageR, Math.sin(a) * cageR);
+      c.stroke();
+    }
+
+    // Concentric guard wire rings
+    var ringFracs = [0.40, 0.62, 0.82];
+    for (var r = 0; r < ringFracs.length; r++) {
+      var rr = cageR * ringFracs[r];
+      c.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(0, 0, rr, 0, Math.PI * 2);
+      c.stroke();
+
+      c.strokeStyle = 'rgba(255, 255, 255, 0.66)';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.arc(0, 0, rr, 0, Math.PI * 2);
+      c.stroke();
+    }
+
+    // Outer chrome bezel ring
+    c.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+    c.lineWidth = 5.5;
+    c.beginPath();
+    c.arc(0, 0, cageR, 0, Math.PI * 2);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(248, 250, 252, 0.82)';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.arc(0, 0, cageR, 0, Math.PI * 2);
+    c.stroke();
+
+    // 4 cute safety clips
+    for (var cl = 0; cl < 4; cl++) {
+      var ca = cl * (Math.PI * 0.5);
+      c.save();
+      c.rotate(ca);
+      roundRectPath(c, cageR - 5, -6, 10, 12, 3);
+      c.fillStyle = '#e2e8f0';
+      c.fill();
+      c.strokeStyle = '#64748b';
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.restore();
+    }
+
+    c.restore();
+  }
+
+  // 10. Sparkle Burst Particles
+  function spawnSparkles(x, y, color, count) {
+    var total = typeof count === 'number' ? count : 14;
+    var baseCol = color ? resolveColor(color) : null;
+    for (var i = 0; i < total; i++) {
+      var angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.45;
+      var speed = 75 + Math.random() * 175;
+      var colHex = baseCol && Math.random() < 0.55
+        ? (Math.random() < 0.5 ? baseCol.hex : baseCol.light)
+        : SPARKLE_PALETTE[Math.floor(Math.random() * SPARKLE_PALETTE.length)];
+      burstSparkles.push({
+        x: x,
+        y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 35,
+        size: 5 + Math.random() * 6,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 8,
+        isStar: Math.random() < 0.65,
+        color: colHex,
+        life: 0,
+        maxLife: 0.55 + Math.random() * 0.35
+      });
+    }
+  }
+
+  function updateAndDrawBurstSparkles(c, dt) {
+    if (!burstSparkles.length) return;
+    c.save();
+    for (var i = burstSparkles.length - 1; i >= 0; i--) {
+      var p = burstSparkles[i];
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        burstSparkles.splice(i, 1);
+        continue;
+      }
+      p.vy += 190 * dt;
+      p.vx *= (1 - 1.5 * dt);
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vRot * dt;
+
+      var t = p.life / p.maxLife;
+      var scale = t < 0.25 ? (0.4 + (t / 0.25) * 0.6) : (1 - (t - 0.25) / 0.75);
+      c.globalAlpha = clamp(1 - t * t, 0, 1);
+      c.fillStyle = p.color;
+      if (p.isStar) {
+        drawStarPath(c, p.x, p.y, p.size * scale, p.size * 0.44 * scale, 4, p.rot);
+        c.fill();
+      } else {
+        c.beginPath();
+        c.arc(p.x, p.y, p.size * 0.55 * scale, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+    c.restore();
+  }
+
+  // Main 60fps render function
+  function renderFrame(state, dt, nowMs) {
+    if (!canvas || !ctx) return;
+    var s = state || {};
+    var now = typeof nowMs === 'number' ? nowMs : (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    var safeDt = typeof dt === 'number' && !isNaN(dt)
+      ? clamp(dt, 0, 0.1)
+      : (lastRenderMs ? clamp((now - lastRenderMs) / 1000, 0, 0.1) : 0.016);
+    lastRenderMs = now;
+
+    // Keep backing store synchronized if layout changed
+    if (canvas.clientWidth && canvas.clientHeight) {
+      var expectedDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (
+        Math.abs(canvas.width - Math.round(canvas.clientWidth * expectedDpr)) > 2 ||
+        Math.abs(canvas.height - Math.round(canvas.clientHeight * expectedDpr)) > 2
+      ) {
+        resize();
+      }
+    }
+
+    var m = metrics;
+    var geo = getStyleGeometry(s, m);
+
+    ctx.save();
+    ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
+
+    // 1. Backdrop
+    drawBackdrop(ctx, s, m, geo, now);
+
+    // 2. Wind particles behind/around fan
+    updateAndDrawWind(ctx, s, m, geo, safeDt, now);
+
+    // 3. Fan stand / mount / body + body stickers
+    drawFanBody(ctx, s, m, geo, now);
+    drawStickers(ctx, s, m, geo, now, 'body');
+
+    // 4. Fan blades + motion blur
+    var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 3);
+    var baseAngle = s.angle || 0;
+    var bladeShape = s.bladeShape || 'classic';
+
+    function bladeAngleAt(idx) {
+      return baseAngle + (idx * (Math.PI * 2)) / Math.max(1, bladeCount);
+    }
+
+    if (bladeCount > 0) {
+      drawMotionBlur(ctx, s, m, geo, bladeCount, bladeAngleAt);
+
+      for (var i = 0; i < bladeCount; i++) {
+        var bAngle = bladeAngleAt(i);
+        var popS = (s.bladePopScales && typeof s.bladePopScales[i] === 'number')
+          ? s.bladePopScales[i]
+          : 1;
+        var isHighlighted = s.highlightedBlade === i;
+        var isCounted = !!(s.countedBlades && s.countedBlades[i]);
+        var scaleBoost = popS * (isHighlighted ? 1.1 : 1.0);
+        var colId = (s.bladeColors && s.bladeColors[i]) || 'blue';
+        var col = resolveColor(colId);
+
+        ctx.save();
+        ctx.translate(geo.headCx, geo.headCy);
+        ctx.scale(geo.headScaleX, 1);
+        ctx.rotate(bAngle);
+        ctx.scale(scaleBoost, scaleBoost);
+        drawSingleBlade(ctx, bladeShape, m.hubRadius * 0.65, m.bladeRadius, col, isHighlighted, isCounted, now);
+        ctx.restore();
+      }
+    }
+
+    // 5. Upright Blade Number Badges (inner 42% radius, clear of outer sticker zone)
+    if (s.showBladeNumbers !== false && bladeCount > 0) {
+      var speedAbs = Math.abs(s.angularVelocity || 0);
+      var rpmNorm = typeof s.rpmNorm === 'number' ? clamp(s.rpmNorm, 0, 1) : clamp(speedAbs / 18, 0, 1);
+      var badgeAlpha = (s.speedLevel >= 3 && rpmNorm > 0.80)
+        ? 0.45
+        : (s.speedLevel >= 3 && rpmNorm > 0.65 ? 1.0 - ((rpmNorm - 0.65) / 0.15) * 0.55 : 1.0);
+      var badgeR = clamp(m.bladeRadius * 0.11, 10, 17);
+
+      ctx.save();
+      ctx.globalAlpha = clamp(badgeAlpha, 0.45, 1);
+      for (var n = 0; n < bladeCount; n++) {
+        var na = bladeAngleAt(n);
+        var popN = (s.bladePopScales && typeof s.bladePopScales[n] === 'number') ? s.bladePopScales[n] : 1;
+        var hiN = s.highlightedBlade === n;
+        var nr = m.bladeRadius * 0.43 * popN * (hiN ? 1.1 : 1.0);
+        var bx = geo.headCx + Math.cos(na) * nr * geo.headScaleX;
+        var by = geo.headCy + Math.sin(na) * nr;
+        var bCol = resolveColor((s.bladeColors && s.bladeColors[n]) || 'blue');
+
+        // Pill shadow
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
+        ctx.beginPath();
+        ctx.arc(bx, by + 1.5, badgeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // White badge circle
+        ctx.fillStyle = hiN ? '#fef08a' : 'rgba(255, 255, 255, 0.96)';
+        ctx.beginPath();
+        ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = hiN ? '#ca8a04' : bCol.stroke;
+        ctx.lineWidth = hiN ? 2.6 : 2;
+        ctx.stroke();
+
+        // Upright numeral
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 ' + Math.round(badgeR * 1.12) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(n + 1), bx, by + 0.5);
+      }
+      ctx.restore();
+    }
+
+    // 6. Blade Stickers (rendered cleanly above blades & number badges)
+    drawStickers(ctx, s, m, geo, now, 'blade');
+
+    // 7. Center Hub + Hub Stickers
+    drawHub(ctx, s, m, geo);
+    drawStickers(ctx, s, m, geo, now, 'hub');
+
+    // 8. Optional Translucent Safety Cage
+    if (s.cageOn === true) {
+      drawSafetyCage(ctx, m, geo);
+    }
+
+    // 9. Floating Dragging Sticker (always on top of cage)
+    drawDraggingSticker(ctx, s, m, now);
+
+    // 10. Sparkle Burst Particles
+    updateAndDrawBurstSparkles(ctx, safeDt);
+
+    ctx.restore();
+  }
+
+  // Hit testing matching exact render geometry
+  function pointToSegmentDist(px, py, x1, y1, x2, y2) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var lenSq = dx * dx + dy * dy;
+    if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+    var t = clamp(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  function hitTest(canvasX, canvasY, state) {
+    var s = state || {};
+    var m = metrics;
+    var geo = getStyleGeometry(s, m);
+    var result = {
+      zone: 'bg',
+      bladeIndex: -1,
+      speedLevel: -1,
+      localX: 0,
+      localY: 0,
+      radiusRatio: 0,
+      angleOffset: 0
+    };
+
+    // 1. Speed Buttons (Desk / Pedestal)
+    for (var i = 0; i < geo.speedBtns.length; i++) {
+      var btn = geo.speedBtns[i];
+      if (Math.hypot(canvasX - btn.cx, canvasY - btn.cy) <= btn.hitR) {
+        result.zone = 'speedBtn';
+        result.speedLevel = btn.speedLevel;
+        return result;
+      }
+    }
+
+    // 2. Pull chain (Ceiling fan)
+    if (geo.style === 'ceiling' && geo.pullChain) {
+      var pc = geo.pullChain;
+      var distChain = pointToSegmentDist(
+        canvasX, canvasY,
+        pc.x, pc.topY,
+        pc.x, pc.bottomY + pc.fobR
+      );
+      if (distChain <= pc.hitPad) {
+        result.zone = 'pullchain';
+        return result;
+      }
+    }
+
+    // 3. Center Hub (account for oscillation & foreshortening)
+    var hdx = (canvasX - geo.headCx) / geo.headScaleX;
+    var hdy = canvasY - geo.headCy;
+    var hubDist = Math.hypot(hdx, hdy);
+    if (hubDist <= m.hubRadius * 1.15) {
+      var ang = -(s.angle || 0);
+      var ca = Math.cos(ang);
+      var sa = Math.sin(ang);
+      var nx = hdx / m.hubRadius;
+      var ny = hdy / m.hubRadius;
+      result.zone = 'hub';
+      result.localX = nx * ca - ny * sa;
+      result.localY = nx * sa + ny * ca;
+      result.radiusRatio = hubDist / m.bladeRadius;
+      return result;
+    }
+
+    // 4. Blades
+    var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 3);
+    if (bladeCount > 0 && hubDist > m.hubRadius * 0.85 && hubDist <= m.bladeRadius * 1.15) {
+      var tapAngle = Math.atan2(hdy, hdx);
+      var baseAngle = s.angle || 0;
+      var bestIdx = -1;
+      var bestOffset = Infinity;
+
+      for (var b = 0; b < bladeCount; b++) {
+        var bAngle = baseAngle + (b * (Math.PI * 2)) / bladeCount;
+        var diff = normalizeAngle(tapAngle - bAngle);
+        if (Math.abs(diff) < Math.abs(bestOffset)) {
+          bestOffset = diff;
+          bestIdx = b;
+        }
+      }
+
+      if (bestIdx !== -1) {
+        var popS = (s.bladePopScales && typeof s.bladePopScales[bestIdx] === 'number')
+          ? s.bladePopScales[bestIdx]
+          : 1;
+        var hiS = s.highlightedBlade === bestIdx ? 1.1 : 1.0;
+        var effR = m.bladeRadius * popS * hiS;
+        var ratio = hubDist / effR;
+        // Blade envelope half-angle (generous near hub, sleek near tip, capped so adjacent blades don't collide)
+        var maxSlotHalf = Math.PI / bladeCount;
+        var shapeHalf = ratio < 0.45 ? 0.56 : (ratio < 0.85 ? 0.48 : 0.38);
+        var hitHalfAngle = Math.min(maxSlotHalf, shapeHalf);
+
+        if (ratio <= 1.12 && Math.abs(bestOffset) <= hitHalfAngle) {
+          result.zone = 'blade';
+          result.bladeIndex = bestIdx;
+          result.radiusRatio = hubDist / m.bladeRadius;
+          result.angleOffset = bestOffset;
+          result.localX = Math.cos(bestOffset) * result.radiusRatio;
+          result.localY = Math.sin(bestOffset) * result.radiusRatio;
+          return result;
+        }
+      }
+    }
+
+    // 5. Fan Body / Stand / Mount
+    for (var r = 0; r < geo.bodyRects.length; r++) {
+      var br = geo.bodyRects[r];
+      var hitBody = false;
+      if (br.type === 'rect') {
+        hitBody = canvasX >= br.x && canvasX <= br.x + br.w &&
+                  canvasY >= br.y && canvasY <= br.y + br.h;
+      } else if (br.type === 'ellipse') {
+        var ex = (canvasX - br.cx) / br.rx;
+        var ey = (canvasY - br.cy) / br.ry;
+        hitBody = (ex * ex + ey * ey) <= 1.0;
+      } else if (br.type === 'ring') {
+        var rdx = (canvasX - br.cx) / (br.scaleX || 1);
+        var rdy = canvasY - br.cy;
+        var rd = Math.hypot(rdx, rdy);
+        hitBody = rd >= br.innerR && rd <= br.outerR;
+      }
+      if (hitBody) {
+        result.zone = 'body';
+        result.localX = (canvasX - m.cx) / m.bladeRadius;
+        result.localY = (canvasY - geo.baseY) / m.bladeRadius;
+        return result;
+      }
+    }
+
+    return result;
+  }
+
+  window.FanWorkshop = window.FanWorkshop || {};
+  window.FanWorkshop.Renderer = {
+    init: init,
+    resize: resize,
+    getMetrics: getMetrics,
+    spawnSparkles: spawnSparkles,
+    renderFrame: renderFrame,
+    hitTest: hitTest
+  };
+})();
+
+(function () {
+  'use strict';
+
+  const FW = (window.FanWorkshop = window.FanWorkshop || {});
+
+  // ===========================================================================
+  // CONSTANTS & CONFIGURATION
+  // ===========================================================================
+  const STORAGE_KEY = 'tlh_fan_workshop_v1';
+  const SPEED_RAD_PER_SEC = [0, 2.8, 7.2, 15.5];
+  const MAX_SPEED_RAD = 15.5;
+  const MAX_STICKERS = 24;
+  const COUNT_STEP_MS = 650;
+  const ORDER_ADVANCE_MS = 2400;
+
+  const DEFAULT_DESIGN = {
+    bladeCount: 3,
+    bladeColors: ['blue', 'blue', 'blue'],
+    bladeShape: 'classic',
+    fanStyle: 'desk',
+    bodyColor: 'teal',
+    hubColor: 'yellow',
+    cageOn: false,
+    oscillateOn: false,
+    reverseSpin: false,
+    speedLevel: 0,
+    stickers: [],
+    stars: 0
+  };
+
+  // ===========================================================================
+  // MODULE ACCESSORS
+  // ===========================================================================
+  function getData() {
+    return FW.Data || {
+      COLORS: [{ id: 'blue', name: 'Blue', hex: '#3b82f6' }],
+      BLADE_SHAPES: [{ id: 'classic', name: 'Classic', icon: '🌀' }],
+      FAN_STYLES: [{ id: 'desk', name: 'Desk Fan', icon: '🌀' }],
+      STICKERS: [{ id: 'star', name: 'Star', emoji: '⭐' }],
+      getColorById: (id) => ({ id: id || 'blue', name: 'Blue', hex: '#3b82f6' }),
+      getBladeShapeById: (id) => ({ id: id || 'classic', name: 'Classic', icon: '🌀' }),
+      getFanStyleById: (id) => ({ id: id || 'desk', name: 'Desk Fan', icon: '🌀' }),
+      getStickerById: (id) => ({ id: id || 'star', name: 'Star', emoji: '⭐' }),
+      getNumberWord: (n) => String(n),
+      getOrder: () => ({ id: 'order_1', prompt: 'Build a fan with 4 blades!', checks: [{ type: 'blades', value: 4, label: '4 Blades' }] })
+    };
+  }
+
+  function getAudio() {
+    return FW.Audio || null;
+  }
+
+  function getRenderer() {
+    return FW.Renderer || null;
+  }
+
+  function getAppSettings() {
+    try {
+      if (window.app && window.app.settings) {
+        return window.app.settings;
+      }
+    } catch (e) {}
+    return {};
+  }
+
+  function getMaxBlades() {
+    const s = getAppSettings();
+    const raw = parseInt(s.fanMaxBlades, 10);
+    if (isNaN(raw)) return 10;
+    return Math.max(2, Math.min(10, raw));
+  }
+
+  function getShowBladeNumbers() {
+    const s = getAppSettings();
+    if (typeof s.fanShowBladeNumbers === 'boolean') return s.fanShowBladeNumbers;
+    if (typeof s.fanBladeNumbers === 'boolean') return s.fanBladeNumbers;
+    if (typeof s.showBladeNumbers === 'boolean') return s.showBladeNumbers;
+    return true;
+  }
+
+  function getWindEffects() {
+    const s = getAppSettings();
+    if (typeof s.fanWindEffects === 'boolean') return s.fanWindEffects;
+    if (typeof s.windEffects === 'boolean') return s.windEffects;
+    return true;
+  }
+
+  function getFanSoundHum() {
+    const s = getAppSettings();
+    if (typeof s.fanSoundHum === 'boolean') return s.fanSoundHum;
+    return true;
+  }
+
+  function getDefaultMode() {
+    const s = getAppSettings();
+    return s.fanDefaultMode === 'orders' ? 'orders' : 'build';
+  }
+
+  function isFanActive() {
+    if (!isOpen) return false;
+    if (window.app && window.app.currentView && window.app.currentView !== 'fan') {
+      return false;
+    }
+    return true;
+  }
+
+  // ===========================================================================
+  // STATE
+  // ===========================================================================
+  const state = {
+    // Persisted design fields
+    bladeCount: 3,
+    bladeColors: ['blue', 'blue', 'blue'],
+    bladeShape: 'classic',
+    fanStyle: 'desk',
+    bodyColor: 'teal',
+    hubColor: 'yellow',
+    cageOn: false,
+    oscillateOn: false,
+    reverseSpin: false,
+    speedLevel: 0,
+    stickers: [],
+    stars: 0,
+
+    // Runtime animation & UI fields passed to Renderer.renderFrame
+    angle: 0,
+    angularVelocity: 0,
+    oscPhase: 0,
+    pullChainStretch: 0,
+    bladePopScales: [1, 1, 1],
+    highlightedBlade: -1,
+    countedBlades: [false, false, false],
+    showBladeNumbers: true,
+    windEffects: true,
+    draggingSticker: null
+  };
+
+  let initialized = false;
+  let isOpen = false;
+  let rAFId = null;
+  let lastFrameTime = 0;
+
+  let currentMode = 'build'; // 'build' | 'orders'
+  let activeTab = 'blades';  // 'blades' | 'colors' | 'style' | 'stickers'
+  let colorTarget = 'all';   // 'all' | 'each' | 'body' | 'hub'
+  let selectedColorId = 'blue';
+  let selectedStickerId = null;
+
+  let orderIndex = 0;
+  let currentOrder = null;
+  let orderCompletedLock = false;
+  let lastAppliedDefaultMode = null;
+
+  let isCountingTour = false;
+  let saveTimer = null;
+  let lastTickAt = 0;
+  let lastSectorIndex = 0;
+
+  const activeTimers = new Set();
+
+  // Pointer interaction state
+  let fanDrag = {
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    prevX: 0,
+    prevY: 0,
+    prevAngle: 0,
+    prevTime: 0,
+    moved: false,
+    initialHit: null
+  };
+
+  let stickerDrag = {
+    active: false,
+    pointerId: null,
+    stickerId: null,
+    startX: 0,
+    startY: 0,
+    isDragging: false,
+    ghostEl: null
+  };
+
+  // DOM Cache
+  const dom = {};
+
+  // ===========================================================================
+  // TIMER & PERSISTENCE HELPERS
+  // ===========================================================================
+  function addTimer(fn, delayMs) {
+    const id = setTimeout(() => {
+      activeTimers.delete(id);
+      fn();
+    }, delayMs);
+    activeTimers.add(id);
+    return id;
+  }
+
+  function clearAllTimers() {
+    activeTimers.forEach((id) => clearTimeout(id));
+    activeTimers.clear();
+  }
+
+  function loadState() {
+    const Data = getData();
+    const maxB = getMaxBlades();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return;
+
+      const count = parseInt(parsed.bladeCount, 10);
+      if (!isNaN(count)) {
+        state.bladeCount = Math.max(1, Math.min(maxB, count));
+      }
+
+      if (Array.isArray(parsed.bladeColors) && parsed.bladeColors.length > 0) {
+        const colors = [];
+        for (let i = 0; i < state.bladeCount; i++) {
+          const cid = parsed.bladeColors[i] || parsed.bladeColors[parsed.bladeColors.length - 1] || 'blue';
+          colors.push(Data.getColorById(cid).id);
+        }
+        state.bladeColors = colors;
+      } else {
+        state.bladeColors = new Array(state.bladeCount).fill('blue');
+      }
+
+      if (typeof parsed.bladeShape === 'string') {
+        state.bladeShape = Data.getBladeShapeById(parsed.bladeShape).id;
+      }
+      if (typeof parsed.fanStyle === 'string') {
+        state.fanStyle = Data.getFanStyleById(parsed.fanStyle).id;
+      }
+      if (typeof parsed.bodyColor === 'string') {
+        state.bodyColor = Data.getColorById(parsed.bodyColor).id;
+      }
+      if (typeof parsed.hubColor === 'string') {
+        state.hubColor = Data.getColorById(parsed.hubColor).id;
+      }
+      if (typeof parsed.cageOn === 'boolean') state.cageOn = parsed.cageOn;
+      if (typeof parsed.oscillateOn === 'boolean') state.oscillateOn = parsed.oscillateOn;
+      if (typeof parsed.reverseSpin === 'boolean') state.reverseSpin = parsed.reverseSpin;
+
+      const spd = parseInt(parsed.speedLevel, 10);
+      if (!isNaN(spd)) {
+        state.speedLevel = Math.max(0, Math.min(3, spd));
+      }
+
+      if (Array.isArray(parsed.stickers)) {
+        state.stickers = parsed.stickers
+          .filter((st) => st && typeof st === 'object' && st.id)
+          .slice(-MAX_STICKERS)
+          .map((st) => {
+            const def = Data.getStickerById(st.id);
+            const clean = Object.assign({}, st, {
+              id: def.id,
+              emoji: st.emoji || def.emoji
+            });
+            if (clean.target === 'blade' && (typeof clean.bladeIndex !== 'number' || clean.bladeIndex >= state.bladeCount)) {
+              clean.bladeIndex = 0;
+            }
+            return clean;
+          });
+      }
+
+      const stars = parseInt(parsed.stars, 10);
+      if (!isNaN(stars) && stars >= 0) {
+        state.stars = stars;
+      }
+    } catch (e) {
+      // Ignore corrupt storage and keep defaults
+    }
+
+    state.bladePopScales = new Array(state.bladeCount).fill(1);
+    state.countedBlades = new Array(state.bladeCount).fill(false);
+    state.highlightedBlade = -1;
+  }
+
+  function serializeState() {
+    return {
+      bladeCount: state.bladeCount,
+      bladeColors: state.bladeColors.slice(0, state.bladeCount),
+      bladeShape: state.bladeShape,
+      fanStyle: state.fanStyle,
+      bodyColor: state.bodyColor,
+      hubColor: state.hubColor,
+      cageOn: !!state.cageOn,
+      oscillateOn: !!state.oscillateOn,
+      reverseSpin: !!state.reverseSpin,
+      speedLevel: state.speedLevel,
+      stickers: state.stickers.slice(-MAX_STICKERS),
+      stars: state.stars || 0
+    };
+  }
+
+  function saveStateNow() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializeState()));
+    } catch (e) {}
+  }
+
+  function saveStateDebounced() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      saveStateNow();
+    }, 200);
+  }
+
+  // ===========================================================================
+  // AUDIO & VISUAL FEEDBACK HELPERS
+  // ===========================================================================
+  function unlockAudio() {
+    const Audio = getAudio();
+    if (Audio && typeof Audio.unlock === 'function') {
+      Audio.unlock();
+    }
+    try {
+      if (window.soundFX && typeof window.soundFX.unlockSilentMode === 'function') {
+        window.soundFX.unlockSilentMode();
+      }
+    } catch (e) {}
+  }
+
+  function speakText(text, onEnd) {
+    if (!text || !isFanActive()) return;
+    const Audio = getAudio();
+    if (Audio && typeof Audio.speak === 'function') {
+      Audio.speak(text, onEnd);
+    } else if (window.app && typeof window.app.speak === 'function') {
+      window.app.speak(text, null, onEnd);
+    }
+  }
+
+  function setLiveStatus(text) {
+    if (dom.liveStatus) {
+      dom.liveStatus.textContent = text;
+    }
+  }
+
+  function getFanGeometry() {
+    const Renderer = getRenderer();
+    const m = Renderer && typeof Renderer.getMetrics === 'function' ? Renderer.getMetrics() : null;
+    const rect = dom.canvas ? dom.canvas.getBoundingClientRect() : null;
+    const width = (m && m.width) || (rect && rect.width) || 360;
+    const height = (m && m.height) || (rect && rect.height) || 360;
+    const cx = (m && (m.cx ?? m.centerX ?? m.hubX)) || width * 0.5;
+    const cy = (m && (m.cy ?? m.centerY ?? m.hubY)) || height * 0.45;
+    const radius = (m && (m.fanRadius ?? m.bladeRadius ?? m.radius)) || Math.min(width, height) * 0.28;
+    return { width, height, cx, cy, radius };
+  }
+
+  function getBladeTipCoords(bladeIndex) {
+    const Renderer = getRenderer();
+    if (Renderer && typeof Renderer.getBladeTip === 'function') {
+      const pt = Renderer.getBladeTip(bladeIndex, state);
+      if (pt && typeof pt.x === 'number' && typeof pt.y === 'number') {
+        return pt;
+      }
+    }
+    const geo = getFanGeometry();
+    const count = Math.max(1, state.bladeCount);
+    const theta = state.angle + (bladeIndex * Math.PI * 2) / count;
+    return {
+      x: geo.cx + Math.cos(theta) * geo.radius * 0.82,
+      y: geo.cy + Math.sin(theta) * geo.radius * 0.82
+    };
+  }
+
+  function spawnSparkles(x, y, colorHex, count = 12) {
+    const Renderer = getRenderer();
+    if (!Renderer) return;
+    let sx = x;
+    let sy = y;
+    if (typeof sx !== 'number' || typeof sy !== 'number') {
+      const geo = getFanGeometry();
+      sx = geo.cx;
+      sy = geo.cy;
+    }
+    const hex = colorHex || getData().getColorById(state.bladeColors[0] || 'blue').hex;
+    if (typeof Renderer.spawnSparkles === 'function') {
+      Renderer.spawnSparkles(sx, sy, hex, count);
+    } else if (typeof Renderer.spawnBurst === 'function') {
+      Renderer.spawnBurst(sx, sy, hex, count);
+    } else if (typeof Renderer.addSparkles === 'function') {
+      Renderer.addSparkles(sx, sy, hex, count);
+    }
+  }
+
+  function burstStageConfetti() {
+    try {
+      if (!window.app || typeof window.app.burstConfetti !== 'function') return;
+      if (dom.canvas) {
+        const rect = dom.canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          window.app.burstConfetti(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42);
+          return;
+        }
+      }
+      window.app.burstConfetti();
+    } catch (e) {}
+  }
+
+  function renderImmediateFrame(now) {
+    const Renderer = getRenderer();
+    if (Renderer && typeof Renderer.renderFrame === 'function') {
+      Renderer.renderFrame(state, 0, now || performance.now());
+    }
+  }
+
+  // ===========================================================================
+  // UI BUILDING & SYNCHRONIZATION
+  // ===========================================================================
+  function buildBladePresets() {
+    if (!dom.bladePresets) return;
+    const maxB = getMaxBlades();
+    dom.bladePresets.innerHTML = '';
+    for (let n = 1; n <= maxB; n++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fan-preset-chip squish-btn';
+      btn.dataset.blades = String(n);
+      btn.textContent = String(n);
+      btn.setAttribute('aria-label', `${n} ${n === 1 ? 'blade' : 'blades'}`);
+      if (state.bladeCount === n) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+      } else {
+        btn.setAttribute('aria-pressed', 'false');
+      }
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        setBladeCount(n, true);
+      });
+      dom.bladePresets.appendChild(btn);
+    }
+  }
+
+  function buildBladeShapes() {
+    if (!dom.bladeShapes) return;
+    const Data = getData();
+    dom.bladeShapes.innerHTML = '';
+    (Data.BLADE_SHAPES || []).forEach((shape) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fan-shape-chip squish-btn';
+      btn.dataset.shape = shape.id;
+      btn.textContent = `${shape.icon} ${shape.name}`;
+      btn.setAttribute('aria-label', `${shape.name} blade shape`);
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        setBladeShape(shape.id, true);
+      });
+      dom.bladeShapes.appendChild(btn);
+    });
+  }
+
+  function buildColorSwatches() {
+    if (!dom.colorSwatches) return;
+    const Data = getData();
+    dom.colorSwatches.innerHTML = '';
+    (Data.COLORS || []).forEach((color) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fan-swatch squish-btn';
+      btn.dataset.color = color.id;
+      btn.setAttribute('aria-label', color.name);
+      btn.title = color.name;
+      btn.style.background = `radial-gradient(circle at 32% 30%, ${color.light || color.hex}, ${color.hex})`;
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        applyColorSelection(color.id);
+      });
+      dom.colorSwatches.appendChild(btn);
+    });
+  }
+
+  function buildStyleGrid() {
+    if (!dom.styleGrid) return;
+    const Data = getData();
+    dom.styleGrid.innerHTML = '';
+    (Data.FAN_STYLES || []).forEach((style) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fan-style-chip squish-btn';
+      btn.dataset.style = style.id;
+      btn.textContent = `${style.icon} ${style.name}`;
+      btn.setAttribute('aria-label', style.name);
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        setFanStyle(style.id, true);
+      });
+      dom.styleGrid.appendChild(btn);
+    });
+  }
+
+  function buildStickerTray() {
+    if (!dom.stickerTray) return;
+    const Data = getData();
+    dom.stickerTray.innerHTML = '';
+    (Data.STICKERS || []).forEach((st) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fan-sticker-item squish-btn';
+      btn.dataset.sticker = st.id;
+      btn.setAttribute('aria-label', `${st.name} sticker`);
+      btn.title = st.name;
+      btn.textContent = st.emoji;
+      btn.addEventListener('pointerdown', (e) => onStickerTrayPointerDown(e, st.id));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          unlockAudio();
+          autoPlaceSticker(st.id);
+        }
+      });
+      dom.stickerTray.appendChild(btn);
+    });
+  }
+
+  function updateBladeUI() {
+    const maxB = getMaxBlades();
+    if (dom.countNumber) dom.countNumber.textContent = String(state.bladeCount);
+    if (dom.countLabel) dom.countLabel.textContent = state.bladeCount === 1 ? 'Blade' : 'Blades';
+    if (dom.bladeDisplay) dom.bladeDisplay.textContent = String(state.bladeCount);
+
+    if (dom.bladeMinus) {
+      dom.bladeMinus.disabled = state.bladeCount <= 1;
+      dom.bladeMinus.style.opacity = state.bladeCount <= 1 ? '0.45' : '1';
+    }
+    if (dom.bladePlus) {
+      dom.bladePlus.disabled = state.bladeCount >= maxB;
+      dom.bladePlus.style.opacity = state.bladeCount >= maxB ? '0.45' : '1';
+    }
+
+    if (dom.bladePresets) {
+      const chips = dom.bladePresets.querySelectorAll('.fan-preset-chip');
+      chips.forEach((chip) => {
+        const active = Number(chip.dataset.blades) === state.bladeCount;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    if (dom.bladeShapes) {
+      const chips = dom.bladeShapes.querySelectorAll('.fan-shape-chip');
+      chips.forEach((chip) => {
+        const active = chip.dataset.shape === state.bladeShape;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    setLiveStatus(`${state.bladeCount} ${state.bladeCount === 1 ? 'fan blade' : 'fan blades'}`);
+  }
+
+  function updateColorUI() {
+    if (dom.colorTargetBtns) {
+      dom.colorTargetBtns.forEach((btn) => {
+        const active = btn.dataset.target === colorTarget;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+    if (dom.colorSwatches) {
+      const swatches = dom.colorSwatches.querySelectorAll('.fan-swatch');
+      swatches.forEach((sw) => {
+        const active = sw.dataset.color === selectedColorId;
+        sw.classList.toggle('active', active);
+        sw.setAttribute('aria-pressed', String(active));
+      });
+    }
+  }
+
+  function updateStyleAndSpeedUI() {
+    if (dom.speedBtns) {
+      dom.speedBtns.forEach((btn) => {
+        const active = Number(btn.dataset.speed) === state.speedLevel;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    if (dom.oscillateBtn) {
+      dom.oscillateBtn.setAttribute('aria-pressed', String(!!state.oscillateOn));
+    }
+    if (dom.cageBtn) {
+      dom.cageBtn.setAttribute('aria-pressed', String(!!state.cageOn));
+    }
+
+    if (dom.styleGrid) {
+      const chips = dom.styleGrid.querySelectorAll('.fan-style-chip');
+      chips.forEach((chip) => {
+        const active = chip.dataset.style === state.fanStyle;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    if (dom.styleCageToggle) {
+      dom.styleCageToggle.textContent = `🕸️ Cage: ${state.cageOn ? 'On' : 'Off'}`;
+      dom.styleCageToggle.classList.toggle('active', !!state.cageOn);
+      dom.styleCageToggle.setAttribute('aria-pressed', String(!!state.cageOn));
+    }
+    if (dom.styleOscToggle) {
+      dom.styleOscToggle.textContent = `↔️ Sway: ${state.oscillateOn ? 'On' : 'Off'}`;
+      dom.styleOscToggle.classList.toggle('active', !!state.oscillateOn);
+      dom.styleOscToggle.setAttribute('aria-pressed', String(!!state.oscillateOn));
+    }
+    if (dom.styleDirToggle) {
+      dom.styleDirToggle.textContent = `🔁 Spin: ${state.reverseSpin ? 'Left' : 'Right'}`;
+      dom.styleDirToggle.classList.toggle('active', !!state.reverseSpin);
+      dom.styleDirToggle.setAttribute('aria-pressed', String(!!state.reverseSpin));
+    }
+  }
+
+  function updateStickerUI() {
+    if (dom.stickerCountBadge) {
+      dom.stickerCountBadge.textContent = String(state.stickers.length);
+    }
+    if (dom.stickerUndoBtn) {
+      dom.stickerUndoBtn.disabled = state.stickers.length === 0;
+      dom.stickerUndoBtn.style.opacity = state.stickers.length === 0 ? '0.45' : '1';
+    }
+    if (dom.stickerClearBtn) {
+      dom.stickerClearBtn.disabled = state.stickers.length === 0;
+      dom.stickerClearBtn.style.opacity = state.stickers.length === 0 ? '0.45' : '1';
+    }
+    if (dom.stickerTray) {
+      const items = dom.stickerTray.querySelectorAll('.fan-sticker-item');
+      items.forEach((item) => {
+        const active = item.dataset.sticker === selectedStickerId;
+        item.classList.toggle('active', active);
+        if (active) {
+          item.style.borderColor = '#0284c7';
+          item.style.background = '#e0f2fe';
+        } else {
+          item.style.borderColor = '';
+          item.style.background = '';
+        }
+      });
+    }
+  }
+
+  function updateModeAndOrderUI() {
+    const isOrders = currentMode === 'orders';
+    if (dom.modeBuild) {
+      dom.modeBuild.classList.toggle('active', !isOrders);
+      dom.modeBuild.setAttribute('aria-pressed', String(!isOrders));
+    }
+    if (dom.modeOrders) {
+      dom.modeOrders.classList.toggle('active', isOrders);
+      dom.modeOrders.setAttribute('aria-pressed', String(isOrders));
+    }
+    if (dom.orderBar) {
+      dom.orderBar.classList.toggle('hidden', !isOrders);
+    }
+    if (dom.orderStars) {
+      dom.orderStars.textContent = `⭐ ${state.stars || 0}`;
+    }
+  }
+
+  function syncAllUI() {
+    updateBladeUI();
+    updateColorUI();
+    updateStyleAndSpeedUI();
+    updateStickerUI();
+    updateModeAndOrderUI();
+  }
+
+  function setTab(tabName) {
+    const valid = ['blades', 'colors', 'style', 'stickers'];
+    activeTab = valid.includes(tabName) ? tabName : 'blades';
+
+    if (dom.tabBtns) {
+      dom.tabBtns.forEach((btn) => {
+        const active = btn.dataset.tab === activeTab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    const panelMap = {
+      blades: dom.panelBlades,
+      colors: dom.panelColors,
+      style: dom.panelStyle,
+      stickers: dom.panelStickers
+    };
+    Object.keys(panelMap).forEach((key) => {
+      const el = panelMap[key];
+      if (el) el.classList.toggle('hidden', key !== activeTab);
+    });
+  }
+
+  // ===========================================================================
+  // BLADES & COUNTING CORE
+  // ===========================================================================
+  function stopCountTour(resetHighlight = true) {
+    isCountingTour = false;
+    clearAllTimers();
+    if (resetHighlight) {
+      state.highlightedBlade = -1;
+      state.countedBlades = new Array(state.bladeCount).fill(false);
+    }
+    if (dom.countBtn) {
+      dom.countBtn.classList.remove('active');
+      dom.countBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  function setBladeCount(n, speakFeedback = true) {
+    stopCountTour(true);
+    const Data = getData();
+    const Audio = getAudio();
+    const maxB = getMaxBlades();
+    const prev = state.bladeCount;
+    const target = Math.max(1, Math.min(maxB, Math.round(Number(n) || 1)));
+
+    const isMultiColored = new Set(state.bladeColors.slice(0, prev)).size > 1;
+    const fallbackColor = state.bladeColors[prev - 1] || 'blue';
+    const nextColors = [];
+
+    for (let i = 0; i < target; i++) {
+      if (i < prev && state.bladeColors[i]) {
+        nextColors.push(state.bladeColors[i]);
+      } else if (isMultiColored) {
+        const palette = Data.COLORS || [{ id: 'blue' }];
+        nextColors.push(palette[i % palette.length].id);
+      } else {
+        nextColors.push(fallbackColor);
+      }
+    }
+
+    const nextPopScales = [];
+    for (let i = 0; i < target; i++) {
+      if (i >= prev) {
+        nextPopScales.push(0.2);
+      } else {
+        nextPopScales.push(target < prev ? 1.12 : (state.bladePopScales[i] || 1));
+      }
+    }
+
+    state.bladeCount = target;
+    state.bladeColors = nextColors;
+    state.bladePopScales = nextPopScales;
+    state.countedBlades = new Array(target).fill(false);
+    state.highlightedBlade = -1;
+
+    // Filter out stickers attached to blades that no longer exist
+    state.stickers = state.stickers.filter((st) => st.target !== 'blade' || st.bladeIndex < target);
+
+    if (target > prev) {
+      if (Audio && typeof Audio.playBladeAdd === 'function') Audio.playBladeAdd(target);
+      const tip = getBladeTipCoords(target - 1);
+      spawnSparkles(tip.x, tip.y, Data.getColorById(nextColors[target - 1]).hex, 14);
+    } else if (target < prev) {
+      if (Audio && typeof Audio.playBladeRemove === 'function') Audio.playBladeRemove(target);
+      const geo = getFanGeometry();
+      spawnSparkles(geo.cx, geo.cy, Data.getColorById(nextColors[0]).hex, 10);
+    }
+
+    if (speakFeedback) {
+      const word = Data.getNumberWord(target);
+      speakText(target === 1 ? `${word} fan blade!` : `${word} fan blades!`);
+    }
+
+    if (dom.countNumber && window.app && typeof window.app.animatePop === 'function') {
+      window.app.animatePop(dom.countNumber);
+    }
+
+    updateBladeUI();
+    updateStickerUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function startCountTour() {
+    stopCountTour(true);
+    const Data = getData();
+    const Audio = getAudio();
+    const total = state.bladeCount;
+    if (total <= 0) return;
+
+    isCountingTour = true;
+    state.countedBlades = new Array(total).fill(false);
+    state.highlightedBlade = -1;
+
+    // Gently slow/pause spinning fan so toddler can clearly see each blade
+    if (state.speedLevel !== 0) {
+      state.speedLevel = 0;
+      updateStyleAndSpeedUI();
+      saveStateDebounced();
+    }
+
+    if (dom.countBtn) {
+      dom.countBtn.classList.add('active');
+      dom.countBtn.setAttribute('aria-pressed', 'true');
+    }
+
+    const initialDelay = 120;
+    for (let i = 0; i < total; i++) {
+      addTimer(() => {
+        if (!isOpen || !isCountingTour) return;
+        state.highlightedBlade = i;
+        state.countedBlades[i] = true;
+        state.bladePopScales[i] = 1.28;
+
+        const tip = getBladeTipCoords(i);
+        const cObj = Data.getColorById(state.bladeColors[i] || 'blue');
+        spawnSparkles(tip.x, tip.y, cObj.hex, 12);
+
+        if (Audio && typeof Audio.playCountStep === 'function') {
+          Audio.playCountStep(i + 1);
+        }
+        const word = Data.getNumberWord(i + 1);
+        speakText(`${word}!`);
+        setLiveStatus(`Counting blade ${i + 1} of ${total}`);
+      }, initialDelay + i * COUNT_STEP_MS);
+    }
+
+    addTimer(() => {
+      if (!isOpen || !isCountingTour) return;
+      state.highlightedBlade = -1;
+      isCountingTour = false;
+      if (dom.countBtn) {
+        dom.countBtn.classList.remove('active');
+        dom.countBtn.setAttribute('aria-pressed', 'false');
+      }
+
+      burstStageConfetti();
+      const totalWord = Data.getNumberWord(total);
+      speakText(
+        total === 1
+          ? `${totalWord} fan blade! Awesome counting!`
+          : `${totalWord} fan blades! Awesome counting!`
+      );
+      setLiveStatus(`${total} fan blades counted!`);
+
+      addTimer(() => {
+        if (!isCountingTour) {
+          state.countedBlades = new Array(state.bladeCount).fill(false);
+        }
+      }, 950);
+    }, initialDelay + total * COUNT_STEP_MS);
+  }
+
+  // ===========================================================================
+  // COLORS & RAINBOW PAINTING
+  // ===========================================================================
+  function applyColorSelection(colorId) {
+    const Data = getData();
+    const Audio = getAudio();
+    const color = Data.getColorById(colorId);
+    selectedColorId = color.id;
+    updateColorUI();
+
+    const geo = getFanGeometry();
+
+    if (colorTarget === 'all') {
+      for (let i = 0; i < state.bladeCount; i++) {
+        state.bladeColors[i] = color.id;
+        state.bladePopScales[i] = 1.15;
+      }
+      if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+      spawnSparkles(geo.cx, geo.cy, color.hex, 16);
+      speakText(`${color.name} fan blades!`);
+    } else if (colorTarget === 'each') {
+      if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+      speakText(`${color.name}! Tap a blade!`);
+      return; // Painting happens when tapping individual blades
+    } else if (colorTarget === 'body') {
+      state.bodyColor = color.id;
+      if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+      spawnSparkles(geo.cx, geo.cy + geo.radius * 0.85, color.hex, 14);
+      speakText(`${color.name} stand!`);
+    } else if (colorTarget === 'hub') {
+      state.hubColor = color.id;
+      if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+      spawnSparkles(geo.cx, geo.cy, color.hex, 14);
+      speakText(`${color.name} center!`);
+    }
+
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function applyRainbowBlades() {
+    const Data = getData();
+    const Audio = getAudio();
+    const palette = Data.COLORS || [{ id: 'red', hex: '#ef4444' }];
+
+    for (let i = 0; i < state.bladeCount; i++) {
+      state.bladeColors[i] = palette[i % palette.length].id;
+      state.bladePopScales[i] = 1.22;
+    }
+
+    if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+    const geo = getFanGeometry();
+    spawnSparkles(geo.cx, geo.cy, '#f43f5e', 18);
+    speakText('Rainbow fan blades!');
+
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  // ===========================================================================
+  // FAN STYLE, BLADE SHAPE, SPEED & TOGGLES
+  // ===========================================================================
+  function setBladeShape(shapeId, speakFeedback = true) {
+    const Data = getData();
+    const Audio = getAudio();
+    const shape = Data.getBladeShapeById(shapeId);
+    state.bladeShape = shape.id;
+
+    for (let i = 0; i < state.bladeCount; i++) {
+      state.bladePopScales[i] = 1.18;
+    }
+
+    if (Audio && typeof Audio.playBladeAdd === 'function') Audio.playBladeAdd(state.bladeCount);
+    const geo = getFanGeometry();
+    spawnSparkles(geo.cx, geo.cy, Data.getColorById(state.bladeColors[0]).hex, 12);
+
+    if (speakFeedback) {
+      speakText(`${shape.name} blades!`);
+    }
+
+    updateBladeUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function setFanStyle(styleId, speakFeedback = true) {
+    const Data = getData();
+    const Audio = getAudio();
+    const style = Data.getFanStyleById(styleId);
+    state.fanStyle = style.id;
+
+    for (let i = 0; i < state.bladeCount; i++) {
+      state.bladePopScales[i] = 1.14;
+    }
+
+    if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+    const geo = getFanGeometry();
+    spawnSparkles(geo.cx, geo.cy, Data.getColorById(state.bodyColor).hex, 14);
+
+    if (speakFeedback) {
+      speakText(`${style.name}!`);
+    }
+
+    updateStyleAndSpeedUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function setSpeed(level, speakFeedback = true) {
+    const Audio = getAudio();
+    const clamped = Math.max(0, Math.min(3, Math.round(Number(level) || 0)));
+    if (clamped > 0 && isCountingTour) {
+      stopCountTour(true);
+    }
+    state.speedLevel = clamped;
+
+    if (Audio && typeof Audio.playSpeedClick === 'function') {
+      Audio.playSpeedClick(clamped);
+    }
+
+    if (speakFeedback) {
+      const phrases = ['Fan off!', 'Gentle breeze!', 'Medium speed!', 'Super fast wind!'];
+      speakText(phrases[clamped]);
+    }
+
+    updateStyleAndSpeedUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function toggleOscillate() {
+    const Audio = getAudio();
+    state.oscillateOn = !state.oscillateOn;
+    if (Audio && typeof Audio.playSpeedClick === 'function') Audio.playSpeedClick(state.oscillateOn ? 2 : 0);
+    speakText(state.oscillateOn ? 'Sway on!' : 'Sway off!');
+    updateStyleAndSpeedUI();
+    saveStateDebounced();
+  }
+
+  function toggleCage() {
+    const Audio = getAudio();
+    state.cageOn = !state.cageOn;
+    if (Audio && typeof Audio.playSpeedClick === 'function') Audio.playSpeedClick(state.cageOn ? 1 : 0);
+    speakText(state.cageOn ? 'Safety cage on!' : 'Safety cage off!');
+    updateStyleAndSpeedUI();
+    saveStateDebounced();
+  }
+
+  function toggleReverseSpin() {
+    const Audio = getAudio();
+    state.reverseSpin = !state.reverseSpin;
+    if (Audio && typeof Audio.playSpeedClick === 'function') Audio.playSpeedClick(2);
+    speakText(state.reverseSpin ? 'Spin left!' : 'Spin right!');
+    updateStyleAndSpeedUI();
+    saveStateDebounced();
+  }
+
+  // ===========================================================================
+  // STICKERS (TAP-TO-STAMP & POINTER-DRAG)
+  // ===========================================================================
+  function addStickerToState(stickerObj, sparkleX, sparkleY) {
+    const Data = getData();
+    const Audio = getAudio();
+    const stDef = Data.getStickerById(stickerObj.id);
+
+    const record = Object.assign({}, stickerObj, {
+      id: stDef.id,
+      emoji: stDef.emoji,
+      bornAt: typeof stickerObj.bornAt === 'number' ? stickerObj.bornAt : performance.now()
+    });
+
+    if (state.stickers.length >= MAX_STICKERS) {
+      state.stickers.shift();
+    }
+    state.stickers.push(record);
+    selectedStickerId = stDef.id;
+
+    if (Audio && typeof Audio.playStickerPop === 'function') Audio.playStickerPop();
+    spawnSparkles(sparkleX, sparkleY, '#facc15', 14);
+
+    const count = state.stickers.length;
+    speakText(`${stDef.name} sticker! ${count} ${count === 1 ? 'sticker' : 'stickers'}!`);
+
+    updateStickerUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function autoPlaceSticker(stickerId) {
+    const count = state.stickers.length;
+    const hasHubSticker = state.stickers.some((st) => st.target === 'hub');
+    const geo = getFanGeometry();
+
+    if (count === 0 || !hasHubSticker) {
+      addStickerToState({ id: stickerId, target: 'hub', localX: 0, localY: 0 }, geo.cx, geo.cy);
+      return;
+    }
+
+    const bladeCount = Math.max(1, state.bladeCount);
+    const slot = (count - 1) % (bladeCount + 1);
+    if (slot < bladeCount) {
+      const existingOnBlade = state.stickers.filter((st) => st.target === 'blade' && st.bladeIndex === slot).length;
+      const radiusChoices = [0.76, 0.64, 0.85, 0.72];
+      const angleOffsets = [0, 0.16, -0.16, 0.08];
+      const tip = getBladeTipCoords(slot);
+      addStickerToState(
+        {
+          id: stickerId,
+          target: 'blade',
+          bladeIndex: slot,
+          radiusRatio: radiusChoices[existingOnBlade % radiusChoices.length],
+          angleOffset: angleOffsets[existingOnBlade % angleOffsets.length]
+        },
+        tip.x,
+        tip.y
+      );
+    } else {
+      const bodyCount = state.stickers.filter((st) => st.target === 'body').length;
+      const xOff = ((bodyCount % 3) - 1) * 0.22;
+      addStickerToState(
+        { id: stickerId, target: 'body', localX: xOff, localY: 0 },
+        geo.cx,
+        geo.cy + geo.radius * 0.85
+      );
+    }
+  }
+
+  function stampStickerFromHit(stickerId, hit, canvasX, canvasY) {
+    if (hit && hit.zone === 'blade') {
+      const bIdx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
+      addStickerToState(
+        {
+          id: stickerId,
+          target: 'blade',
+          bladeIndex: bIdx,
+          radiusRatio: typeof hit.radiusRatio === 'number' ? hit.radiusRatio : 0.55,
+          angleOffset: typeof hit.angleOffset === 'number' ? hit.angleOffset : 0,
+          localX: typeof hit.localX === 'number' ? hit.localX : 0,
+          localY: typeof hit.localY === 'number' ? hit.localY : 0
+        },
+        canvasX,
+        canvasY
+      );
+    } else if (hit && hit.zone === 'body') {
+      addStickerToState(
+        {
+          id: stickerId,
+          target: 'body',
+          localX: typeof hit.localX === 'number' ? hit.localX : (typeof hit.xOffset === 'number' ? hit.xOffset : 0),
+          localY: typeof hit.localY === 'number' ? hit.localY : (typeof hit.yOffset === 'number' ? hit.yOffset : 0)
+        },
+        canvasX,
+        canvasY
+      );
+    } else {
+      addStickerToState(
+        {
+          id: stickerId,
+          target: 'hub',
+          localX: hit && typeof hit.localX === 'number' ? hit.localX : (hit && typeof hit.xOffset === 'number' ? hit.xOffset : 0),
+          localY: hit && typeof hit.localY === 'number' ? hit.localY : (hit && typeof hit.yOffset === 'number' ? hit.yOffset : 0)
+        },
+        canvasX,
+        canvasY
+      );
+    }
+  }
+
+  function undoSticker() {
+    if (state.stickers.length === 0) return;
+    const Audio = getAudio();
+    state.stickers.pop();
+    if (Audio && typeof Audio.playBladeRemove === 'function') Audio.playBladeRemove(state.stickers.length);
+    speakText('Sticker removed!');
+    updateStickerUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  function clearStickers() {
+    if (state.stickers.length === 0) return;
+    const Audio = getAudio();
+    state.stickers = [];
+    if (Audio && typeof Audio.playBladeRemove === 'function') Audio.playBladeRemove(0);
+    speakText('Stickers cleared!');
+    updateStickerUI();
+    saveStateDebounced();
+    evaluateOrderProgress();
+  }
+
+  // ===========================================================================
+  // FAN ORDERS CHALLENGE MODE
+  // ===========================================================================
+  function checkOrderCondition(chk) {
+    if (!chk) return false;
+    const activeColors = state.bladeColors.slice(0, state.bladeCount);
+    switch (chk.type) {
+      case 'blades':
+        return state.bladeCount === chk.value;
+      case 'color':
+        return activeColors.length > 0 && activeColors.every((c) => c === chk.value);
+      case 'rainbow':
+        return state.bladeCount >= 3 && new Set(activeColors).size >= Math.min(3, state.bladeCount);
+      case 'stickers':
+        return state.stickers.length >= chk.value;
+      case 'speed':
+        return state.speedLevel >= chk.value;
+      case 'style':
+        return state.fanStyle === chk.value;
+      default:
+        return false;
+    }
+  }
+
+  function renderOrderChecks() {
+    if (!dom.orderChecks || !currentOrder) return false;
+    const checks = currentOrder.checks || [];
+    dom.orderChecks.innerHTML = '';
+    dom.orderChecks.style.flexWrap = 'wrap';
+    dom.orderChecks.style.justifyContent = 'center';
+
+    let allPassed = checks.length > 0;
+    checks.forEach((chk) => {
+      const passed = checkOrderCondition(chk);
+      if (!passed) allPassed = false;
+
+      const pill = document.createElement('span');
+      pill.className = 'fan-order-check-pill';
+      pill.textContent = `${passed ? '✅' : '⬜'} ${chk.label}`;
+      pill.style.display = 'inline-flex';
+      pill.style.alignItems = 'center';
+      pill.style.gap = '0.25rem';
+      pill.style.padding = '0.15rem 0.5rem';
+      pill.style.borderRadius = '9999px';
+      pill.style.fontSize = '0.75rem';
+      pill.style.fontWeight = '800';
+      pill.style.border = passed ? '2px solid #22c55e' : '2px solid #cbd5e1';
+      pill.style.background = passed ? '#dcfce7' : '#f8fafc';
+      pill.style.color = passed ? '#166534' : '#475569';
+      dom.orderChecks.appendChild(pill);
+    });
+    return allPassed;
+  }
+
+  function loadOrder(idx, speakPrompt = true) {
+    const Data = getData();
+    orderIndex = Math.max(0, Number(idx) || 0);
+    orderCompletedLock = false;
+    currentOrder = Data.getOrder(orderIndex, getMaxBlades());
+
+    if (dom.orderText && currentOrder) {
+      dom.orderText.textContent = currentOrder.prompt;
+    }
+    updateModeAndOrderUI();
+    renderOrderChecks();
+
+    if (speakPrompt && currentOrder && currentMode === 'orders') {
+      speakText(currentOrder.prompt);
+    }
+  }
+
+  function evaluateOrderProgress() {
+    if (currentMode !== 'orders' || !currentOrder) return;
+    const allPassed = renderOrderChecks();
+    if (allPassed && !orderCompletedLock) {
+      orderCompletedLock = true;
+      state.stars = (state.stars || 0) + 1;
+      updateModeAndOrderUI();
+      saveStateNow();
+
+      const Audio = getAudio();
+      if (Audio && typeof Audio.playOrderWin === 'function') {
+        Audio.playOrderWin();
+      }
+      burstStageConfetti();
+
+      // Spin fan briefly in celebration if off
+      if (state.speedLevel === 0) {
+        setSpeed(2, false);
+      }
+
+      speakText('Yay! You built the fan! Awesome job!');
+      setLiveStatus('Order complete! Great job!');
+
+      addTimer(() => {
+        if (!isOpen || currentMode !== 'orders') return;
+        loadOrder(orderIndex + 1, true);
+      }, ORDER_ADVANCE_MS);
+    }
+  }
+
+  function setMode(mode, options) {
+    const opts = options || {};
+    const targetMode = mode === 'orders' ? 'orders' : 'build';
+    currentMode = targetMode;
+    clearAllTimers();
+    isCountingTour = false;
+    state.highlightedBlade = -1;
+
+    updateModeAndOrderUI();
+    if (currentMode === 'orders') {
+      loadOrder(orderIndex, !opts.silent);
+    } else if (!opts.silent) {
+      const Data = getData();
+      const word = Data.getNumberWord(state.bladeCount);
+      speakText(`Build mode! ${word} ${state.bladeCount === 1 ? 'fan blade' : 'fan blades'}!`);
+    }
+  }
+
+  // ===========================================================================
+  // CANVAS & STICKER POINTER INTERACTIONS
+  // ===========================================================================
+  function getCanvasCoords(clientX, clientY) {
+    if (!dom.canvas) return { x: 0, y: 0, inside: false };
+    const rect = dom.canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const inside = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom;
+    return { x, y, inside };
+  }
+
+  function createStickerGhost(emoji, clientX, clientY) {
+    removeStickerGhost();
+    const el = document.createElement('div');
+    el.textContent = emoji;
+    el.style.position = 'fixed';
+    el.style.left = `${clientX}px`;
+    el.style.top = `${clientY}px`;
+    el.style.transform = 'translate(-50%, -50%) scale(1.25)';
+    el.style.fontSize = '2.5rem';
+    el.style.lineHeight = '1';
+    el.style.pointerEvents = 'none';
+    el.style.zIndex = '9999';
+    el.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.22))';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function removeStickerGhost() {
+    if (stickerDrag.ghostEl) {
+      try { stickerDrag.ghostEl.remove(); } catch (e) {}
+      stickerDrag.ghostEl = null;
+    }
+  }
+
+  function onStickerTrayPointerDown(e, stickerId) {
+    if (e.button !== undefined && e.button !== 0) return;
+    unlockAudio();
+    if (e.cancelable) e.preventDefault();
+
+    stickerDrag.active = true;
+    stickerDrag.pointerId = e.pointerId;
+    stickerDrag.stickerId = stickerId;
+    stickerDrag.startX = e.clientX;
+    stickerDrag.startY = e.clientY;
+    stickerDrag.isDragging = false;
+  }
+
+  function onCanvasPointerDown(e) {
+    if (!isOpen) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    unlockAudio();
+    if (e.cancelable) e.preventDefault();
+
+    const pt = getCanvasCoords(e.clientX, e.clientY);
+    const Renderer = getRenderer();
+    const hit = Renderer && typeof Renderer.hitTest === 'function' ? Renderer.hitTest(pt.x, pt.y, state) : null;
+    const geo = getFanGeometry();
+
+    fanDrag.active = true;
+    fanDrag.pointerId = e.pointerId;
+    fanDrag.startX = pt.x;
+    fanDrag.startY = pt.y;
+    fanDrag.prevX = pt.x;
+    fanDrag.prevY = pt.y;
+    fanDrag.prevAngle = Math.atan2(pt.y - geo.cy, pt.x - geo.cx);
+    fanDrag.prevTime = performance.now();
+    fanDrag.moved = false;
+    fanDrag.initialHit = hit;
+  }
+
+  function onWindowPointerMove(e) {
+    if (stickerDrag.active && e.pointerId === stickerDrag.pointerId) {
+      const dx = e.clientX - stickerDrag.startX;
+      const dy = e.clientY - stickerDrag.startY;
+      if (!stickerDrag.isDragging && Math.hypot(dx, dy) > 6) {
+        stickerDrag.isDragging = true;
+        const stDef = getData().getStickerById(stickerDrag.stickerId);
+        stickerDrag.ghostEl = createStickerGhost(stDef.emoji, e.clientX, e.clientY);
+      }
+      if (stickerDrag.isDragging) {
+        if (e.cancelable) e.preventDefault();
+        const stDef = getData().getStickerById(stickerDrag.stickerId);
+        const pt = getCanvasCoords(e.clientX, e.clientY);
+        if (pt.inside) {
+          const Renderer = getRenderer();
+          const hoverHit = Renderer && typeof Renderer.hitTest === 'function' ? Renderer.hitTest(pt.x, pt.y, state) : null;
+          const zone = hoverHit ? hoverHit.zone : 'hub';
+          state.draggingSticker = {
+            id: stDef.id,
+            emoji: stDef.emoji,
+            x: pt.x,
+            y: pt.y,
+            targetZone: zone,
+            validTarget: zone !== 'bg'
+          };
+          if (stickerDrag.ghostEl) stickerDrag.ghostEl.style.opacity = '0';
+        } else {
+          state.draggingSticker = null;
+          if (stickerDrag.ghostEl) {
+            stickerDrag.ghostEl.style.opacity = '1';
+            stickerDrag.ghostEl.style.left = `${e.clientX}px`;
+            stickerDrag.ghostEl.style.top = `${e.clientY}px`;
+          }
+        }
+      }
+      return;
+    }
+
+    if (fanDrag.active && e.pointerId === fanDrag.pointerId) {
+      const pt = getCanvasCoords(e.clientX, e.clientY);
+      const dist = Math.hypot(pt.x - fanDrag.startX, pt.y - fanDrag.startY);
+      if (dist > 6) {
+        fanDrag.moved = true;
+      }
+      if (fanDrag.moved) {
+        if (e.cancelable) e.preventDefault();
+        if (isCountingTour) stopCountTour(true);
+
+        const geo = getFanGeometry();
+        const curAngle = Math.atan2(pt.y - geo.cy, pt.x - geo.cx);
+        let dAngle = curAngle - fanDrag.prevAngle;
+        while (dAngle > Math.PI) dAngle -= Math.PI * 2;
+        while (dAngle < -Math.PI) dAngle += Math.PI * 2;
+
+        const now = performance.now();
+        const dt = Math.max(0.004, (now - fanDrag.prevTime) / 1000);
+        const instVel = Math.max(-28, Math.min(28, dAngle / dt));
+
+        state.angle += dAngle;
+        state.angularVelocity = state.angularVelocity * 0.4 + instVel * 0.6;
+
+        fanDrag.prevAngle = curAngle;
+        fanDrag.prevTime = now;
+        fanDrag.prevX = pt.x;
+        fanDrag.prevY = pt.y;
+      }
+    }
+  }
+
+  function handleCanvasTap(hit, x, y) {
+    const Data = getData();
+    const Audio = getAudio();
+    if (!hit || !hit.zone) return;
+
+    if (hit.zone === 'speedBtn') {
+      const nextSpeed =
+        typeof hit.speedLevel === 'number' && hit.speedLevel >= 0
+          ? hit.speedLevel
+          : typeof hit.speed === 'number'
+            ? hit.speed
+            : typeof hit.level === 'number'
+              ? hit.level
+              : typeof hit.value === 'number'
+                ? hit.value
+                : (state.speedLevel + 1) % 4;
+      setSpeed(nextSpeed, true);
+      return;
+    }
+
+    if (hit.zone === 'pullchain') {
+      state.pullChainStretch = 1.0;
+      setSpeed((state.speedLevel + 1) % 4, true);
+      return;
+    }
+
+    // In Stickers tab with a selected sticker, tapping hub/blade/body stamps directly!
+    if (activeTab === 'stickers' && selectedStickerId && (hit.zone === 'blade' || hit.zone === 'hub' || hit.zone === 'body')) {
+      stampStickerFromHit(selectedStickerId, hit, x, y);
+      return;
+    }
+
+    if (hit.zone === 'blade') {
+      const idx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
+      if (activeTab === 'colors' && colorTarget === 'each') {
+        const color = Data.getColorById(selectedColorId);
+        state.bladeColors[idx] = color.id;
+        state.bladePopScales[idx] = 1.25;
+        if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
+        spawnSparkles(x, y, color.hex, 14);
+        speakText(`Blade ${idx + 1} is ${color.name}!`);
+        saveStateDebounced();
+        evaluateOrderProgress();
+      } else {
+        const color = Data.getColorById(state.bladeColors[idx] || 'blue');
+        state.bladePopScales[idx] = 1.25;
+        state.highlightedBlade = idx;
+        addTimer(() => {
+          if (!isCountingTour && state.highlightedBlade === idx) {
+            state.highlightedBlade = -1;
+          }
+        }, 550);
+        if (Audio && typeof Audio.playCountStep === 'function') Audio.playCountStep(idx + 1);
+        spawnSparkles(x, y, color.hex, 12);
+        speakText(`Blade ${idx + 1}! ${color.name}!`);
+      }
+      return;
+    }
+
+    if (hit.zone === 'hub') {
+      if (activeTab === 'colors' && colorTarget === 'hub') {
+        applyColorSelection(selectedColorId);
+      } else {
+        for (let i = 0; i < state.bladeCount; i++) {
+          state.bladePopScales[i] = 1.12;
+        }
+        if (Audio && typeof Audio.playBladeAdd === 'function') Audio.playBladeAdd(state.bladeCount);
+        spawnSparkles(x, y, Data.getColorById(state.hubColor).hex, 12);
+      }
+      return;
+    }
+
+    if (hit.zone === 'body') {
+      if (activeTab === 'colors' && colorTarget === 'body') {
+        applyColorSelection(selectedColorId);
+      } else {
+        if (Audio && typeof Audio.playSpeedClick === 'function') Audio.playSpeedClick(1);
+        spawnSparkles(x, y, Data.getColorById(state.bodyColor).hex, 10);
+      }
+    }
+  }
+
+  function onWindowPointerUp(e) {
+    if (stickerDrag.active && e.pointerId === stickerDrag.pointerId) {
+      const wasDragging = stickerDrag.isDragging;
+      const stId = stickerDrag.stickerId;
+      stickerDrag.active = false;
+      stickerDrag.pointerId = null;
+      stickerDrag.stickerId = null;
+      stickerDrag.isDragging = false;
+      state.draggingSticker = null;
+      removeStickerGhost();
+
+      if (!wasDragging) {
+        autoPlaceSticker(stId);
+      } else {
+        const pt = getCanvasCoords(e.clientX, e.clientY);
+        if (pt.inside) {
+          const Renderer = getRenderer();
+          const hit = Renderer && typeof Renderer.hitTest === 'function' ? Renderer.hitTest(pt.x, pt.y, state) : null;
+          stampStickerFromHit(stId, hit, pt.x, pt.y);
+        }
+      }
+      return;
+    }
+
+    if (fanDrag.active && e.pointerId === fanDrag.pointerId) {
+      const wasMoved = fanDrag.moved;
+      const pt = getCanvasCoords(e.clientX, e.clientY);
+      const hit = fanDrag.initialHit;
+      fanDrag.active = false;
+      fanDrag.pointerId = null;
+      fanDrag.initialHit = null;
+
+      if (!wasMoved) {
+        const Renderer = getRenderer();
+        const freshHit = Renderer && typeof Renderer.hitTest === 'function' ? Renderer.hitTest(pt.x, pt.y, state) : hit;
+        handleCanvasTap(freshHit, pt.x, pt.y);
+      }
+    }
+  }
+
+  function onWindowPointerCancel(e) {
+    if (stickerDrag.active && e.pointerId === stickerDrag.pointerId) {
+      stickerDrag.active = false;
+      stickerDrag.pointerId = null;
+      stickerDrag.stickerId = null;
+      stickerDrag.isDragging = false;
+      state.draggingSticker = null;
+      removeStickerGhost();
+    }
+    if (fanDrag.active && e.pointerId === fanDrag.pointerId) {
+      fanDrag.active = false;
+      fanDrag.pointerId = null;
+      fanDrag.initialHit = null;
+    }
+  }
+
+  // ===========================================================================
+  // MAIN ANIMATION & PHYSICS LOOP
+  // ===========================================================================
+  function stepPhysics(dt, nowMs) {
+    const Audio = getAudio();
+    const targetVel = (state.reverseSpin ? -1 : 1) * (SPEED_RAD_PER_SEC[state.speedLevel] || 0);
+
+    if (!fanDrag.active || !fanDrag.moved) {
+      if (state.speedLevel > 0) {
+        const accelRate = isCountingTour ? 10 : 4.5;
+        state.angularVelocity += (targetVel - state.angularVelocity) * Math.min(1, dt * accelRate);
+      } else {
+        const brake = isCountingTour ? 8.5 : 1.6;
+        state.angularVelocity *= Math.exp(-brake * dt);
+        if (Math.abs(state.angularVelocity) < 0.04) {
+          state.angularVelocity = 0;
+        }
+      }
+    }
+
+    const prevAngle = state.angle;
+    state.angle += state.angularVelocity * dt;
+
+    // Normalize angle softly to avoid huge float values over long sessions
+    if (state.angle > Math.PI * 200 || state.angle < -Math.PI * 200) {
+      state.angle = state.angle % (Math.PI * 2);
+    }
+
+    // Subtle blade-pass tick when hand-spinning slowly with motor off
+    if (state.speedLevel === 0 && Math.abs(state.angularVelocity) > 0.25 && Math.abs(state.angularVelocity) < 10) {
+      const sector = (Math.PI * 2) / Math.max(1, state.bladeCount);
+      const secIdx = Math.floor(state.angle / sector);
+      if (secIdx !== lastSectorIndex && nowMs - lastTickAt > 48) {
+        lastSectorIndex = secIdx;
+        lastTickAt = nowMs;
+        if (Audio && typeof Audio.playBladeTick === 'function') {
+          Audio.playBladeTick();
+        }
+      } else if (secIdx !== lastSectorIndex) {
+        lastSectorIndex = secIdx;
+      }
+    } else {
+      const sector = (Math.PI * 2) / Math.max(1, state.bladeCount);
+      lastSectorIndex = Math.floor(prevAngle / sector);
+    }
+
+    // Oscillation phase
+    if (state.oscillateOn && (state.speedLevel > 0 || Math.abs(state.angularVelocity) > 0.35)) {
+      state.oscPhase += dt * 1.6;
+    }
+
+    // Pull-chain spring decay
+    if (state.pullChainStretch > 0.001) {
+      state.pullChainStretch = Math.max(0, state.pullChainStretch - dt * 3.8);
+    } else {
+      state.pullChainStretch = 0;
+    }
+
+    // Blade pop scale springs
+    for (let i = 0; i < state.bladeCount; i++) {
+      const cur = typeof state.bladePopScales[i] === 'number' ? state.bladePopScales[i] : 1;
+      if (Math.abs(1 - cur) > 0.002) {
+        state.bladePopScales[i] = cur + (1 - cur) * Math.min(1, dt * 11);
+      } else {
+        state.bladePopScales[i] = 1;
+      }
+    }
+
+    // Continuous gentle fan hum audio
+    if (Audio && typeof Audio.updateHum === 'function') {
+      const rpmNorm = Math.min(1, Math.abs(state.angularVelocity) / MAX_SPEED_RAD);
+      Audio.updateHum(rpmNorm, state.bladeCount, isFanActive() && !document.hidden);
+    }
+  }
+
+  function gameLoop(now) {
+    if (!isOpen || document.hidden) {
+      rAFId = null;
+      return;
+    }
+    const dt = lastFrameTime ? Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)) : 0.016;
+    lastFrameTime = now;
+
+    stepPhysics(dt, now);
+
+    const Renderer = getRenderer();
+    if (Renderer && typeof Renderer.renderFrame === 'function') {
+      Renderer.renderFrame(state, dt, now);
+    }
+
+    rAFId = requestAnimationFrame(gameLoop);
+  }
+
+  function startLoop() {
+    if (rAFId) return;
+    lastFrameTime = performance.now();
+    rAFId = requestAnimationFrame(gameLoop);
+  }
+
+  // ===========================================================================
+  // INITIALIZATION & LIFECYCLE
+  // ===========================================================================
+  function cacheDom() {
+    dom.view = document.getElementById('view-fan');
+    dom.modeBuild = document.getElementById('fan-mode-build');
+    dom.modeOrders = document.getElementById('fan-mode-orders');
+
+    dom.stageWrap = document.getElementById('fan-stage-wrap');
+    dom.canvas = document.getElementById('fan-stage-canvas');
+    dom.liveStatus = document.getElementById('fan-live-status');
+
+    dom.orderBar = document.getElementById('fan-order-bar');
+    dom.orderSpeakBtn = document.getElementById('fan-order-speak-btn');
+    dom.orderText = document.getElementById('fan-order-text');
+    dom.orderChecks = document.getElementById('fan-order-checks');
+    dom.orderStars = document.getElementById('fan-order-stars');
+    dom.orderNextBtn = document.getElementById('fan-order-next-btn');
+
+    dom.countRow = document.getElementById('fan-count-row');
+    dom.countPill = document.getElementById('fan-count-pill');
+    dom.countNumber = document.getElementById('fan-count-number');
+    dom.countLabel = document.getElementById('fan-count-label');
+    dom.countBtn = document.getElementById('fan-count-btn');
+
+    dom.speedBtns = Array.from(document.querySelectorAll('#view-fan .fan-speed-btn[data-speed]'));
+    dom.oscillateBtn = document.getElementById('fan-oscillate-btn');
+    dom.cageBtn = document.getElementById('fan-cage-btn');
+
+    dom.tabBtns = Array.from(document.querySelectorAll('#view-fan .fan-tab-btn[data-tab]'));
+    dom.panelBlades = document.getElementById('fan-panel-blades');
+    dom.panelColors = document.getElementById('fan-panel-colors');
+    dom.panelStyle = document.getElementById('fan-panel-style');
+    dom.panelStickers = document.getElementById('fan-panel-stickers');
+
+    dom.bladeMinus = document.getElementById('fan-blade-minus');
+    dom.bladeDisplay = document.getElementById('fan-blade-display');
+    dom.bladePlus = document.getElementById('fan-blade-plus');
+    dom.bladePresets = document.getElementById('fan-blade-presets');
+    dom.bladeShapes = document.getElementById('fan-blade-shapes');
+
+    dom.colorTargetBtns = Array.from(document.querySelectorAll('#view-fan .fan-color-target-btn[data-target]'));
+    dom.rainbowBtn = document.getElementById('fan-rainbow-btn');
+    dom.colorSwatches = document.getElementById('fan-color-swatches');
+
+    dom.styleGrid = document.getElementById('fan-style-grid');
+    dom.styleCageToggle = document.getElementById('fan-style-cage-toggle');
+    dom.styleOscToggle = document.getElementById('fan-style-osc-toggle');
+    dom.styleDirToggle = document.getElementById('fan-style-dir-toggle');
+
+    dom.stickerTray = document.getElementById('fan-sticker-tray');
+    dom.stickerCountBadge = document.getElementById('fan-sticker-count-badge');
+    dom.stickerUndoBtn = document.getElementById('fan-sticker-undo-btn');
+    dom.stickerClearBtn = document.getElementById('fan-sticker-clear-btn');
+  }
+
+  function bindEvents() {
+    if (dom.modeBuild) {
+      dom.modeBuild.addEventListener('click', () => {
+        unlockAudio();
+        setMode('build');
+      });
+    }
+    if (dom.modeOrders) {
+      dom.modeOrders.addEventListener('click', () => {
+        unlockAudio();
+        setMode('orders');
+      });
+    }
+
+    if (dom.orderSpeakBtn) {
+      dom.orderSpeakBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (currentOrder && currentOrder.prompt) {
+          speakText(currentOrder.prompt);
+        }
+      });
+    }
+    if (dom.orderNextBtn) {
+      dom.orderNextBtn.addEventListener('click', () => {
+        unlockAudio();
+        loadOrder(orderIndex + 1, true);
+      });
+    }
+
+    if (dom.countBtn) {
+      dom.countBtn.addEventListener('click', () => {
+        unlockAudio();
+        startCountTour();
+      });
+    }
+    if (dom.countPill) {
+      dom.countPill.style.cursor = 'pointer';
+      dom.countPill.addEventListener('click', () => {
+        unlockAudio();
+        startCountTour();
+      });
+    }
+
+    if (dom.speedBtns) {
+      dom.speedBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          unlockAudio();
+          setSpeed(Number(btn.dataset.speed), true);
+        });
+      });
+    }
+    if (dom.oscillateBtn) {
+      dom.oscillateBtn.addEventListener('click', () => {
+        unlockAudio();
+        toggleOscillate();
+      });
+    }
+    if (dom.cageBtn) {
+      dom.cageBtn.addEventListener('click', () => {
+        unlockAudio();
+        toggleCage();
+      });
+    }
+
+    if (dom.tabBtns) {
+      dom.tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          unlockAudio();
+          setTab(btn.dataset.tab);
+        });
+      });
+    }
+
+    if (dom.bladeMinus) {
+      dom.bladeMinus.addEventListener('click', () => {
+        unlockAudio();
+        setBladeCount(state.bladeCount - 1, true);
+      });
+    }
+    if (dom.bladePlus) {
+      dom.bladePlus.addEventListener('click', () => {
+        unlockAudio();
+        setBladeCount(state.bladeCount + 1, true);
+      });
+    }
+
+    if (dom.colorTargetBtns) {
+      dom.colorTargetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          unlockAudio();
+          colorTarget = btn.dataset.target || 'all';
+          updateColorUI();
+          if (colorTarget === 'each') {
+            speakText('Tap any blade to paint it!');
+          }
+        });
+      });
+    }
+    if (dom.rainbowBtn) {
+      dom.rainbowBtn.addEventListener('click', () => {
+        unlockAudio();
+        applyRainbowBlades();
+      });
+    }
+
+    if (dom.styleCageToggle) {
+      dom.styleCageToggle.addEventListener('click', () => {
+        unlockAudio();
+        toggleCage();
+      });
+    }
+    if (dom.styleOscToggle) {
+      dom.styleOscToggle.addEventListener('click', () => {
+        unlockAudio();
+        toggleOscillate();
+      });
+    }
+    if (dom.styleDirToggle) {
+      dom.styleDirToggle.addEventListener('click', () => {
+        unlockAudio();
+        toggleReverseSpin();
+      });
+    }
+
+    if (dom.stickerUndoBtn) {
+      dom.stickerUndoBtn.addEventListener('click', () => {
+        unlockAudio();
+        undoSticker();
+      });
+    }
+    if (dom.stickerClearBtn) {
+      dom.stickerClearBtn.addEventListener('click', () => {
+        unlockAudio();
+        clearStickers();
+      });
+    }
+
+    if (dom.canvas) {
+      dom.canvas.addEventListener('pointerdown', onCanvasPointerDown);
+    }
+
+    window.addEventListener('pointermove', onWindowPointerMove, { passive: false });
+    window.addEventListener('pointerup', onWindowPointerUp, { passive: false });
+    window.addEventListener('pointercancel', onWindowPointerCancel, { passive: true });
+
+    const handleResize = () => {
+      if (!isOpen) return;
+      const Renderer = getRenderer();
+      if (Renderer && typeof Renderer.resize === 'function') {
+        Renderer.resize();
+      }
+      renderImmediateFrame(performance.now());
+    };
+    window.addEventListener('resize', handleResize);
+    if (typeof window.ResizeObserver === 'function' && dom.stageWrap) {
+      const ro = new window.ResizeObserver(handleResize);
+      ro.observe(dom.stageWrap);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      const Audio = getAudio();
+      if (document.hidden) {
+        if (rAFId) {
+          cancelAnimationFrame(rAFId);
+          rAFId = null;
+        }
+        if (Audio && typeof Audio.stopHum === 'function') {
+          Audio.stopHum();
+        }
+      } else if (isOpen && isFanActive()) {
+        startLoop();
+      }
+    });
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+
+    cacheDom();
+    loadState();
+
+    const Renderer = getRenderer();
+    if (Renderer && typeof Renderer.init === 'function' && dom.canvas) {
+      Renderer.init(dom.canvas);
+    }
+
+    buildBladePresets();
+    buildBladeShapes();
+    buildColorSwatches();
+    buildStyleGrid();
+    buildStickerTray();
+
+    bindEvents();
+    setTab('blades');
+    syncAllUI();
+  }
+
+  function applySettings(options) {
+    const opts = options || {};
+    const maxB = getMaxBlades();
+    const Audio = getAudio();
+
+    if (state.bladeCount > maxB) {
+      setBladeCount(maxB, false);
+    }
+
+    buildBladePresets();
+    state.showBladeNumbers = getShowBladeNumbers();
+    state.windEffects = getWindEffects();
+
+    if (Audio && typeof Audio.syncMasterGain === 'function') {
+      Audio.syncMasterGain();
+    }
+    if (!getFanSoundHum() && Audio && typeof Audio.updateHum === 'function') {
+      Audio.updateHum(0, state.bladeCount, false);
+    }
+
+    const desiredMode = getDefaultMode();
+    if (opts.fromOpen || (lastAppliedDefaultMode !== null && desiredMode !== lastAppliedDefaultMode)) {
+      if (desiredMode !== currentMode) {
+        setMode(desiredMode, { silent: true });
+      }
+    }
+    lastAppliedDefaultMode = desiredMode;
+
+    if (currentMode === 'orders') {
+      loadOrder(orderIndex, false);
+    }
+
+    syncAllUI();
+    if (isOpen) {
+      renderImmediateFrame(performance.now());
+    }
+  }
+
+  function open() {
+    init();
+    isOpen = true;
+    unlockAudio();
+
+    const Renderer = getRenderer();
+    if (Renderer && typeof Renderer.resize === 'function') {
+      Renderer.resize();
+    }
+
+    applySettings({ fromOpen: true });
+    renderImmediateFrame(performance.now());
+    startLoop();
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        if (isOpen && Renderer && typeof Renderer.resize === 'function') {
+          Renderer.resize();
+          renderImmediateFrame(performance.now());
+        }
+      });
+    }
+
+    // Synchronously invoke Audio.speak so switchView prepends GAME_OPEN_TITLES.fan cleanly
+    if (currentMode === 'orders' && currentOrder && currentOrder.prompt) {
+      speakText(currentOrder.prompt);
+    } else {
+      const Data = getData();
+      const word = Data.getNumberWord(state.bladeCount);
+      speakText(
+        state.bladeCount === 1
+          ? `Let's build a fan! ${word} fan blade!`
+          : `Let's build a fan! ${word} fan blades!`
+      );
+    }
+  }
+
+  function stop() {
+    isOpen = false;
+    if (rAFId) {
+      cancelAnimationFrame(rAFId);
+      rAFId = null;
+    }
+
+    stopCountTour(true);
+    clearAllTimers();
+
+    fanDrag.active = false;
+    fanDrag.pointerId = null;
+    fanDrag.initialHit = null;
+
+    stickerDrag.active = false;
+    stickerDrag.pointerId = null;
+    stickerDrag.stickerId = null;
+    stickerDrag.isDragging = false;
+    removeStickerGhost();
+
+    state.draggingSticker = null;
+    state.highlightedBlade = -1;
+
+    const Audio = getAudio();
+    if (Audio && typeof Audio.stopHum === 'function') {
+      Audio.stopHum();
+    }
+
+    saveStateNow();
+  }
+
+  function getDiagnostics() {
+    return {
+      initialized,
+      isOpen,
+      rAFActive: !!rAFId,
+      currentMode,
+      activeTab,
+      colorTarget,
+      selectedColorId,
+      selectedStickerId,
+      isCountingTour,
+      orderIndex,
+      orderCompletedLock,
+      currentOrder: currentOrder ? JSON.parse(JSON.stringify(currentOrder)) : null,
+      state: {
+        bladeCount: state.bladeCount,
+        bladeColors: state.bladeColors.slice(0, state.bladeCount),
+        bladeShape: state.bladeShape,
+        fanStyle: state.fanStyle,
+        bodyColor: state.bodyColor,
+        hubColor: state.hubColor,
+        cageOn: state.cageOn,
+        oscillateOn: state.oscillateOn,
+        reverseSpin: state.reverseSpin,
+        speedLevel: state.speedLevel,
+        stickers: state.stickers.map((s) => Object.assign({}, s)),
+        stars: state.stars,
+        angle: state.angle,
+        angularVelocity: state.angularVelocity,
+        oscPhase: state.oscPhase,
+        pullChainStretch: state.pullChainStretch,
+        bladePopScales: state.bladePopScales.slice(0, state.bladeCount),
+        highlightedBlade: state.highlightedBlade,
+        countedBlades: state.countedBlades.slice(0, state.bladeCount),
+        showBladeNumbers: state.showBladeNumbers,
+        windEffects: state.windEffects,
+        draggingSticker: state.draggingSticker ? Object.assign({}, state.draggingSticker) : null
+      }
+    };
+  }
+
+  // ===========================================================================
+  // PUBLIC API
+  // ===========================================================================
+  FW.Game = {
+    init,
+    open,
+    stop,
+    applySettings,
+    setMode,
+    getDiagnostics
+  };
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => init());
+    } else {
+      init();
+    }
+  }
 })();
 
     </script>
