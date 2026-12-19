@@ -1181,6 +1181,7 @@
 
         #voice-settings-modal {
             position: fixed;
+            z-index: 80;
             top: 0;
             left: 0;
             right: 0;
@@ -2583,6 +2584,495 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   ToddlerLab: Fan Factory v4 — Answer-to-Spin, Voice/Choices, Tap-to-Count Repair & Hold-for-Next
+   Strictly scoped to #view-fan; matches warm ceiling palette (#fdfbf7 / #fffdf9)
+   ========================================================================== */
+
+/* High-contrast accessible focus rings for all new quiz/repair/next dock controls */
+#view-fan #fan-quiz-bar button:focus-visible,
+#view-fan #fan-repair-bar button:focus-visible,
+#view-fan #fan-next-bar button:focus-visible {
+  outline: 3px solid #0369a1;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Shared Dock Quiz / Repair / Next Panel Shell
+   Replaces .fan-tray-switch + .fan-panels inside #fan-dock cleanly
+   ========================================================================== */
+#view-fan .fan-quiz-panel {
+  width: 100%;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  padding: 0.18rem 0.25rem;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   1. Answer Panel (#fan-quiz-bar)
+   ========================================================================== */
+#view-fan .fan-quiz-question-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#view-fan .fan-quiz-back-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  background: #f5f5f4;
+  border: 2px solid #d6d3d1;
+  color: #57534e;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #d6d3d1;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#view-fan .fan-quiz-back-btn:hover {
+  background: #ffffff;
+  border-color: #a8a29e;
+  color: #292524;
+}
+
+#view-fan .fan-quiz-prompt {
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.98rem, 2.8vw, 1.18rem);
+  line-height: 1.15;
+  color: #78350f;
+  white-space: nowrap;
+}
+
+#view-fan .fan-quiz-answer-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+  max-width: 100%;
+}
+
+/* Multiple-Choice Row */
+#view-fan .fan-quiz-choices {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-choice-btn {
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 0.4rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  border: 3px solid #38bdf8;
+  color: #0c4a6e;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #0284c7, 0 6px 14px rgba(14, 165, 233, 0.16);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-fan .fan-choice-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+  border-color: #0284c7;
+}
+
+#view-fan .fan-choice-btn.is-wrong {
+  background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+  border-color: #fb7185;
+  color: #be123c;
+  box-shadow: 0 4px 0 #f43f5e, 0 5px 12px rgba(244, 63, 94, 0.18);
+}
+
+#view-fan .fan-choice-btn.is-correct {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #047857, 0 0 0 5px rgba(52, 211, 153, 0.36), 0 8px 20px rgba(16, 185, 129, 0.32);
+}
+
+#view-fan .fan-choice-btn:disabled,
+#view-fan .fan-choice-btn[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+#view-fan .fan-choice-btn.is-correct:disabled,
+#view-fan .fan-choice-btn.is-correct[aria-disabled="true"] {
+  opacity: 1;
+}
+
+/* Voice Answer Control */
+#view-fan .fan-voice-btn {
+  min-height: 54px;
+  min-width: 112px;
+  padding: 0.45rem 1.05rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  border: 3px solid #4338ca;
+  color: #ffffff;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #3730a3, 0 6px 14px rgba(79, 70, 229, 0.24);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-fan .fan-voice-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+}
+
+#view-fan .fan-voice-btn.is-listening {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  border-color: #be123c;
+  box-shadow: 0 4px 0 #9f1239, 0 0 0 4px rgba(251, 113, 133, 0.34), 0 6px 16px rgba(225, 29, 72, 0.26);
+}
+
+#view-fan .fan-voice-btn:disabled,
+#view-fan .fan-voice-btn[aria-disabled="true"] {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#view-fan .fan-mic-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+#view-fan .fan-voice-hint {
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 800;
+  font-size: 0.84rem;
+  line-height: 1.2;
+  color: #4338ca;
+  background: #eef2ff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 9999px;
+  padding: 0.22rem 0.68rem;
+  max-width: 100%;
+  text-align: center;
+}
+
+#view-fan .fan-voice-hint.is-error {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+#view-fan .fan-voice-hint.is-success {
+  color: #065f46;
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+#view-fan .fan-show-choices-btn {
+  min-height: 44px;
+  padding: 0.35rem 0.88rem;
+  border-radius: 9999px;
+  background: #f5f5f4;
+  border: 2px solid #d6d3d1;
+  color: #44403c;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #d6d3d1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#view-fan .fan-show-choices-btn:hover {
+  background: #ffffff;
+  border-color: #a8a29e;
+}
+
+/* ==========================================================================
+   2. Wrong-Answer Tap-to-Count Repair Panel (#fan-repair-bar)
+   ========================================================================== */
+#view-fan #fan-repair-bar {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #fcd34d;
+  border-radius: 1.1rem;
+  padding: 0.4rem 0.75rem;
+  gap: 0.45rem 0.7rem;
+}
+
+#view-fan .fan-repair-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+#view-fan .fan-repair-text {
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 2.7vw, 1.15rem);
+  line-height: 1.2;
+  color: #92400e;
+  text-align: center;
+}
+
+#view-fan #fan-repair-dots {
+  max-width: 240px;
+}
+
+#view-fan .fan-repair-progress {
+  background: #ffffff;
+  border: 2px solid #f59e0b;
+  color: #78350f;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.34rem 0.72rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 0 #fde68a;
+}
+
+/* ==========================================================================
+   3. Right-Answer Hold-for-Next Panel (#fan-next-bar)
+   ========================================================================== */
+#view-fan #fan-next-bar {
+  gap: 0.5rem 0.75rem;
+  padding: 0.22rem 0.35rem;
+}
+
+#view-fan .fan-next-praise {
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.02rem, 3vw, 1.28rem);
+  line-height: 1.15;
+  color: #065f46;
+  text-align: center;
+}
+
+#view-fan .fan-voice-mini-btn {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  border: 3px solid #4338ca;
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 #3730a3, 0 6px 14px rgba(79, 70, 229, 0.22);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-fan .fan-voice-mini-btn.is-listening {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  border-color: #be123c;
+  box-shadow: 0 4px 0 #9f1239, 0 0 0 4px rgba(251, 113, 133, 0.34);
+}
+
+#view-fan .fan-next-btn {
+  min-height: 54px;
+  min-width: 148px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #34d399 0%, #10b981 55%, #059669 100%);
+  border: 3px solid #047857;
+  color: #ffffff;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #065f46, 0 0 0 3px rgba(253, 224, 71, 0.42), 0 8px 18px rgba(16, 185, 129, 0.28);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-fan .fan-next-btn:hover {
+  background: linear-gradient(135deg, #6ee7b7 0%, #10b981 55%, #059669 100%);
+}
+
+/* ==========================================================================
+   Motion & Tactile Feedback (respecting prefers-reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fanMicPulse {
+    0%, 100% {
+      box-shadow: 0 4px 0 #9f1239, 0 0 0 3px rgba(251, 113, 133, 0.4), 0 6px 16px rgba(225, 29, 72, 0.24);
+    }
+    50% {
+      box-shadow: 0 4px 0 #9f1239, 0 0 0 10px rgba(251, 113, 133, 0.12), 0 8px 22px rgba(225, 29, 72, 0.36);
+    }
+  }
+
+  @keyframes fanChoiceShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px) rotate(-3deg); }
+    45% { transform: translateX(5px) rotate(3deg); }
+    70% { transform: translateX(-3px) rotate(-1.5deg); }
+    85% { transform: translateX(3px) rotate(1.5deg); }
+  }
+
+  @keyframes fanChoicePop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.14); }
+    100% { transform: scale(1.06); }
+  }
+
+  @keyframes fanNextGlow {
+    0%, 100% {
+      box-shadow: 0 4px 0 #065f46, 0 0 0 3px rgba(253, 224, 71, 0.42), 0 8px 18px rgba(16, 185, 129, 0.26);
+    }
+    50% {
+      box-shadow: 0 4px 0 #065f46, 0 0 0 7px rgba(253, 224, 71, 0.26), 0 10px 24px rgba(16, 185, 129, 0.4);
+    }
+  }
+
+  #view-fan .fan-choice-btn,
+  #view-fan .fan-voice-btn,
+  #view-fan .fan-voice-mini-btn,
+  #view-fan .fan-next-btn {
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  #view-fan .fan-choice-btn:hover:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-voice-btn:hover:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-voice-mini-btn:hover:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-next-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  #view-fan .fan-choice-btn:active:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-voice-btn:active:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-voice-mini-btn:active:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-next-btn:active {
+    transform: translateY(3px) scale(0.96);
+  }
+
+  #view-fan .fan-choice-btn.is-wrong {
+    animation: fanChoiceShake 0.38s ease-in-out both;
+  }
+
+  #view-fan .fan-choice-btn.is-correct {
+    animation: fanChoicePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  #view-fan .fan-voice-btn.is-listening,
+  #view-fan .fan-voice-mini-btn.is-listening {
+    animation: fanMicPulse 1.35s ease-in-out infinite;
+  }
+
+  #view-fan .fan-next-btn {
+    animation: fanNextGlow 2.4s ease-in-out infinite;
+  }
+}
+
+/* ==========================================================================
+   Responsive Refinements (320px Phones -> 1440px Desktops)
+   ========================================================================== */
+@media (max-width: 420px) {
+  #view-fan .fan-quiz-panel {
+    gap: 0.35rem 0.45rem;
+    padding: 0.12rem 0.1rem;
+  }
+
+  #view-fan .fan-quiz-choices {
+    gap: 0.38rem;
+  }
+
+  #view-fan .fan-voice-btn {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.94rem;
+  }
+
+  #view-fan .fan-next-btn {
+    padding: 0.55rem 1.2rem;
+    font-size: 1.06rem;
+    min-width: 132px;
+  }
+}
+
+@media (min-width: 720px) {
+  #view-fan #fan-quiz-bar {
+    gap: 0.45rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-fan .fan-choice-btn,
+  #view-fan .fan-voice-btn,
+  #view-fan .fan-voice-mini-btn,
+  #view-fan .fan-next-btn,
+  #view-fan .fan-choice-btn.is-wrong,
+  #view-fan .fan-choice-btn.is-correct,
+  #view-fan .fan-voice-btn.is-listening,
+  #view-fan .fan-voice-mini-btn.is-listening {
+    animation: none !important;
+    transform: none !important;
+  }
+}
     </style>
 </head>
 <body>
@@ -3368,6 +3858,36 @@
                     <div id="fan-sticker-tray" class="fan-scroll-tray" aria-label="Fan stickers"></div>
                     <button id="fan-sticker-clear-btn" type="button" class="squish-btn hidden" aria-label="Clear all stickers" title="Clear stickers">🧹</button>
                 </div>
+            </div>
+
+            <!-- 1. Answer Panel: "How many blades are on your fan?" (replaces blade/sticker tray during quiz) -->
+            <div id="fan-quiz-bar" class="fan-quiz-panel hidden" role="region" aria-label="Answer how many blades">
+                <div class="fan-quiz-question-group">
+                    <button id="fan-quiz-back-btn" type="button" class="fan-quiz-back-btn squish-btn hidden" aria-label="Back to adding blades" title="Back to blades">✕</button>
+                    <button id="fan-quiz-speak-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Hear question again">🔊</button>
+                    <span id="fan-quiz-prompt" class="fan-quiz-prompt">How many blades?</span>
+                </div>
+                <div class="fan-quiz-answer-group">
+                    <div id="fan-quiz-choices" class="fan-quiz-choices" role="group" aria-label="Number choices"></div>
+                    <button id="fan-voice-btn" type="button" class="fan-voice-btn squish-btn" aria-pressed="false" aria-label="Say the number out loud"><span class="fan-mic-icon" aria-hidden="true">🎤</span><span id="fan-voice-label">Say It!</span></button>
+                    <button id="fan-show-choices-btn" type="button" class="fan-show-choices-btn squish-btn hidden">Show Numbers</button>
+                    <span id="fan-voice-hint" class="fan-voice-hint hidden" aria-live="polite"></span>
+                </div>
+            </div>
+
+            <!-- 2. Wrong-Answer Repair Panel: tap every glowing blade to count them 1-by-1 -->
+            <div id="fan-repair-bar" class="fan-quiz-panel hidden" role="status" aria-live="polite" aria-label="Tap each blade to count">
+                <span class="fan-repair-icon" aria-hidden="true">👆</span>
+                <span id="fan-repair-text" class="fan-repair-text">Tap each blade to count!</span>
+                <div id="fan-repair-dots" class="fan-subitize-dots" aria-hidden="true"></div>
+                <span id="fan-repair-progress" class="fan-repair-progress">0 / 3</span>
+            </div>
+
+            <!-- 3. Right-Answer Hold-for-Next Panel: holds while ceiling fan spins joyfully -->
+            <div id="fan-next-bar" class="fan-quiz-panel hidden" role="region" aria-label="Fan spinning celebration">
+                <span id="fan-next-praise" class="fan-next-praise">🎉 Yay! 3 blades!</span>
+                <button id="fan-next-voice-btn" type="button" class="fan-voice-mini-btn squish-btn hidden" aria-label="Say Next for a new fan" title="Say Next">🎤</button>
+                <button id="fan-next-btn" type="button" class="fan-next-btn squish-btn"><span>Next Fan</span><span aria-hidden="true">➡️</span></button>
             </div>
         </div>
     </div>
@@ -4462,6 +4982,25 @@
 
                 <!-- 13. FAN FACTORY SUBMENU -->
                 <div data-game-submenu="fan" class="game-submenu-panel hidden flex flex-col gap-2">
+                    <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
+                        <div class="flex flex-col pr-2 min-w-0">
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🗣️</span><span>Answer &ldquo;How Many?&rdquo; Before Spin</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Ask how many blades before spinning or going to the next fan</div>
+                        </div>
+                        <input id="opt-fan-answer-to-spin" type="checkbox">
+                        <div class="toggle-slider"></div>
+                    </label>
+                    <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 rounded-2xl border border-slate-200/80">
+                        <div class="flex flex-col min-w-0">
+                            <label for="opt-fan-answer-mode" class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🎤</span><span>How to Answer</span></label>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Multiple choice buttons, voice answer, or both</div>
+                        </div>
+                        <select id="opt-fan-answer-mode" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[168px] sm:max-w-none truncate">
+                            <option value="both">Choices + Voice (Default)</option>
+                            <option value="choices">Multiple Choice Only</option>
+                            <option value="voice">Voice First (+ Tap Fallback)</option>
+                        </select>
+                    </div>
                     <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 rounded-2xl border border-slate-200/80">
                         <div class="flex flex-col min-w-0">
                             <label for="opt-fan-default-mode" class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🎮</span><span>Starting Mode</span></label>
@@ -7732,6 +8271,8 @@ const DEFAULT_SETTINGS = {
     // 13. Fan Factory ('fan')
     fanDefaultMode: 'build',   // 'build' | 'orders'
     fanMaxBlades: 5,           // 5 (Age 2 Recommended) | 8 | 10
+    fanAnswerToSpin: true,     // Require answering "How many blades?" before spinning/advancing
+    fanAnswerMode: 'both',     // 'both' | 'choices' | 'voice'
     fanShowBladeNumbers: true, // Display upright 1..N counting badges on blades
     fanSoundHum: true,         // Gentle breeze & hum audio while fan spins
     fanWindEffects: true,      // Animated wind ribbons & floating bubbles
@@ -7753,7 +8294,7 @@ const GAME_SETTINGS_KEYS = {
     things: ['thingsSet', 'thingsAudioMode', 'thingsStageTap', 'thingsShowSoundPill'],
     opposites: ['oppositesSet', 'oppositesTapMode', 'oppositesDynamicScale', 'oppositesShowTitle'],
     solar: ['solarDefaultMode', 'solarSet', 'solarOrbitSpeed', 'solarAutoSpin', 'showSolarCredits', 'solarShowFactBanner'],
-    fan: ['fanDefaultMode', 'fanMaxBlades', 'fanShowBladeNumbers', 'fanSoundHum', 'fanWindEffects']
+    fan: ['fanDefaultMode', 'fanMaxBlades', 'fanAnswerToSpin', 'fanAnswerMode', 'fanShowBladeNumbers', 'fanSoundHum', 'fanWindEffects']
 };
 
 const GAME_OPEN_TITLES = {
@@ -12936,7 +13477,7 @@ window.addEventListener('DOMContentLoaded', () => {
         setTxt('submenu-summary-opposites', `${s.oppositesSet === 'starter' ? 'Starter 8' : 'All 20'} • ${s.oppositesTapMode === 'compare' ? 'Compare' : 'Single Tap'}`);
         const solSet = s.solarSet === 'planets_only' ? '8+Sun' : (s.solarSet === 'with_pluto' ? 'Pluto Set' : 'All 14');
         setTxt('submenu-summary-solar', `${solSet} • ${s.solarOrbitSpeed || 1}×`);
-        setTxt('submenu-summary-fan', `1–${s.fanMaxBlades || 5} Blades • ${s.fanShowBladeNumbers !== false ? 'Numbers On' : 'Numbers Off'}`);
+        setTxt('submenu-summary-fan', `1–${s.fanMaxBlades || 5} Blades • ${s.fanAnswerToSpin !== false ? 'Answer to Spin' : 'Free Spin'}`);
 
         document.querySelectorAll('.game-submenu-trigger').forEach(btn => {
             btn.classList.toggle('is-current-game', btn.dataset.openSubmenu === app.currentView);
@@ -13104,6 +13645,8 @@ window.addEventListener('DOMContentLoaded', () => {
         // 13. Fan Factory ('fan')
         setVal('opt-fan-default-mode', s.fanDefaultMode === 'orders' ? 'guided' : (s.fanDefaultMode || 'build'));
         setVal('opt-fan-max-blades', s.fanMaxBlades || 5);
+        setChk('opt-fan-answer-to-spin', s.fanAnswerToSpin !== false);
+        setVal('opt-fan-answer-mode', s.fanAnswerMode || 'both');
         setChk('opt-fan-blade-numbers', s.fanShowBladeNumbers !== false);
         setChk('opt-fan-sound-hum', s.fanSoundHum !== false);
         setChk('opt-fan-wind-effects', s.fanWindEffects !== false);
@@ -13349,6 +13892,8 @@ window.addEventListener('DOMContentLoaded', () => {
     // 13. Fan Factory ('fan')
     bindSelectOpt('opt-fan-default-mode', 'fanDefaultMode', v => v, () => refreshActiveGameAfterSettings('fan', { modeChanged: true }));
     bindSelectOpt('opt-fan-max-blades', 'fanMaxBlades', v => parseInt(v, 10) || 5, () => refreshActiveGameAfterSettings('fan'));
+    bindCheckOpt('opt-fan-answer-to-spin', 'fanAnswerToSpin', () => refreshActiveGameAfterSettings('fan'));
+    bindSelectOpt('opt-fan-answer-mode', 'fanAnswerMode', v => v, () => refreshActiveGameAfterSettings('fan'));
     bindCheckOpt('opt-fan-blade-numbers', 'fanShowBladeNumbers', () => refreshActiveGameAfterSettings('fan'));
     bindCheckOpt('opt-fan-sound-hum', 'fanSoundHum', () => refreshActiveGameAfterSettings('fan'));
     bindCheckOpt('opt-fan-wind-effects', 'fanWindEffects', () => refreshActiveGameAfterSettings('fan'));
@@ -22170,6 +22715,11 @@ window.ToddlerLearningHub = {
       add(`${st.name}! One sticker!`);
     });
 
+    const quizPhrases = (window.FanWorkshop && window.FanWorkshop.Quiz && Array.isArray(window.FanWorkshop.Quiz.WARMUP_QUIZ_PHRASES))
+      ? window.FanWorkshop.Quiz.WARMUP_QUIZ_PHRASES
+      : [];
+    quizPhrases.forEach(add);
+
     return out;
   }
 
@@ -22726,6 +23276,564 @@ window.ToddlerLearningHub = {
     speak
   };
 
+})();
+
+(function () {
+    'use strict';
+
+    var root = typeof window !== 'undefined' ? window : globalThis;
+    root.FanWorkshop = root.FanWorkshop || {};
+
+    // Canonical spoken/digit tokens per number (checked before homophones within a phrase)
+    var CANONICAL_NUMBERS = [
+        { value: 1, tokens: ['1', 'one'] },
+        { value: 2, tokens: ['2', 'two'] },
+        { value: 3, tokens: ['3', 'three'] },
+        { value: 4, tokens: ['4', 'four'] },
+        { value: 5, tokens: ['5', 'five'] },
+        { value: 6, tokens: ['6', 'six'] },
+        { value: 7, tokens: ['7', 'seven'] },
+        { value: 8, tokens: ['8', 'eight'] },
+        { value: 9, tokens: ['9', 'nine'] },
+        { value: 10, tokens: ['10', 'ten'] }
+    ];
+
+    // Toddler & ASR homophones for numbers 1..10
+    var HOMOPHONE_NUMBERS = [
+        { value: 1, tokens: ['won', 'wan', 'wun', 'juan'] },
+        { value: 2, tokens: ['to', 'too', 'tu', 'tue', 'tooth'] },
+        { value: 3, tokens: ['tree', 'free', 'thee', 'dree'] },
+        { value: 4, tokens: ['for', 'fore', 'fo', 'floor'] },
+        { value: 5, tokens: ['fife', 'hive', 'fine', 'fi'] },
+        { value: 6, tokens: ['sicks', 'sex', 'sticks', 'siks'] },
+        { value: 7, tokens: ['sevin', 'saven'] },
+        { value: 8, tokens: ['ate', 'ait'] },
+        { value: 9, tokens: ['nein', 'nigh', 'nyne'] },
+        { value: 10, tokens: ['tin', 'then'] }
+    ];
+
+    var CANONICAL_MAP = Object.create(null);
+    var HOMOPHONE_MAP = Object.create(null);
+
+    (function buildTokenMaps() {
+        var i, j, entry;
+        for (i = 0; i < CANONICAL_NUMBERS.length; i++) {
+            entry = CANONICAL_NUMBERS[i];
+            for (j = 0; j < entry.tokens.length; j++) {
+                CANONICAL_MAP[entry.tokens[j]] = entry.value;
+            }
+        }
+        for (i = 0; i < HOMOPHONE_NUMBERS.length; i++) {
+            entry = HOMOPHONE_NUMBERS[i];
+            for (j = 0; j < entry.tokens.length; j++) {
+                HOMOPHONE_MAP[entry.tokens[j]] = entry.value;
+            }
+        }
+    })();
+
+    var NEXT_WORDS = ['next', 'more', 'again', 'another', 'go', 'done'];
+    var NEXT_PHRASES = ['new fan', 'new one'];
+
+    function normalizeText(text) {
+        if (text == null) {
+            return '';
+        }
+        return String(text)
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function toTranscriptList(transcripts) {
+        if (transcripts == null) {
+            return [];
+        }
+        var rawList = Array.isArray(transcripts) ? transcripts : [transcripts];
+        var out = [];
+        for (var i = 0; i < rawList.length; i++) {
+            if (rawList[i] != null) {
+                var s = String(rawList[i]).trim();
+                if (s.length > 0) {
+                    out.push(s);
+                }
+            }
+        }
+        return out;
+    }
+
+    function extractCandidateNumbers(text) {
+        var clean = normalizeText(text);
+        if (!clean) {
+            return [];
+        }
+        var tokens = clean.split(' ');
+        var canonicalHits = [];
+        var homophoneHits = [];
+
+        for (var i = 0; i < tokens.length; i++) {
+            var tok = tokens[i];
+            if (CANONICAL_MAP[tok] !== undefined) {
+                canonicalHits.push(CANONICAL_MAP[tok]);
+            } else if (HOMOPHONE_MAP[tok] !== undefined) {
+                homophoneHits.push(HOMOPHONE_MAP[tok]);
+            }
+        }
+
+        // Prefer canonical digits/words over ambiguous homophones in multi-word phrases
+        return canonicalHits.concat(homophoneHits);
+    }
+
+    /**
+     * Generates a sorted ascending array of `numChoices` distinct integers
+     * in [1, Math.max(maxBlades, correctCount, numChoices)] that always includes `correctCount`,
+     * preferring nearby distractors for realistic toddler choices.
+     */
+    function generateChoices(correctCount, maxBlades, numChoices) {
+        var correct = Math.max(1, Math.round(Number(correctCount) || 1));
+        var count = numChoices === undefined ? 3 : Math.max(1, Math.round(Number(numChoices) || 3));
+        var maxVal = maxBlades === undefined ? 5 : Math.round(Number(maxBlades) || 5);
+        var upper = Math.max(maxVal, correct, count);
+
+        var others = [];
+        for (var n = 1; n <= upper; n++) {
+            if (n !== correct) {
+                others.push(n);
+            }
+        }
+
+        // Sort distractors by proximity to `correct`, breaking equal-distance ties randomly
+        others.sort(function (a, b) {
+            var da = Math.abs(a - correct);
+            var db = Math.abs(b - correct);
+            if (da !== db) {
+                return da - db;
+            }
+            return Math.random() - 0.5;
+        });
+
+        var needed = Math.min(others.length, count - 1);
+        // Take a small nearby pool so choices feel varied yet stay close to `correct`
+        var poolSize = Math.min(others.length, Math.max(needed, Math.min(others.length, needed + 1)));
+        var nearPool = others.slice(0, poolSize);
+
+        // Shuffle the nearby pool (Fisher-Yates) and pick `needed` distractors
+        for (var i = nearPool.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = nearPool[i];
+            nearPool[i] = nearPool[j];
+            nearPool[j] = tmp;
+        }
+
+        var result = [correct].concat(nearPool.slice(0, needed));
+        result.sort(function (a, b) {
+            return a - b;
+        });
+        return result;
+    }
+
+    /**
+     * Parses a spoken transcript (or array of ASR alternatives) into 1..10.
+     * Toddler-generous: if any alternative matches `expectedCount`, prefers it.
+     */
+    function parseSpokenNumber(transcripts, expectedCount) {
+        var list = toTranscriptList(transcripts);
+        var firstRaw = list.length > 0 ? list[0] : '';
+        var hasExpected = expectedCount !== undefined && expectedCount !== null && !isNaN(Number(expectedCount));
+        var target = hasExpected ? Number(expectedCount) : null;
+
+        var firstParsedNum = null;
+        var firstParsedTranscript = firstRaw;
+
+        for (var i = 0; i < list.length; i++) {
+            var raw = list[i];
+            var nums = extractCandidateNumbers(raw);
+            if (nums.length === 0) {
+                continue;
+            }
+
+            if (firstParsedNum === null) {
+                firstParsedNum = nums[0];
+                firstParsedTranscript = raw;
+            }
+
+            if (target !== null) {
+                for (var k = 0; k < nums.length; k++) {
+                    if (nums[k] === target) {
+                        return {
+                            matched: true,
+                            number: target,
+                            transcript: raw
+                        };
+                    }
+                }
+            }
+        }
+
+        if (firstParsedNum !== null) {
+            return {
+                matched: true,
+                number: firstParsedNum,
+                transcript: firstParsedTranscript
+            };
+        }
+
+        return {
+            matched: false,
+            number: null,
+            transcript: firstRaw
+        };
+    }
+
+    /**
+     * Returns true if any transcript contains a clear "next" request word/phrase.
+     */
+    function isNextCommand(transcripts) {
+        var list = toTranscriptList(transcripts);
+        for (var i = 0; i < list.length; i++) {
+            var clean = normalizeText(list[i]);
+            if (!clean) {
+                continue;
+            }
+
+            var p;
+            for (p = 0; p < NEXT_PHRASES.length; p++) {
+                var phraseRe = new RegExp('\\b' + NEXT_PHRASES[p] + '\\b');
+                if (phraseRe.test(clean)) {
+                    return true;
+                }
+            }
+
+            var tokens = clean.split(' ');
+            for (var t = 0; t < tokens.length; t++) {
+                for (p = 0; p < NEXT_WORDS.length; p++) {
+                    if (tokens[t] === NEXT_WORDS[p]) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    var NUMBER_WORDS_TITLE = ['One', 'Two', 'Three', 'Four', 'Five'];
+    var WARMUP_QUIZ_PHRASES = [
+        'How many blades are on your fan?',
+        'How many blades are on your fan? Answer to spin!',
+        "Not quite! Let's tap each blade to count them!",
+        'Now! How many blades are on your fan?',
+        "I didn't hear a number. Try again or tap a number!"
+    ];
+
+    (function populateSuccessPhrases() {
+        var i, word, noun;
+        for (i = 0; i < NUMBER_WORDS_TITLE.length; i++) {
+            word = NUMBER_WORDS_TITLE[i];
+            noun = i === 0 ? 'blade' : 'blades';
+            WARMUP_QUIZ_PHRASES.push('Yes! ' + word + ' ' + noun + '! Look at it spin!');
+        }
+        for (i = 0; i < NUMBER_WORDS_TITLE.length; i++) {
+            word = NUMBER_WORDS_TITLE[i];
+            noun = i === 0 ? 'blade' : 'blades';
+            WARMUP_QUIZ_PHRASES.push('Yes! ' + word + ' ' + noun + "! Let's spin!");
+        }
+        WARMUP_QUIZ_PHRASES.push('Tap Next when you want a new fan!');
+    })();
+
+    root.FanWorkshop.Quiz = {
+        generateChoices: generateChoices,
+        parseSpokenNumber: parseSpokenNumber,
+        isNextCommand: isNextCommand,
+        WARMUP_QUIZ_PHRASES: WARMUP_QUIZ_PHRASES
+    };
+
+    // --- Voice Recognition Wrapper ---
+
+    function getSpeechRecognitionCtor() {
+        if (typeof window === 'undefined') {
+            return null;
+        }
+        return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    }
+
+    var activeSession = null;
+
+    function notifyState(cb, listening) {
+        if (typeof cb === 'function') {
+            try {
+                cb(Boolean(listening));
+            } catch (_) {
+                // Ignore listener errors
+            }
+        }
+    }
+
+    function clearSessionTimer(session) {
+        if (session && session.timerId !== null) {
+            clearTimeout(session.timerId);
+            session.timerId = null;
+        }
+    }
+
+    function abortRecognition(recognition) {
+        if (!recognition) {
+            return;
+        }
+        try {
+            recognition.onresult = null;
+            recognition.onerror = null;
+            recognition.onend = null;
+            if (typeof recognition.abort === 'function') {
+                recognition.abort();
+            } else if (typeof recognition.stop === 'function') {
+                recognition.stop();
+            }
+        } catch (_) {
+            // Safe cleanup
+        }
+    }
+
+    function stopListening() {
+        var session = activeSession;
+        if (!session) {
+            return;
+        }
+        activeSession = null;
+        session.settled = true;
+        clearSessionTimer(session);
+        var wasListening = session.listening;
+        session.listening = false;
+        abortRecognition(session.recognition);
+        session.recognition = null;
+        if (wasListening) {
+            notifyState(session.options.onStateChange, false);
+        }
+    }
+
+    function collectResultAlternatives(event) {
+        var alts = [];
+        var seen = Object.create(null);
+        var latestTranscript = '';
+
+        if (!event || !event.results) {
+            return { alts: alts, isFinal: false, latestTranscript: latestTranscript };
+        }
+
+        var isFinal = false;
+        for (var i = event.resultIndex || 0; i < event.results.length; i++) {
+            var res = event.results[i];
+            if (!res) {
+                continue;
+            }
+            if (res.isFinal) {
+                isFinal = true;
+            }
+            for (var j = 0; j < res.length; j++) {
+                var item = res[j];
+                if (item && item.transcript) {
+                    var txt = String(item.transcript).trim();
+                    if (txt) {
+                        if (!latestTranscript) {
+                            latestTranscript = txt;
+                        }
+                        if (!seen[txt]) {
+                            seen[txt] = true;
+                            alts.push(txt);
+                        }
+                    }
+                }
+            }
+        }
+
+        return {
+            alts: alts,
+            isFinal: isFinal,
+            latestTranscript: latestTranscript
+        };
+    }
+
+    function finishSession(session, callback, arg1, arg2) {
+        if (!session || session.settled) {
+            return;
+        }
+        session.settled = true;
+        clearSessionTimer(session);
+        if (activeSession === session) {
+            activeSession = null;
+        }
+        var wasListening = session.listening;
+        session.listening = false;
+        abortRecognition(session.recognition);
+        session.recognition = null;
+        if (wasListening) {
+            notifyState(session.options.onStateChange, false);
+        }
+        if (typeof callback === 'function') {
+            try {
+                if (arg2 !== undefined) {
+                    callback(arg1, arg2);
+                } else {
+                    callback(arg1);
+                }
+            } catch (_) {
+                // Keep voice engine resilient to consumer exceptions
+            }
+        }
+    }
+
+    function startListening(options) {
+        var opts = options || {};
+        stopListening();
+
+        var SpeechRec = getSpeechRecognitionCtor();
+        if (!SpeechRec) {
+            notifyState(opts.onStateChange, false);
+            if (typeof opts.onError === 'function') {
+                try {
+                    opts.onError('not-supported');
+                } catch (_) {}
+            }
+            return false;
+        }
+
+        var mode = opts.mode === 'next' ? 'next' : 'number';
+        var timeoutMs = typeof opts.timeoutMs === 'number' && opts.timeoutMs > 0 ? opts.timeoutMs : 6500;
+        var expectedCount = opts.expectedCount;
+
+        var recognition;
+        try {
+            recognition = new SpeechRec();
+            recognition.lang = 'en-US';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 5;
+        } catch (err) {
+            notifyState(opts.onStateChange, false);
+            if (typeof opts.onError === 'function') {
+                try {
+                    opts.onError('init-failed');
+                } catch (_) {}
+            }
+            return false;
+        }
+
+        var session = {
+            recognition: recognition,
+            options: opts,
+            settled: false,
+            listening: true,
+            timerId: null,
+            lastAlts: [],
+            lastTranscript: ''
+        };
+        activeSession = session;
+
+        session.timerId = setTimeout(function () {
+            if (session.settled) {
+                return;
+            }
+            finishSession(session, opts.onNoMatch, session.lastTranscript || '');
+        }, timeoutMs);
+
+        recognition.onresult = function (event) {
+            if (session.settled) {
+                return;
+            }
+            var collected = collectResultAlternatives(event);
+            var alts = collected.alts;
+            if (alts.length > 0) {
+                session.lastAlts = alts;
+                session.lastTranscript = collected.latestTranscript || alts[0];
+            }
+
+            if (mode === 'next') {
+                if (isNextCommand(alts)) {
+                    finishSession(session, opts.onNext, session.lastTranscript || alts[0] || '');
+                    return;
+                }
+                if (collected.isFinal) {
+                    finishSession(session, opts.onNoMatch, session.lastTranscript || '');
+                }
+                return;
+            }
+
+            // mode === 'number'
+            var parsed = parseSpokenNumber(alts, expectedCount);
+            if (!collected.isFinal) {
+                // Fast toddler responsiveness: resolve immediately on interim match of expectedCount
+                if (
+                    expectedCount !== undefined &&
+                    expectedCount !== null &&
+                    parsed.matched &&
+                    parsed.number === Number(expectedCount)
+                ) {
+                    finishSession(session, opts.onNumber, parsed.number, parsed.transcript);
+                }
+                return;
+            }
+
+            if (parsed.matched) {
+                finishSession(session, opts.onNumber, parsed.number, parsed.transcript);
+            } else {
+                finishSession(session, opts.onNoMatch, parsed.transcript || session.lastTranscript || '');
+            }
+        };
+
+        recognition.onerror = function (event) {
+            if (session.settled) {
+                return;
+            }
+            var errCode = event && event.error ? String(event.error) : 'unknown';
+            if (errCode === 'aborted') {
+                finishSession(session, opts.onError, errCode);
+                return;
+            }
+            finishSession(session, opts.onError, errCode);
+        };
+
+        recognition.onend = function () {
+            if (session.settled) {
+                return;
+            }
+            // If recognition ended without a final result, salvage any clear interim match
+            if (session.lastAlts.length > 0) {
+                if (mode === 'next' && isNextCommand(session.lastAlts)) {
+                    finishSession(session, opts.onNext, session.lastTranscript || '');
+                    return;
+                }
+                if (mode === 'number') {
+                    var parsed = parseSpokenNumber(session.lastAlts, expectedCount);
+                    if (parsed.matched) {
+                        finishSession(session, opts.onNumber, parsed.number, parsed.transcript);
+                        return;
+                    }
+                }
+            }
+            finishSession(session, opts.onNoMatch, session.lastTranscript || '');
+        };
+
+        notifyState(opts.onStateChange, true);
+
+        try {
+            recognition.start();
+        } catch (startErr) {
+            finishSession(session, opts.onError, 'start-failed');
+            return false;
+        }
+
+        return true;
+    }
+
+    root.FanWorkshop.Voice = {
+        isSupported: function () {
+            return Boolean(getSpeechRecognitionCtor());
+        },
+        isListening: function () {
+            return Boolean(activeSession && activeSession.listening && !activeSession.settled);
+        },
+        startListening: startListening,
+        stopListening: stopListening
+    };
 })();
 
 (function () {
@@ -23351,7 +24459,7 @@ window.ToddlerLearningHub = {
   }
 
   // 6. Authentic Tapered Ceiling-Fan Blade + Brushed Brass Blade-Iron Bracket with 2 Rivets
-  function drawSingleCeilingBlade(c, m, col, widthFactor, isHighlighted, isCounted, needsTapPulse, nowMs) {
+  function drawSingleCeilingBlade(c, m, col, widthFactor, isHighlighted, isCounted, needsTapPulse, nowMs, isRepairActive) {
     var bladeRadius = m.bladeRadius;
     var hubRadius = m.hubRadius;
     var wf = widthFactor || 1.0;
@@ -23399,17 +24507,44 @@ window.ToddlerLearningHub = {
     c.restore();
 
     // Highlight or counting rim glow
-    if (isHighlighted || isCounted) {
+    if (isRepairActive && isCounted) {
+      c.save();
+      traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+      c.shadowColor = 'rgba(16, 185, 129, 0.75)';
+      c.shadowBlur = 16;
+      c.strokeStyle = 'rgba(52, 211, 153, 0.82)';
+      c.lineWidth = 8;
+      c.stroke();
+      c.shadowBlur = 0;
+      c.strokeStyle = 'rgba(250, 204, 21, 0.95)';
+      c.lineWidth = 4.5;
+      c.stroke();
+      c.restore();
+    } else if (isHighlighted || isCounted) {
       traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
       c.strokeStyle = 'rgba(250, 204, 21, 0.85)';
       c.lineWidth = 5;
       c.stroke();
     } else if (needsTapPulse) {
-      var tapPulse = 0.3 + 0.35 * Math.sin((nowMs || 0) * 0.008);
-      traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
-      c.strokeStyle = 'rgba(251, 191, 36, ' + tapPulse.toFixed(3) + ')';
-      c.lineWidth = 4;
-      c.stroke();
+      var tapWave = 0.5 + 0.5 * Math.sin((nowMs || 0) * 0.008);
+      if (isRepairActive) {
+        c.save();
+        traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+        c.fillStyle = 'rgba(254, 243, 199, ' + (0.14 + 0.14 * tapWave).toFixed(3) + ')';
+        c.fill();
+        c.shadowColor = 'rgba(251, 191, 36, ' + (0.65 + 0.30 * tapWave).toFixed(3) + ')';
+        c.shadowBlur = 14 + 10 * tapWave;
+        c.strokeStyle = 'rgba(251, 191, 36, ' + (0.72 + 0.28 * tapWave).toFixed(3) + ')';
+        c.lineWidth = 6.5;
+        c.stroke();
+        c.restore();
+      } else {
+        var tapPulse = 0.3 + 0.35 * Math.sin((nowMs || 0) * 0.008);
+        traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+        c.strokeStyle = 'rgba(251, 191, 36, ' + tapPulse.toFixed(3) + ')';
+        c.lineWidth = 4;
+        c.stroke();
+      }
     }
 
     // Crisp friendly blade outline
@@ -23531,9 +24666,11 @@ window.ToddlerLearningHub = {
     if (bladeCount <= 0) return;
 
     var countingProgress = typeof state.countingProgress === 'number' ? state.countingProgress : 0;
-    var isTapCounting = countingProgress > 0;
+    var isRepairActive = !!state.repairCountActive;
+    var hideNumbers = !!state.hideBladeNumbers;
+    var isTapCounting = isRepairActive || (!hideNumbers && countingProgress > 0);
     var countedOrder = Array.isArray(state.countedOrder) ? state.countedOrder : null;
-    var showNumbers = state.showBladeNumbers !== false;
+    var showNumbers = !hideNumbers && state.showBladeNumbers !== false;
 
     if (!isTapCounting && !showNumbers) return;
 
@@ -23560,12 +24697,18 @@ window.ToddlerLearningHub = {
       if (isTapCounting) {
         if (tapOrderNum > 0) {
           var bigR = baseBadgeR * 1.24;
-          var glowGrad = c.createRadialGradient(bx, by, bigR * 0.4, bx, by, bigR * 1.7);
-          glowGrad.addColorStop(0, 'rgba(250, 204, 21, 0.78)');
-          glowGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          var glowGrad = c.createRadialGradient(bx, by, bigR * 0.35, bx, by, bigR * 1.85);
+          if (isRepairActive) {
+            glowGrad.addColorStop(0, 'rgba(16, 185, 129, 0.72)');
+            glowGrad.addColorStop(0.55, 'rgba(250, 204, 21, 0.55)');
+            glowGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+          } else {
+            glowGrad.addColorStop(0, 'rgba(250, 204, 21, 0.78)');
+            glowGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          }
           c.fillStyle = glowGrad;
           c.beginPath();
-          c.arc(bx, by, bigR * 1.7, 0, Math.PI * 2);
+          c.arc(bx, by, bigR * 1.85, 0, Math.PI * 2);
           c.fill();
 
           c.fillStyle = 'rgba(15, 23, 42, 0.22)';
@@ -23582,8 +24725,8 @@ window.ToddlerLearningHub = {
           c.arc(bx, by, bigR, 0, Math.PI * 2);
           c.fill();
 
-          c.strokeStyle = '#b45309';
-          c.lineWidth = 2.8;
+          c.strokeStyle = isRepairActive ? '#059669' : '#b45309';
+          c.lineWidth = isRepairActive ? 3.2 : 2.8;
           c.stroke();
 
           c.fillStyle = '#0f172a';
@@ -23592,18 +24735,34 @@ window.ToddlerLearningHub = {
           c.textBaseline = 'middle';
           c.fillText(String(tapOrderNum), bx, by + 0.5);
         } else {
-          var pulseScale = 1 + 0.10 * Math.sin((nowMs || 0) * 0.006 + n);
-          var dotR = baseBadgeR * 0.96 * pulseScale;
+          var pulseSin = 0.5 + 0.5 * Math.sin((nowMs || 0) * 0.007 + n * 1.1);
+          var pulseScale = 1 + 0.12 * Math.sin((nowMs || 0) * 0.007 + n * 1.1);
+          var dotR = baseBadgeR * (isRepairActive ? 1.06 : 0.96) * pulseScale;
 
-          c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+          if (isRepairActive) {
+            var ringGlow = c.createRadialGradient(bx, by, dotR * 0.3, bx, by, dotR * 1.75);
+            ringGlow.addColorStop(0, 'rgba(255, 255, 255, ' + (0.65 + 0.25 * pulseSin).toFixed(3) + ')');
+            ringGlow.addColorStop(0.55, 'rgba(251, 191, 36, ' + (0.45 + 0.3 * pulseSin).toFixed(3) + ')');
+            ringGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            c.fillStyle = ringGlow;
+            c.beginPath();
+            c.arc(bx, by, dotR * 1.75, 0, Math.PI * 2);
+            c.fill();
+          }
+
+          c.fillStyle = isRepairActive ? 'rgba(255, 253, 240, 0.88)' : 'rgba(255, 255, 255, 0.65)';
           c.beginPath();
           c.arc(bx, by, dotR, 0, Math.PI * 2);
           c.fill();
 
           c.save();
-          c.setLineDash([4, 4]);
-          c.strokeStyle = '#f59e0b';
-          c.lineWidth = 2.5;
+          if (!isRepairActive) {
+            c.setLineDash([4, 4]);
+          } else {
+            c.setLineDash([6, 4]);
+          }
+          c.strokeStyle = isRepairActive ? '#f59e0b' : '#f59e0b';
+          c.lineWidth = isRepairActive ? 3.0 : 2.5;
           c.beginPath();
           c.arc(bx, by, dotR, 0, Math.PI * 2);
           c.stroke();
@@ -24174,7 +25333,8 @@ window.ToddlerLearningHub = {
     var m = metrics;
     var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 0);
     var widthFactor = getBladeWidthFactor(Math.max(1, bladeCount));
-    var isTapCounting = typeof s.countingProgress === 'number' && s.countingProgress > 0;
+    var isRepairActive = !!s.repairCountActive;
+    var isTapCounting = isRepairActive || (!s.hideBladeNumbers && typeof s.countingProgress === 'number' && s.countingProgress > 0);
     var countedOrder = Array.isArray(s.countedOrder) ? s.countedOrder : null;
 
     ctx.save();
@@ -24220,7 +25380,8 @@ window.ToddlerLearningHub = {
           isHighlighted,
           isOrderedCounted,
           needsTapPulse,
-          now
+          now,
+          isRepairActive
         );
         ctx.restore();
       }
@@ -24552,6 +25713,18 @@ window.ToddlerLearningHub = {
     return normalizeModeName(s.fanDefaultMode);
   }
 
+  function isAnswerToSpinEnabled() {
+    const s = getAppSettings();
+    return s.fanAnswerToSpin !== false;
+  }
+
+  function getAnswerMode() {
+    const s = getAppSettings();
+    const mode = s.fanAnswerMode;
+    if (mode === 'choices' || mode === 'voice' || mode === 'both') return mode;
+    return 'both';
+  }
+
   function isFanActive() {
     if (!isOpen) return false;
     const appRef = getApp();
@@ -24586,6 +25759,8 @@ window.ToddlerLearningHub = {
     countedOrder: [],
     countingProgress: 0,
     showBladeNumbers: true,
+    hideBladeNumbers: false,
+    repairCountActive: false,
     windEffects: true,
     celebratingUntil: 0,
     flyingBlades: [],
@@ -24607,6 +25782,11 @@ window.ToddlerLearningHub = {
   let guidedPromptText = '';
   let lastGuidedTarget = 0;
   let lastAppliedDefaultMode = null;
+
+  let quizPhase = 'none'; // 'none' | 'asking' | 'repair' | 'holding'
+  let answeredForCurrentCount = false;
+  let quizChoicesVisible = true;
+  let quizToken = 0;
 
   let isCountingTour = false;
   let countTourToken = 0;
@@ -25106,27 +26286,65 @@ window.ToddlerLearningHub = {
     }
   }
 
+  function renderRepairDots() {
+    if (!dom.repairDots) return;
+    const count = state.bladeCount;
+    dom.repairDots.innerHTML = '';
+
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'fan-subitize-dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      if (i < state.countingProgress) {
+        dot.classList.add('is-counted', 'active');
+        dot.style.background = 'radial-gradient(circle at 32% 30%, #fef08a, #f59e0b)';
+        dot.style.borderColor = '#b45309';
+        if (i === state.countingProgress - 1) {
+          dot.classList.add('is-latest', 'counting');
+        }
+      } else {
+        dot.classList.add('is-uncounted');
+        dot.style.background = 'rgba(255, 255, 255, 0.75)';
+        dot.style.borderColor = '#d97706';
+        dot.style.opacity = '0.45';
+      }
+
+      dom.repairDots.appendChild(dot);
+    }
+
+    if (dom.repairProgress) {
+      dom.repairProgress.textContent = `${state.countingProgress} / ${count}`;
+    }
+  }
+
   function updateStageActionsUI() {
     const hasBlades = state.bladeCount > 0;
+    const hideForQuiz = quizPhase === 'asking' || quizPhase === 'repair';
     if (dom.stageActions) {
-      dom.stageActions.classList.toggle('hidden', !hasBlades);
+      dom.stageActions.classList.toggle('hidden', !hasBlades || hideForQuiz);
     }
     if (dom.removeBtn) {
-      dom.removeBtn.disabled = !hasBlades;
+      dom.removeBtn.disabled = !hasBlades || hideForQuiz;
     }
     if (dom.resetBtn) {
-      dom.resetBtn.disabled = !hasBlades;
+      dom.resetBtn.disabled = !hasBlades || hideForQuiz;
     }
   }
 
   function updateBladeUI() {
     const maxB = getMaxBlades();
+    const hidingAnswers = quizPhase === 'asking' || quizPhase === 'repair';
+
     if (dom.countNumber) {
-      dom.countNumber.textContent = String(state.bladeCount);
+      dom.countNumber.textContent = hidingAnswers ? '?' : String(state.bladeCount);
+    }
+    if (dom.subitizeDots) {
+      dom.subitizeDots.classList.toggle('hidden', hidingAnswers);
     }
     if (dom.countHud) {
       dom.countHud.classList.toggle('is-empty', state.bladeCount === 0);
-      dom.countHud.classList.toggle('is-full', currentMode === 'build' && state.bladeCount >= maxB);
+      dom.countHud.classList.toggle('is-full', !hidingAnswers && currentMode === 'build' && state.bladeCount >= maxB);
     }
     if (dom.countBtn) {
       dom.countBtn.disabled = false;
@@ -25136,12 +26354,14 @@ window.ToddlerLearningHub = {
     renderSubitizeDots();
     updateStageActionsUI();
 
-    const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
-    setLiveStatus(
-      currentMode === 'guided' && state.targetBladeCount > 0
-        ? `${state.bladeCount} of ${state.targetBladeCount} ${state.targetBladeCount === 1 ? 'blade' : 'blades'}`
-        : `${state.bladeCount} ceiling fan ${bladeNoun}`
-    );
+    if (!hidingAnswers) {
+      const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
+      setLiveStatus(
+        currentMode === 'guided' && state.targetBladeCount > 0
+          ? `${state.bladeCount} of ${state.targetBladeCount} ${state.targetBladeCount === 1 ? 'blade' : 'blades'}`
+          : `${state.bladeCount} ceiling fan ${bladeNoun}`
+      );
+    }
   }
 
   function updateSpinUI() {
@@ -25187,11 +26407,16 @@ window.ToddlerLearningHub = {
 
   function updateGuidedUI() {
     const target = Math.max(1, state.targetBladeCount || 1);
+    const hidingAnswers = quizPhase === 'asking' || quizPhase === 'repair';
+
     if (dom.goalLabel) {
-      dom.goalLabel.textContent = guidedCompletedLock ? 'Yay!' : 'Put';
+      dom.goalLabel.textContent = hidingAnswers ? 'Count' : (guidedCompletedLock ? 'Yay!' : 'Put');
     }
     if (dom.goalNumber) {
-      dom.goalNumber.textContent = String(target);
+      dom.goalNumber.textContent = hidingAnswers ? '?' : String(target);
+    }
+    if (dom.goalDots) {
+      dom.goalDots.classList.toggle('hidden', hidingAnswers);
     }
     if (dom.goalStars) {
       dom.goalStars.textContent = `⭐ ${state.stars || 0}`;
@@ -25222,11 +26447,403 @@ window.ToddlerLearningHub = {
     updateGuidedUI();
   }
 
+  function syncQuizUI() {
+    const inQuiz = quizPhase !== 'none';
+    const hidingAnswers = quizPhase === 'asking' || quizPhase === 'repair';
+
+    state.hideBladeNumbers = hidingAnswers;
+    state.repairCountActive = quizPhase === 'repair';
+
+    if (dom.traySwitch) {
+      dom.traySwitch.classList.toggle('hidden', inQuiz);
+    }
+    if (dom.panels) {
+      dom.panels.classList.toggle('hidden', inQuiz);
+    }
+    if (dom.quizBar) {
+      dom.quizBar.classList.toggle('hidden', quizPhase !== 'asking');
+    }
+    if (dom.repairBar) {
+      dom.repairBar.classList.toggle('hidden', quizPhase !== 'repair');
+    }
+    if (dom.nextBar) {
+      dom.nextBar.classList.toggle('hidden', quizPhase !== 'holding');
+    }
+
+    updateBladeUI();
+    updateGuidedUI();
+    updateStageActionsUI();
+
+    if (isOpen) {
+      renderImmediateFrame(performance.now());
+    }
+  }
+
   function syncAllUI() {
     updateModeUI();
     updateBladeUI();
     updateSpinUI();
     updateStickerUI();
+    syncQuizUI();
+  }
+
+  // ===========================================================================
+  // ANSWER-TO-SPIN QUIZ, VOICE RECOGNITION & REPAIR COUNTING
+  // ===========================================================================
+  function stopSpeechForVoice() {
+    const Audio = getAudio();
+    if (Audio && typeof Audio.stopHum === 'function') {
+      Audio.stopHum();
+    }
+    try {
+      const appRef = getApp();
+      if (appRef) {
+        appRef.speechToken = (appRef.speechToken || 0) + 1;
+      }
+      const tlh = getTLH();
+      if (tlh && tlh.geminiTTS && typeof tlh.geminiTTS.stop === 'function') {
+        tlh.geminiTTS.stop();
+      }
+      if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) {}
+  }
+
+  function setQuizVoiceHint(text, variant) {
+    if (!dom.voiceHint) return;
+    dom.voiceHint.classList.remove('is-error', 'is-success');
+    if (!text) {
+      dom.voiceHint.textContent = '';
+      dom.voiceHint.classList.add('hidden');
+      return;
+    }
+    dom.voiceHint.textContent = text;
+    if (variant === 'error') dom.voiceHint.classList.add('is-error');
+    if (variant === 'success') dom.voiceHint.classList.add('is-success');
+    dom.voiceHint.classList.remove('hidden');
+  }
+
+  function applyQuizAnswerModeUI() {
+    const mode = getAnswerMode();
+    const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
+
+    if (mode === 'choices') {
+      quizChoicesVisible = true;
+      if (dom.quizChoices) dom.quizChoices.classList.remove('hidden');
+      if (dom.voiceBtn) dom.voiceBtn.classList.add('hidden');
+      if (dom.showChoicesBtn) dom.showChoicesBtn.classList.add('hidden');
+    } else if (mode === 'voice' && voiceSupported) {
+      if (dom.quizChoices) dom.quizChoices.classList.toggle('hidden', !quizChoicesVisible);
+      if (dom.voiceBtn) dom.voiceBtn.classList.remove('hidden');
+      if (dom.showChoicesBtn) dom.showChoicesBtn.classList.toggle('hidden', quizChoicesVisible);
+    } else {
+      quizChoicesVisible = true;
+      if (dom.quizChoices) dom.quizChoices.classList.remove('hidden');
+      if (dom.voiceBtn) dom.voiceBtn.classList.toggle('hidden', !voiceSupported);
+      if (dom.showChoicesBtn) dom.showChoicesBtn.classList.add('hidden');
+    }
+  }
+
+  function enterQuizAsking(opts = {}) {
+    if (state.bladeCount <= 0) return;
+
+    const curToken = ++quizToken;
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    if (isCountingTour) {
+      stopCountTour(true);
+    }
+    resetTapCount();
+    clearAllTimers();
+
+    state.speedLevel = 0;
+    state.angularVelocity = 0;
+    state.pulseChainUntil = 0;
+    state.highlightedBlade = -1;
+    updateSpinUI();
+
+    quizPhase = 'asking';
+    const mode = getAnswerMode();
+    const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
+    quizChoicesVisible = !(mode === 'voice' && voiceSupported);
+
+    if (dom.quizBackBtn) {
+      dom.quizBackBtn.classList.toggle('hidden', currentMode === 'guided');
+    }
+    if (dom.voiceBtn) {
+      dom.voiceBtn.classList.remove('is-listening');
+      dom.voiceBtn.setAttribute('aria-pressed', 'false');
+    }
+    if (dom.voiceLabel) {
+      dom.voiceLabel.textContent = 'Say It!';
+    }
+    setQuizVoiceHint('');
+
+    if (dom.quizChoices) {
+      dom.quizChoices.innerHTML = '';
+      const choices = (FW.Quiz && typeof FW.Quiz.generateChoices === 'function')
+        ? FW.Quiz.generateChoices(state.bladeCount, getMaxBlades(), 3)
+        : [state.bladeCount];
+
+      choices.forEach((num) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fan-choice-btn squish-btn';
+        btn.dataset.choice = String(num);
+        btn.textContent = String(num);
+        btn.setAttribute('aria-label', `${num} ${num === 1 ? 'blade' : 'blades'}`);
+        btn.addEventListener('click', () => {
+          unlockAudio();
+          submitQuizAnswer(num, btn);
+        });
+        dom.quizChoices.appendChild(btn);
+      });
+    }
+
+    applyQuizAnswerModeUI();
+
+    const prompt = opts.afterRepair
+      ? 'Now! How many blades are on your fan?'
+      : (state.mode === 'build'
+        ? 'How many blades are on your fan? Answer to spin!'
+        : 'How many blades are on your fan?');
+
+    if (dom.quizPrompt) {
+      dom.quizPrompt.textContent = opts.afterRepair ? 'Now! How many blades?' : 'How many blades?';
+      dom.quizPrompt.setAttribute('aria-label', prompt);
+    }
+
+    syncQuizUI();
+    setLiveStatus(prompt);
+
+    speakText(prompt, () => {
+      if (
+        curToken === quizToken &&
+        quizPhase === 'asking' &&
+        getAnswerMode() === 'voice' &&
+        FW.Voice &&
+        FW.Voice.isSupported()
+      ) {
+        addTimer(() => {
+          if (curToken === quizToken && quizPhase === 'asking') {
+            startQuizVoiceListening();
+          }
+        }, 180);
+      }
+    });
+  }
+
+  function startQuizVoiceListening() {
+    if (quizPhase !== 'asking' || !isFanActive()) return;
+    if (!FW.Voice || !FW.Voice.isSupported()) {
+      quizChoicesVisible = true;
+      applyQuizAnswerModeUI();
+      setQuizVoiceHint('Tap a number!', 'error');
+      return;
+    }
+
+    stopSpeechForVoice();
+    const curToken = quizToken;
+
+    if (dom.voiceBtn) {
+      dom.voiceBtn.classList.add('is-listening');
+      dom.voiceBtn.setAttribute('aria-pressed', 'true');
+    }
+    if (dom.voiceLabel) {
+      dom.voiceLabel.textContent = 'Listening…';
+    }
+    setQuizVoiceHint('Listening… Say a number!');
+
+    FW.Voice.startListening({
+      mode: 'number',
+      expectedCount: state.bladeCount,
+      onNumber(num) {
+        if (curToken !== quizToken || quizPhase !== 'asking') return;
+        const matchingBtnEl = dom.quizChoices
+          ? dom.quizChoices.querySelector(`.fan-choice-btn[data-choice="${num}"]`)
+          : null;
+        submitQuizAnswer(num, matchingBtnEl);
+      },
+      onNoMatch() {
+        if (curToken !== quizToken || quizPhase !== 'asking') return;
+        setQuizVoiceHint('Try again or tap a number!', 'error');
+        speakText("I didn't hear a number. Try again or tap a number!");
+      },
+      onError(err) {
+        if (curToken !== quizToken || quizPhase !== 'asking') return;
+        if (err === 'aborted') return;
+        if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'not-supported') {
+          quizChoicesVisible = true;
+          applyQuizAnswerModeUI();
+          setQuizVoiceHint('Mic unavailable — tap a number!', 'error');
+        } else {
+          setQuizVoiceHint('Try again or tap a number!', 'error');
+        }
+      },
+      onStateChange(listening) {
+        if (dom.voiceBtn) {
+          dom.voiceBtn.classList.toggle('is-listening', !!listening);
+          dom.voiceBtn.setAttribute('aria-pressed', String(!!listening));
+        }
+        if (dom.voiceLabel) {
+          dom.voiceLabel.textContent = listening ? 'Listening…' : 'Say It!';
+        }
+      }
+    });
+  }
+
+  function submitQuizAnswer(num, btnEl) {
+    if (quizPhase !== 'asking') return;
+    if (answeredForCurrentCount) return;
+
+    const curToken = ++quizToken;
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+
+    if (dom.quizChoices) {
+      dom.quizChoices.querySelectorAll('.fan-choice-btn').forEach((b) => {
+        b.disabled = true;
+      });
+    }
+
+    const Data = getData();
+    const total = state.bladeCount;
+    const word = Data.getNumberWord(total);
+    const bladeNoun = total === 1 ? 'blade' : 'blades';
+
+    if (num === total) {
+      if (btnEl) btnEl.classList.add('is-correct');
+      setQuizVoiceHint(`Yay! ${total}!`, 'success');
+
+      answeredForCurrentCount = true;
+      state.lightOn = true;
+      state.speedLevel = 1;
+      state.angularVelocity = 6.5;
+      state.celebratingUntil = performance.now() + 2800;
+      state.pulseChainUntil = 0;
+      updateSpinUI();
+
+      playAudioMethod(['playCountComplete']);
+      playAudioMethod(['playCheer']);
+      burstStageConfetti();
+
+      const geo = getFanGeometry();
+      spawnSparkles(geo.cx, geo.cy, '#facc15', 22);
+
+      if (currentMode === 'guided') {
+        state.stars = (state.stars || 0) + 1;
+        guidedCompletedLock = true;
+        saveStateNow();
+
+        quizPhase = 'holding';
+        if (dom.nextPraise) {
+          dom.nextPraise.textContent = `🎉 Yay! ${total} ${bladeNoun}!`;
+        }
+        if (dom.nextVoiceBtn) {
+          const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
+          dom.nextVoiceBtn.classList.toggle('hidden', !voiceSupported);
+          dom.nextVoiceBtn.classList.remove('is-listening');
+          dom.nextVoiceBtn.setAttribute('aria-pressed', 'false');
+        }
+        syncQuizUI();
+        speakText(`Yes! ${word} ${bladeNoun}! Look at it spin!`);
+        setLiveStatus(`Yes! ${total} ${bladeNoun}! Tap Next Fan when ready.`);
+      } else {
+        saveStateDebounced();
+        speakText(`Yes! ${word} ${bladeNoun}! Let's spin!`);
+        setLiveStatus(`Yes! ${total} ${bladeNoun}! Fan spinning!`);
+        addTimer(() => {
+          if (curToken !== quizToken || quizPhase !== 'asking') return;
+          quizPhase = 'none';
+          syncQuizUI();
+        }, 900);
+      }
+      return;
+    }
+
+    if (btnEl) btnEl.classList.add('is-wrong');
+    setQuizVoiceHint("Let's count together!", 'error');
+    playAudioMethod(['playBladeRemove'], Math.max(0, total - 1));
+
+    addTimer(() => {
+      if (curToken !== quizToken || quizPhase !== 'asking') return;
+      enterRepairCountPhase();
+    }, 420);
+  }
+
+  function enterRepairCountPhase() {
+    if (state.bladeCount <= 0) {
+      quizPhase = 'none';
+      syncQuizUI();
+      return;
+    }
+
+    ++quizToken;
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+
+    quizPhase = 'repair';
+    state.repairCountActive = true;
+    state.hideBladeNumbers = true;
+    state.countingProgress = 0;
+    state.countedOrder = new Array(state.bladeCount).fill(0);
+    state.highlightedBlade = -1;
+    state.speedLevel = 0;
+    state.angularVelocity = 0;
+    updateSpinUI();
+
+    renderRepairDots();
+    if (dom.repairText) {
+      dom.repairText.textContent = 'Tap each blade to count!';
+    }
+
+    syncQuizUI();
+    speakText("Not quite! Let's tap each blade to count them!");
+    setLiveStatus(`Tap each glowing blade to count 1 to ${state.bladeCount}.`);
+  }
+
+  function advanceFromHold() {
+    if (quizPhase !== 'holding') return;
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    quizToken++;
+    quizPhase = 'none';
+    answeredForCurrentCount = false;
+    loadGuidedGoal(guidedIndex + 1, true);
+  }
+
+  function startNextVoiceListening() {
+    if (quizPhase !== 'holding' || !isFanActive()) return;
+    if (!FW.Voice || !FW.Voice.isSupported()) return;
+
+    stopSpeechForVoice();
+    const curToken = quizToken;
+
+    FW.Voice.startListening({
+      mode: 'next',
+      onNext() {
+        if (curToken !== quizToken || quizPhase !== 'holding') return;
+        advanceFromHold();
+      },
+      onNoMatch() {
+        if (curToken !== quizToken || quizPhase !== 'holding') return;
+        speakText('Tap Next when you want a new fan!');
+      },
+      onError() {
+        // Silent recovery on error during hold
+      },
+      onStateChange(listening) {
+        if (dom.nextVoiceBtn) {
+          dom.nextVoiceBtn.classList.toggle('is-listening', !!listening);
+          dom.nextVoiceBtn.setAttribute('aria-pressed', String(!!listening));
+        }
+      }
+    });
   }
 
   function setTray(trayName) {
@@ -25323,8 +26940,14 @@ window.ToddlerLearningHub = {
   }
 
   function loadGuidedGoal(idx, speakPrompt = true) {
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
     clearAllTimers();
     countTourToken++;
+    quizToken++;
+    quizPhase = 'none';
+    answeredForCurrentCount = false;
     isCountingTour = false;
     setCountButtonActive(false);
 
@@ -25363,6 +26986,12 @@ window.ToddlerLearningHub = {
 
   function triggerGuidedCompletion() {
     if (guidedCompletedLock) return;
+
+    if (isAnswerToSpinEnabled()) {
+      enterQuizAsking();
+      return;
+    }
+
     guidedCompletedLock = true;
 
     const Data = getData();
@@ -25397,6 +27026,8 @@ window.ToddlerLearningHub = {
   }
 
   function addBlade(colorId, originClientX, originClientY) {
+    if (quizPhase === 'asking' || quizPhase === 'repair') return;
+
     const Data = getData();
     const color = Data.getColorById(colorId);
     const now = performance.now();
@@ -25417,6 +27048,12 @@ window.ToddlerLearningHub = {
       speakText(`All full! ${word} ${bladeNoun}! Pull the chain to spin!`);
       return;
     }
+
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    answeredForCurrentCount = false;
+    quizPhase = 'none';
 
     stopCountTour(true);
     resetTapCount();
@@ -25504,7 +27141,14 @@ window.ToddlerLearningHub = {
   }
 
   function removeLastBlade() {
+    if (quizPhase === 'asking' || quizPhase === 'repair') return;
     if (state.bladeCount <= 0) return;
+
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    answeredForCurrentCount = false;
+    quizPhase = 'none';
 
     const Data = getData();
     stopCountTour(true);
@@ -25542,6 +27186,7 @@ window.ToddlerLearningHub = {
     updateGuidedUI();
     updateSpinUI();
     updateStickerUI();
+    syncQuizUI();
     saveStateDebounced();
 
     if (nextCount === 0) {
@@ -25553,6 +27198,13 @@ window.ToddlerLearningHub = {
   }
 
   function resetFan() {
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    quizToken++;
+    quizPhase = 'none';
+    answeredForCurrentCount = false;
+
     stopCountTour(true);
     resetTapCount();
     clearAllTimers();
@@ -25616,6 +27268,50 @@ window.ToddlerLearningHub = {
   function handleTapToCountBlade(idx, x, y) {
     const Data = getData();
 
+    if (quizPhase === 'repair') {
+      if (state.countedOrder[idx] === 0) {
+        state.countingProgress += 1;
+        const nextNum = state.countingProgress;
+
+        state.countedOrder[idx] = nextNum;
+        state.highlightedBlade = idx;
+        state.bladePopScales[idx] = 1.28;
+
+        renderRepairDots();
+
+        const cObj = Data.getColorById(state.bladeColors[idx] || 'blue');
+        spawnSparkles(x, y, cObj.hex, 16);
+        playAudioMethod(['playCountStep'], nextNum);
+
+        const word = Data.getNumberWord(nextNum);
+        setLiveStatus(`Counted ${nextNum} of ${state.bladeCount}`);
+
+        if (state.countingProgress < state.bladeCount) {
+          speakText(`${word}!`);
+        } else {
+          const curToken = quizToken;
+          const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
+          speakText(`${word}! ${word} ${bladeNoun}!`, () => {
+            addTimer(() => {
+              if (curToken !== quizToken || quizPhase !== 'repair') return;
+              enterQuizAsking({ afterRepair: true });
+            }, 450);
+          });
+        }
+      } else {
+        const num = state.countedOrder[idx];
+        const word = Data.getNumberWord(num);
+        state.bladePopScales[idx] = 1.22;
+        state.highlightedBlade = idx;
+
+        playAudioMethod(['playCountStep'], num);
+        const cObj = Data.getColorById(state.bladeColors[idx] || 'blue');
+        spawnSparkles(x, y, cObj.hex, 8);
+        speakText(`That's ${word}! Tap a glowing blade!`);
+      }
+      return;
+    }
+
     if (isCountingTour) {
       stopCountTour(true);
     }
@@ -25668,6 +27364,7 @@ window.ToddlerLearningHub = {
   }
 
   function startCountTour() {
+    if (quizPhase === 'asking' || quizPhase === 'repair') return;
     if (state.bladeCount === 0) {
       speakText('Tap a blade below to build your fan!');
       return;
@@ -25762,10 +27459,34 @@ window.ToddlerLearningHub = {
     state.pullChainStretch = 1.0;
     state.pulseChainUntil = 0;
 
+    if (quizPhase === 'asking' && !answeredForCurrentCount) {
+      playAudioMethod(['playChainPull', 'playLightClick', 'playSpeedClick'], 0);
+      speakText('How many blades are on your fan? Answer to spin!');
+      return;
+    }
+
+    if (quizPhase === 'repair') {
+      playAudioMethod(['playChainPull', 'playLightClick', 'playSpeedClick'], 0);
+      speakText('Tap each glowing blade to count them!');
+      return;
+    }
+
     if (state.bladeCount === 0) {
       playAudioMethod(['playChainPull', 'playLightClick', 'playSpeedClick'], 0);
       state.angularVelocity = 0.9;
       speakText('Add a blade first!');
+      return;
+    }
+
+    if (
+      state.mode === 'build' &&
+      state.bladeCount > 0 &&
+      state.speedLevel === 0 &&
+      !answeredForCurrentCount &&
+      isAnswerToSpinEnabled()
+    ) {
+      playAudioMethod(['playChainPull', 'playLightClick', 'playSpeedClick'], 0);
+      enterQuizAsking();
       return;
     }
 
@@ -25911,6 +27632,13 @@ window.ToddlerLearningHub = {
 
     currentMode = targetMode;
     state.mode = targetMode;
+
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    quizToken++;
+    quizPhase = 'none';
+    answeredForCurrentCount = false;
 
     clearAllTimers();
     countTourToken++;
@@ -26143,7 +27871,7 @@ window.ToddlerLearningHub = {
       const pt = getCanvasCoords(e.clientX, e.clientY);
       const dist = Math.hypot(pt.x - fanDrag.startX, pt.y - fanDrag.startY);
       const initZone = fanDrag.initialHit && fanDrag.initialHit.zone;
-      const canFingerSpin = state.speedLevel === 0 && state.bladeCount > 0 && initZone !== 'pullchain';
+      const canFingerSpin = state.speedLevel === 0 && state.bladeCount > 0 && initZone !== 'pullchain' && quizPhase !== 'asking' && quizPhase !== 'repair';
       const moveThreshold = initZone === 'hub' || initZone === 'slot' ? 14 : 8;
 
       if (dist > moveThreshold && canFingerSpin) {
@@ -26178,9 +27906,35 @@ window.ToddlerLearningHub = {
   function handleCanvasTap(hit, x, y, clientX, clientY) {
     if (!hit || !hit.zone) return;
 
-    // 1. Pull-chain toggles ceiling fan speed (0 -> Slow -> Fast -> Stop)
+    // 1. Pull-chain toggles ceiling fan speed (0 -> Slow -> Fast -> Stop) or triggers quiz
     if (hit.zone === 'pullchain') {
       handlePullChain();
+      return;
+    }
+
+    // During wrong-answer repair counting, tapping ANY blade counts it 1-by-1 (even if sticker tray was open)
+    if (quizPhase === 'repair') {
+      if (hit.zone === 'blade' && state.bladeCount > 0) {
+        const idx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
+        handleTapToCountBlade(idx, x, y);
+      } else if (hit.zone === 'hub') {
+        toggleCenterLight(x, y);
+      }
+      return;
+    }
+
+    // During asking phase, block adding blades/stickers and gently prompt to answer
+    if (quizPhase === 'asking') {
+      if (hit.zone === 'hub') {
+        toggleCenterLight(x, y);
+      } else if (hit.zone === 'blade' && state.bladeCount > 0) {
+        const idx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
+        state.bladePopScales[idx] = 1.15;
+        playAudioMethod(['playBladeTick']);
+        if (!answeredForCurrentCount) {
+          speakText(state.mode === 'build' ? 'How many blades are on your fan? Answer to spin!' : 'How many blades are on your fan?');
+        }
+      }
       return;
     }
 
@@ -26468,6 +28222,8 @@ window.ToddlerLearningHub = {
     dom.spinBtn = document.getElementById('fan-spin-btn');
     dom.spinLabel = document.getElementById('fan-spin-label');
 
+    dom.traySwitch = document.querySelector('#fan-dock .fan-tray-switch');
+    dom.panels = document.querySelector('#fan-dock .fan-panels');
     dom.trayTabs = Array.from(document.querySelectorAll('#view-fan .fan-tray-tab[data-tray]'));
     dom.stickerCountBadge = document.getElementById('fan-sticker-count-badge');
 
@@ -26477,6 +28233,26 @@ window.ToddlerLearningHub = {
     dom.panelStickers = document.getElementById('fan-panel-stickers');
     dom.stickerTray = document.getElementById('fan-sticker-tray');
     dom.stickerClearBtn = document.getElementById('fan-sticker-clear-btn');
+
+    dom.quizBar = document.getElementById('fan-quiz-bar');
+    dom.quizBackBtn = document.getElementById('fan-quiz-back-btn');
+    dom.quizSpeakBtn = document.getElementById('fan-quiz-speak-btn');
+    dom.quizPrompt = document.getElementById('fan-quiz-prompt');
+    dom.quizChoices = document.getElementById('fan-quiz-choices');
+    dom.voiceBtn = document.getElementById('fan-voice-btn');
+    dom.voiceLabel = document.getElementById('fan-voice-label');
+    dom.voiceHint = document.getElementById('fan-voice-hint');
+    dom.showChoicesBtn = document.getElementById('fan-show-choices-btn');
+
+    dom.repairBar = document.getElementById('fan-repair-bar');
+    dom.repairText = document.getElementById('fan-repair-text');
+    dom.repairDots = document.getElementById('fan-repair-dots');
+    dom.repairProgress = document.getElementById('fan-repair-progress');
+
+    dom.nextBar = document.getElementById('fan-next-bar');
+    dom.nextPraise = document.getElementById('fan-next-praise');
+    dom.nextVoiceBtn = document.getElementById('fan-next-voice-btn');
+    dom.nextBtn = document.getElementById('fan-next-btn');
   }
 
   function bindEvents() {
@@ -26510,6 +28286,14 @@ window.ToddlerLearningHub = {
       dom.countBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         unlockAudio();
+        if (quizPhase === 'asking') {
+          speakText(state.mode === 'build' ? 'How many blades are on your fan? Answer to spin!' : 'How many blades are on your fan?');
+          return;
+        }
+        if (quizPhase === 'repair') {
+          speakText("Tap each glowing blade to count them!");
+          return;
+        }
         startCountTour();
       });
     }
@@ -26517,6 +28301,14 @@ window.ToddlerLearningHub = {
       dom.countHud.style.cursor = 'pointer';
       dom.countHud.addEventListener('click', () => {
         unlockAudio();
+        if (quizPhase === 'asking') {
+          speakText(state.mode === 'build' ? 'How many blades are on your fan? Answer to spin!' : 'How many blades are on your fan?');
+          return;
+        }
+        if (quizPhase === 'repair') {
+          speakText("Tap each glowing blade to count them!");
+          return;
+        }
         startCountTour();
       });
     }
@@ -26524,6 +28316,14 @@ window.ToddlerLearningHub = {
     if (dom.goalSpeakBtn) {
       dom.goalSpeakBtn.addEventListener('click', () => {
         unlockAudio();
+        if (quizPhase === 'asking') {
+          speakText('How many blades are on your fan?');
+          return;
+        }
+        if (quizPhase === 'repair') {
+          speakText("Tap each glowing blade to count them!");
+          return;
+        }
         if (state.targetBladeCount > 0) {
           speakText(getGuidedPrompt(state.targetBladeCount));
         }
@@ -26559,6 +28359,73 @@ window.ToddlerLearningHub = {
       });
     }
 
+    if (dom.quizBackBtn) {
+      dom.quizBackBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (quizPhase !== 'asking' || currentMode === 'guided') return;
+        if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+          FW.Voice.stopListening();
+        }
+        quizToken++;
+        quizPhase = 'none';
+        clearAllTimers();
+        syncQuizUI();
+      });
+    }
+
+    if (dom.quizSpeakBtn) {
+      dom.quizSpeakBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (quizPhase !== 'asking') return;
+        if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+          FW.Voice.stopListening();
+        }
+        const prompt = (dom.quizPrompt && dom.quizPrompt.getAttribute('aria-label')) ||
+          (state.mode === 'build' ? 'How many blades are on your fan? Answer to spin!' : 'How many blades are on your fan?');
+        speakText(prompt);
+      });
+    }
+
+    if (dom.voiceBtn) {
+      dom.voiceBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (quizPhase !== 'asking') return;
+        if (FW.Voice && FW.Voice.isListening && FW.Voice.isListening()) {
+          FW.Voice.stopListening();
+          setQuizVoiceHint('');
+          return;
+        }
+        startQuizVoiceListening();
+      });
+    }
+
+    if (dom.showChoicesBtn) {
+      dom.showChoicesBtn.addEventListener('click', () => {
+        unlockAudio();
+        quizChoicesVisible = true;
+        applyQuizAnswerModeUI();
+      });
+    }
+
+    if (dom.nextBtn) {
+      dom.nextBtn.addEventListener('click', () => {
+        unlockAudio();
+        advanceFromHold();
+      });
+    }
+
+    if (dom.nextVoiceBtn) {
+      dom.nextVoiceBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (quizPhase !== 'holding') return;
+        if (FW.Voice && FW.Voice.isListening && FW.Voice.isListening()) {
+          FW.Voice.stopListening();
+          return;
+        }
+        startNextVoiceListening();
+      });
+    }
+
     if (dom.canvas) {
       dom.canvas.addEventListener('pointerdown', onCanvasPointerDown);
     }
@@ -26584,6 +28451,9 @@ window.ToddlerLearningHub = {
     document.addEventListener('visibilitychange', () => {
       const Audio = getAudio();
       if (document.hidden) {
+        if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+          FW.Voice.stopListening();
+        }
         if (rAFId) {
           cancelAnimationFrame(rAFId);
           rAFId = null;
@@ -26631,12 +28501,29 @@ window.ToddlerLearningHub = {
       state.countingProgress = 0;
       state.highlightedBlade = -1;
       state.stickers = state.stickers.filter((st) => st.target !== 'blade' || st.bladeIndex < maxB);
+      answeredForCurrentCount = false;
+      if (quizPhase === 'asking' || quizPhase === 'repair') {
+        if (FW.Voice && typeof FW.Voice.stopListening === 'function') FW.Voice.stopListening();
+        quizToken++;
+        quizPhase = 'none';
+      }
       rebuildBladeAnglesImmediate();
       saveStateDebounced();
     }
 
     state.showBladeNumbers = getShowBladeNumbers();
     state.windEffects = getWindEffects();
+
+    if (!isAnswerToSpinEnabled() && (quizPhase === 'asking' || quizPhase === 'repair')) {
+      if (FW.Voice && typeof FW.Voice.stopListening === 'function') FW.Voice.stopListening();
+      quizToken++;
+      quizPhase = 'none';
+    } else if (quizPhase === 'asking') {
+      const mode = getAnswerMode();
+      const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
+      quizChoicesVisible = !(mode === 'voice' && voiceSupported);
+      applyQuizAnswerModeUI();
+    }
 
     if (Audio && typeof Audio.syncMasterGain === 'function') {
       Audio.syncMasterGain();
@@ -26709,6 +28596,14 @@ window.ToddlerLearningHub = {
       rAFId = null;
     }
 
+    if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+      FW.Voice.stopListening();
+    }
+    quizToken++;
+    quizPhase = 'none';
+    state.hideBladeNumbers = false;
+    state.repairCountActive = false;
+
     stopCountTour(true);
     resetTapCount();
     clearAllTimers();
@@ -26738,6 +28633,11 @@ window.ToddlerLearningHub = {
       isCountingTour,
       guidedIndex,
       guidedCompletedLock,
+      quizPhase,
+      answeredForCurrentCount,
+      quizChoicesVisible,
+      hideBladeNumbers: !!state.hideBladeNumbers,
+      repairCountActive: !!state.repairCountActive,
       state: {
         mode: state.mode,
         bladeCount: state.bladeCount,
@@ -26755,6 +28655,8 @@ window.ToddlerLearningHub = {
         countedOrder: state.countedOrder.slice(0, state.bladeCount),
         countingProgress: state.countingProgress,
         showBladeNumbers: state.showBladeNumbers,
+        hideBladeNumbers: !!state.hideBladeNumbers,
+        repairCountActive: !!state.repairCountActive,
         windEffects: state.windEffects,
         celebratingUntil: state.celebratingUntil,
         flyingBlades: state.flyingBlades.map((fb) => Object.assign({}, fb)),
