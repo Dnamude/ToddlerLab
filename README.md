@@ -1865,14 +1865,13 @@
 }
 
 /* ==========================================================================
-   ToddlerLab: Fan Factory v2 — Calm, Uncluttered 2-Year-Old-Focused Styles
+   ToddlerLab: Fan Factory v3 — Calm, Looking-Up Ceiling Fan Builder Styles
    Strictly scoped to #view-fan & .menu-card[data-view="fan"]
    ========================================================================== */
 
 /* Menu Card Accent (preserves global .menu-card sizing) */
 .menu-card[data-view="fan"] {
-  position: relative;
-  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 60%, #cffafe 100%);
+  background: linear-gradient(155deg, #ffffff 0%, #fef9ee 58%, #e0f2fe 100%);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -1886,9 +1885,9 @@
   }
 }
 
-/* View Container Background (never sets display: flex; uses .view-section / .active-view) */
+/* View Container (NEVER sets display: flex; uses .view-section / .active-view) */
 #view-fan {
-  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 58%, #ecfeff 100%);
+  background: linear-gradient(180deg, #fdfbf7 0%, #fef9ee 58%, #f8f3e6 100%);
 }
 
 /* High-contrast accessible focus ring across all Fan Factory controls */
@@ -1900,8 +1899,14 @@
   outline-offset: 2px;
 }
 
+/* Shared hidden support (handles both Tailwind .hidden and HTML [hidden]) */
+#view-fan .hidden,
+#view-fan [hidden] {
+  display: none !important;
+}
+
 /* ==========================================================================
-   Main Stage (72–78% viewport height; huge central fan canvas)
+   Main Ceiling Stage (~78-82% viewport height; serene warm ceiling sky)
    ========================================================================== */
 #view-fan #fan-stage-wrap {
   flex: 1 1 auto;
@@ -1909,10 +1914,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background: radial-gradient(circle at 50% 44%, #fffef9 0%, #fef9ee 58%, #f7efe0 100%);
 }
 
 #view-fan #fan-stage-canvas {
@@ -1930,8 +1932,58 @@
 }
 
 /* ==========================================================================
-   ONE Calm Floating Top HUD (.fan-hud-top)
-   Shows either #fan-count-hud (Build & Count) OR #fan-order-bar (Count & Make)
+   Top-Left Quiet Utility Actions (#fan-stage-actions)
+   Hidden when bladeCount === 0 so an empty ceiling looks serene
+   ========================================================================== */
+#view-fan #fan-stage-actions {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 14;
+}
+
+#view-fan .fan-corner-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  background: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 2px solid #e7e5e4;
+  color: #57534e;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.92;
+  box-shadow: 0 2px 8px rgba(120, 113, 108, 0.12);
+  transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#view-fan .fan-corner-btn:hover {
+  opacity: 1;
+  background: #ffffff;
+  border-color: #d6d3d1;
+}
+
+#view-fan .fan-corner-btn:disabled,
+#view-fan .fan-corner-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   ONE Serene Top-Center Counting Pill (.fan-hud-top)
+   Shows either #fan-count-hud (Build) OR #fan-goal-hud (Count) — never stacked
    ========================================================================== */
 #view-fan .fan-hud-top {
   position: absolute;
@@ -1949,33 +2001,30 @@
   pointer-events: auto;
 }
 
-/* Build & Count Mode: Single Joyful Rounded Pill */
+/* Build Mode Pill */
 #view-fan #fan-count-hud {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.4rem, 1.8vw, 0.8rem);
-  background: rgba(255, 255, 255, 0.94);
+  gap: clamp(0.38rem, 1.6vw, 0.7rem);
+  background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 3px solid #7dd3fc;
+  border: 2.5px solid #fde68a;
   border-radius: 9999px;
-  padding: 0.3rem 0.35rem 0.3rem 0.95rem;
-  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.14);
-  max-width: min(100%, 540px);
-}
-
-#view-fan #fan-count-hud.hidden {
-  display: none !important;
+  padding: 0.28rem 0.34rem 0.28rem 0.9rem;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.1);
+  max-width: min(100%, 460px);
+  cursor: pointer;
 }
 
 #view-fan #fan-count-number {
   font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
   font-weight: 700;
-  font-size: clamp(1.65rem, 4.5vw, 2.05rem);
+  font-size: clamp(1.55rem, 4vw, 1.95rem);
   line-height: 1;
-  color: #0369a1;
-  min-width: 1.2ch;
+  color: #92400e;
+  min-width: 1.15ch;
   text-align: center;
   flex-shrink: 0;
 }
@@ -1986,19 +2035,19 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.32rem;
-  min-height: 28px;
+  gap: 0.28rem;
+  min-height: 24px;
   max-width: 148px;
-  padding: 0.15rem 0.1rem;
+  padding: 0.1rem 0.05rem;
 }
 
 #view-fan .fan-subitize-dot {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #38bdf8;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+  background: #fde68a;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.45);
   flex-shrink: 0;
   transition: background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
@@ -2006,7 +2055,7 @@
 #view-fan .fan-subitize-dot.active,
 #view-fan .fan-subitize-dot.lit,
 #view-fan .fan-subitize-dot.counting {
-  box-shadow: 0 0 0 3px #facc15, 0 4px 12px rgba(250, 204, 21, 0.55);
+  box-shadow: 0 0 0 3px #facc15, 0 4px 10px rgba(250, 204, 21, 0.5);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2017,7 +2066,7 @@
   #view-fan .fan-subitize-dot.active,
   #view-fan .fan-subitize-dot.lit,
   #view-fan .fan-subitize-dot.counting {
-    transform: scale(1.28);
+    transform: scale(1.24);
   }
 }
 
@@ -2025,120 +2074,78 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.45rem 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   border: 2px solid #0284c7;
   background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
   color: #ffffff;
   font-weight: 900;
-  font-size: 0.95rem;
-  white-space: nowrap;
+  font-size: 1.1rem;
   flex-shrink: 0;
-  box-shadow: 0 3px 0 #0369a1, 0 6px 14px rgba(14, 165, 233, 0.26);
+  box-shadow: 0 2px 0 #0369a1, 0 4px 10px rgba(14, 165, 233, 0.22);
   cursor: pointer;
 }
 
 #view-fan .fan-count-btn.active {
   background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
   border-color: #b45309;
-  box-shadow: 0 3px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.3);
+  box-shadow: 0 2px 0 #92400e, 0 4px 12px rgba(217, 119, 6, 0.28);
 }
 
-/* Count & Make Mode: Clean Challenge Bar */
-#view-fan #fan-order-bar {
-  display: flex;
+/* Guided Count Mode Pill (#fan-goal-hud) */
+#view-fan #fan-goal-hud {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem;
-  width: min(100%, 540px);
-  background: rgba(255, 255, 255, 0.95);
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(0.32rem, 1.3vw, 0.55rem);
+  max-width: min(100%, 520px);
+  background: rgba(255, 253, 248, 0.96);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 3px solid #7dd3fc;
-  border-radius: 1.5rem;
-  padding: 0.35rem 0.55rem;
-  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.16);
-}
-
-#view-fan #fan-order-bar.hidden {
-  display: none !important;
+  border: 2.5px solid #7dd3fc;
+  border-radius: 9999px;
+  padding: 0.26rem 0.36rem;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.14);
 }
 
 #view-fan .fan-hud-icon-btn {
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
-  min-height: 48px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 9999px;
   background: #e0f2fe;
-  border: 2.5px solid #7dd3fc;
+  border: 2px solid #7dd3fc;
   color: #0369a1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
   flex-shrink: 0;
   box-shadow: 0 2px 0 #bae6fd;
 }
 
-#view-fan .fan-order-center {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-}
-
-#view-fan .fan-order-text {
+#view-fan .fan-goal-label {
   font-weight: 900;
   color: #0c4a6e;
-  font-size: clamp(0.85rem, 2.8vw, 1rem);
-  line-height: 1.2;
-  text-align: center;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-#view-fan .fan-order-checks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-#view-fan .fan-order-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.15rem 0.55rem;
-  border-radius: 9999px;
-  background: #f1f5f9;
-  border: 2px solid #cbd5e1;
-  color: #475569;
-  font-weight: 800;
-  font-size: 0.78rem;
-  line-height: 1.2;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  line-height: 1;
   white-space: nowrap;
 }
 
-#view-fan .fan-order-check.done,
-#view-fan .fan-order-check.complete {
-  background: #dcfce7;
-  border-color: #22c55e;
-  color: #166534;
-}
-
-#view-fan .fan-order-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+#view-fan .fan-goal-number {
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  line-height: 1;
+  color: #0284c7;
+  min-width: 1.1ch;
+  text-align: center;
   flex-shrink: 0;
 }
 
@@ -2147,459 +2154,319 @@
   border: 2px solid #facc15;
   color: #854d0e;
   font-weight: 900;
-  padding: 0.28rem 0.6rem;
+  padding: 0.24rem 0.55rem;
   border-radius: 9999px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Minimal 3-Button Speed Pill (#fan-speed-bar) at bottom of stage
+   Bottom-Right Pull-Chain / Spin Mirror Pill (#fan-spin-btn)
    ========================================================================== */
-#view-fan #fan-speed-bar {
+#view-fan #fan-spin-btn {
   position: absolute;
-  bottom: 0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  background: rgba(255, 255, 255, 0.94);
+  bottom: 0.55rem;
+  right: 0.7rem;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0.42rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 2.5px solid #bae6fd;
-  padding: 0.3rem 0.4rem;
-  border-radius: 9999px;
-  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.14);
-  z-index: 15;
-  max-width: calc(100% - 1rem);
-}
-
-#view-fan .fan-speed-btn {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.45rem 0.95rem;
-  border-radius: 9999px;
-  background: #f1f5f9;
-  border: 2px solid #e2e8f0;
-  color: #334155;
-  font-weight: 900;
-  font-size: 0.92rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-#view-fan .fan-speed-btn.active {
-  background: #0ea5e9;
-  border-color: #0284c7;
-  color: #ffffff;
-  box-shadow: 0 3px 0 #0369a1, 0 4px 12px rgba(14, 165, 233, 0.28);
-}
-
-/* ==========================================================================
-   Calm, Spacious Single-Row Bottom Dock (#fan-dock)
-   ========================================================================== */
-#view-fan #fan-dock {
-  background: #ffffff;
-  border-top: 3px solid #bae6fd;
-  border-radius: 1.5rem 1.5rem 0 0;
-  box-shadow: 0 -8px 26px rgba(14, 165, 233, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.5rem max(0.65rem, calc(var(--safe-right, env(safe-area-inset-right, 0px)) + 0.35rem)) max(0.55rem, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 0.35rem)) max(0.65rem, calc(var(--safe-left, env(safe-area-inset-left, 0px)) + 0.35rem));
-  z-index: 25;
-  flex-shrink: 0;
-}
-
-/* 4 Big Colorful Pill Tabs */
-#view-fan .fan-tabs {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  touch-action: pan-x;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-#view-fan .fan-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-#view-fan .fan-tab-btn {
-  flex: 1 1 0;
-  min-width: max-content;
-  min-height: 48px;
-  padding: 0.45rem 0.65rem;
-  border-radius: 1rem;
-  background: #f0fdf4;
-  border: 2.5px solid #bbf7d0;
-  color: #166534;
+  border: 2.5px solid #fcd34d;
+  color: #78350f;
   font-weight: 900;
   font-size: 0.9rem;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 0.38rem;
   white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-#view-fan .fan-tab-btn:nth-child(2) {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-  color: #1e40af;
-}
-
-#view-fan .fan-tab-btn:nth-child(3) {
-  background: #fdf4ff;
-  border-color: #f5d0fe;
-  color: #86198f;
-}
-
-#view-fan .fan-tab-btn:nth-child(4) {
-  background: #fffbeb;
-  border-color: #fde68a;
-  color: #78350f;
-}
-
-#view-fan .fan-tab-btn.active {
-  border-width: 3px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  #view-fan .fan-tab-btn.active {
-    transform: translateY(-1px);
-  }
-}
-
-#view-fan .fan-tab-btn:nth-child(1).active { border-color: #16a34a; background: #dcfce7; }
-#view-fan .fan-tab-btn:nth-child(2).active { border-color: #2563eb; background: #dbeafe; }
-#view-fan .fan-tab-btn:nth-child(3).active { border-color: #a21caf; background: #fae8ff; }
-#view-fan .fan-tab-btn:nth-child(4).active { border-color: #d97706; background: #fef3c7; }
-
-#view-fan .fan-badge-count {
-  background: #f59e0b;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 900;
-  padding: 0.08rem 0.38rem;
-  border-radius: 9999px;
-  min-width: 20px;
-  text-align: center;
-  line-height: 1.25;
-}
-
-#view-fan .fan-badge-count.hidden {
-  display: none !important;
-}
-
-/* Panels Area — ONE sleek single-row bar (~64–68px) per tab */
-#view-fan .fan-panels {
-  min-height: 64px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-#view-fan .fan-panels > div {
-  width: 100%;
-  min-height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#view-fan .fan-panels > div.hidden {
-  display: none !important;
-}
-
-/* Subtle vertical separator inside single-row dock bars */
-#view-fan .fan-dock-divider {
-  width: 2px;
-  height: 32px;
-  border-radius: 9999px;
-  background: #e2e8f0;
-  flex-shrink: 0;
-}
-
-/* Horizontal Scrollable Single-Row Trays */
-#view-fan .fan-scroll-tray {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: 100%;
-  min-height: 60px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  touch-action: pan-x;
-  -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x proximity;
-  padding: 0.25rem 0.35rem;
-  scrollbar-width: thin;
-  scrollbar-color: #bae6fd transparent;
-}
-
-#view-fan .fan-scroll-tray::-webkit-scrollbar {
-  height: 5px;
-}
-
-#view-fan .fan-scroll-tray::-webkit-scrollbar-thumb {
-  background: #bae6fd;
-  border-radius: 9999px;
-}
-
-@media (min-width: 640px) {
-  #view-fan .fan-scroll-tray {
-    justify-content: safe center;
-  }
-}
-
-/* ==========================================================================
-   Tab 1: Blades Panel (#fan-panel-blades)
-   ========================================================================== */
-#view-fan .fan-blades-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.45rem, 2.2vw, 0.9rem);
-  width: 100%;
-  padding: 0.15rem 0.25rem;
-}
-
-#view-fan .fan-stepper-btn {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  min-height: 52px;
-  border-radius: 50%;
-  font-weight: 900;
-  font-size: 1.75rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
-  flex-shrink: 0;
+  z-index: 15;
+  box-shadow: 0 3px 0 #fde68a, 0 6px 16px rgba(180, 83, 9, 0.12);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-#view-fan .fan-stepper-minus {
-  background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
-  border: 3px solid #fda4af;
-  color: #be123c;
-  box-shadow: 0 3px 0 #fda4af, 0 4px 10px rgba(244, 63, 94, 0.14);
+#view-fan #fan-spin-btn.is-spinning,
+#view-fan #fan-spin-btn[data-speed="1"],
+#view-fan #fan-spin-btn[data-speed="2"],
+#view-fan #fan-spin-btn[data-speed="3"] {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0369a1;
+  box-shadow: 0 3px 0 #7dd3fc, 0 6px 16px rgba(14, 165, 233, 0.18);
 }
 
-#view-fan .fan-stepper-plus {
-  background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
-  border: 3px solid #059669;
-  color: #ffffff;
-  box-shadow: 0 4px 0 #047857, 0 8px 18px rgba(16, 185, 129, 0.28);
-}
-
-#view-fan .fan-stepper-btn:disabled,
-#view-fan .fan-stepper-btn[aria-disabled="true"] {
-  opacity: 0.42;
+#view-fan #fan-spin-btn:disabled,
+#view-fan #fan-spin-btn[aria-disabled="true"] {
+  opacity: 0.5;
   cursor: not-allowed;
   box-shadow: none;
 }
 
-#view-fan .fan-blade-readout {
-  display: inline-flex;
+/* ==========================================================================
+   Ultra-Clean Single-Row Bottom Dock (#fan-dock)
+   Compact (~115-128px) so #fan-stage-wrap holds ~78-82% of viewport height
+   ========================================================================== */
+#view-fan #fan-dock {
+  background: #fffdf9;
+  border-top: 2.5px solid #fde68a;
+  border-radius: 1.4rem 1.4rem 0 0;
+  box-shadow: 0 -6px 22px rgba(180, 83, 9, 0.08);
+  display: flex;
   flex-direction: column;
+  gap: 0.36rem;
+  padding: 0.4rem max(0.6rem, calc(var(--safe-right, env(safe-area-inset-right, 0px)) + 0.35rem)) max(0.42rem, calc(var(--safe-bottom, env(safe-area-inset-bottom, 0px)) + 0.25rem)) max(0.6rem, calc(var(--safe-left, env(safe-area-inset-left, 0px)) + 0.35rem));
+  z-index: 25;
+  flex-shrink: 0;
+}
+
+/* Two Calm Tray Switcher Pills */
+#view-fan .fan-tray-switch {
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
-  min-height: 52px;
-  padding: 0.2rem 0.75rem;
-  border-radius: 1rem;
-  background: #f0f9ff;
-  border: 2.5px solid #bae6fd;
-  flex-shrink: 0;
+  gap: 0.5rem;
 }
 
-#view-fan #fan-blade-display {
-  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
-  font-weight: 700;
-  font-size: 1.55rem;
-  line-height: 1;
-  color: #0369a1;
-}
-
-#view-fan #fan-blade-word {
-  font-weight: 900;
-  font-size: 0.68rem;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #0284c7;
-}
-
-#view-fan .fan-dock-count-btn {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.45rem 0.95rem;
+#view-fan .fan-tray-tab {
+  position: relative;
+  min-height: 38px;
+  padding: 0.32rem 0.95rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-  border: 2.5px solid #0369a1;
-  color: #ffffff;
+  background: #f5f5f4;
+  border: 2px solid #e7e5e4;
+  color: #57534e;
   font-weight: 900;
-  font-size: 0.95rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  box-shadow: 0 3px 0 #0369a1, 0 5px 14px rgba(2, 132, 199, 0.24);
-}
-
-/* ==========================================================================
-   Tab 2: Colors Panel (#fan-panel-colors)
-   ========================================================================== */
-#view-fan .fan-swatch-list {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-shrink: 0;
-}
-
-#view-fan .fan-swatch {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  min-height: 52px;
-  border-radius: 50%;
-  border: 3.5px solid #ffffff;
-  box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.45), 0 3px 8px rgba(15, 23, 42, 0.18);
-  cursor: pointer;
-  flex-shrink: 0;
-  scroll-snap-align: start;
-  transition: box-shadow 0.15s ease, border-color 0.15s ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  #view-fan .fan-swatch {
-    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, border-color 0.15s ease;
-  }
-
-  #view-fan .fan-swatch:hover,
-  #view-fan .fan-swatch.active {
-    transform: scale(1.1);
-  }
-}
-
-#view-fan .fan-swatch.active {
-  border-color: #0f172a;
-  box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.4), 0 0 0 3px #ffffff, 0 6px 14px rgba(15, 23, 42, 0.22);
-}
-
-#view-fan .fan-rainbow-btn {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.45rem 1rem;
-  border-radius: 9999px;
-  border: 3px solid #ffffff;
-  background: linear-gradient(135deg, #f43f5e, #fbbf24, #22c55e, #38bdf8, #a855f7);
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  font-weight: 900;
-  font-size: 0.92rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: pointer;
-  scroll-snap-align: end;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-}
-
-/* ==========================================================================
-   Tab 3: Fan Style & Shape Panel (#fan-panel-style)
-   ========================================================================== */
-#view-fan .fan-chip-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-}
-
-#view-fan .fan-style-chip,
-#view-fan .fan-shape-chip,
-#view-fan .fan-style-opt-btn {
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0.45rem 0.9rem;
-  border-radius: 9999px;
-  background: #f8fafc;
-  border: 2.5px solid #cbd5e1;
-  color: #334155;
-  font-weight: 900;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.32rem;
   white-space: nowrap;
-  flex-shrink: 0;
   cursor: pointer;
-  scroll-snap-align: start;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-#view-fan .fan-style-chip.active,
-#view-fan .fan-shape-chip.active {
-  background: #e0f2fe;
-  border-color: #0284c7;
-  color: #0369a1;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.18);
+#view-fan .fan-tray-tab[aria-selected="true"],
+#view-fan .fan-tray-tab.active {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #78350f;
 }
 
-#view-fan .fan-style-opt-btn.active,
-#view-fan .fan-style-opt-btn[aria-pressed="true"] {
-  background: #fae8ff;
-  border-color: #a21caf;
-  color: #701a75;
-  box-shadow: 0 2px 8px rgba(162, 28, 175, 0.16);
+#view-fan .fan-tray-tab[data-tray="stickers"][aria-selected="true"],
+#view-fan .fan-tray-tab[data-tray="stickers"].active {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+/* Non-color active indicator (WCAG 1.4.1) using border on pseudo-element */
+#view-fan .fan-tray-tab[aria-selected="true"]::after,
+#view-fan .fan-tray-tab.active::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 2px;
+  border-block-end: 2.5px solid currentColor;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+#view-fan .fan-badge-count {
+  background: #f59e0b;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 0.06rem 0.36rem;
+  border-radius: 9999px;
+  min-width: 18px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Single-Row Tray Panels */
+#view-fan .fan-panels {
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#view-fan #fan-panel-blades,
+#view-fan #fan-panel-stickers {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Horizontal Centered Scrollable Trays */
+#view-fan .fan-scroll-tray {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(0.45rem, 1.8vw, 0.75rem);
+  width: 100%;
+  min-height: 70px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding: 0.15rem 0.35rem 0.25rem;
+  scrollbar-width: none;
+}
+
+@supports (justify-content: safe center) {
+  #view-fan .fan-scroll-tray {
+    justify-content: safe center;
+  }
+}
+
+#view-fan .fan-scroll-tray::-webkit-scrollbar {
+  display: none;
 }
 
 /* ==========================================================================
-   Tab 4: Stickers Panel (#fan-panel-stickers)
+   6 Big, Chunky, Painted Ceiling Fan Blade Cards (.fan-blade-card)
+   Tactile, rounded, >=54x64px, draggable without scrolling interference
    ========================================================================== */
-#view-fan .fan-sticker-list {
+#view-fan .fan-blade-card {
+  position: relative;
+  width: 60px;
+  min-width: 56px;
+  height: 66px;
+  min-height: 64px;
+  padding: 0.3rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fef9ee 100%);
+  border: 2.5px solid #e7e5e4;
+  box-shadow: 0 4px 0 #d6d3d1, 0 6px 12px rgba(15, 23, 42, 0.08);
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
   flex-shrink: 0;
+  scroll-snap-align: start;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-#view-fan .fan-sticker-item {
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  min-height: 52px;
+#view-fan .fan-blade-card > * {
+  pointer-events: none;
+}
+
+/* Subtle color-matched card borders/tints */
+#view-fan .fan-blade-card[data-color="red"] {
+  border-color: #fca5a5;
+  background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+  box-shadow: 0 4px 0 #fca5a5, 0 6px 12px rgba(239, 68, 68, 0.12);
+}
+#view-fan .fan-blade-card[data-color="orange"] {
+  border-color: #fdba74;
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+  box-shadow: 0 4px 0 #fdba74, 0 6px 12px rgba(249, 115, 22, 0.12);
+}
+#view-fan .fan-blade-card[data-color="yellow"] {
+  border-color: #fde047;
+  background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+  box-shadow: 0 4px 0 #facc15, 0 6px 12px rgba(234, 179, 8, 0.14);
+}
+#view-fan .fan-blade-card[data-color="green"] {
+  border-color: #86efac;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  box-shadow: 0 4px 0 #86efac, 0 6px 12px rgba(34, 197, 94, 0.12);
+}
+#view-fan .fan-blade-card[data-color="blue"] {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  box-shadow: 0 4px 0 #93c5fd, 0 6px 12px rgba(59, 130, 246, 0.12);
+}
+#view-fan .fan-blade-card[data-color="purple"] {
+  border-color: #d8b4fe;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+  box-shadow: 0 4px 0 #d8b4fe, 0 6px 12px rgba(168, 85, 247, 0.12);
+}
+
+/* Optional CSS tapered rounded blade silhouette if JS uses a span instead of SVG */
+#view-fan .fan-blade-silhouette {
+  width: 24px;
+  height: 46px;
+  border-radius: 12px 12px 7px 7px / 22px 22px 10px 10px;
+  background: var(--blade-color, #ef4444);
+  border: 2px solid var(--blade-border, rgba(15, 23, 42, 0.22));
+  position: relative;
+  box-shadow: inset 3px 4px 6px rgba(255, 255, 255, 0.45), 0 2px 5px rgba(15, 23, 42, 0.15);
+}
+
+#view-fan .fan-blade-silhouette::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 6px;
+  border-radius: 2px 2px 4px 4px;
+  background: #cbd5e1;
+  border: 1.5px solid #64748b;
+}
+
+#view-fan .fan-blade-card:active,
+#view-fan .fan-blade-card.is-dragging {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #view-fan .fan-blade-card {
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+
+  #view-fan .fan-blade-card:hover {
+    transform: translateY(-2px);
+  }
+
+  #view-fan .fan-blade-card:active {
+    transform: translateY(3px) scale(0.96);
+  }
+}
+
+#view-fan .fan-blade-card:disabled,
+#view-fan .fan-blade-card[aria-disabled="true"] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Stickers Tray (#fan-panel-stickers)
+   ========================================================================== */
+#view-fan #fan-sticker-tray {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#view-fan .fan-sticker-item,
+#view-fan .fan-sticker-btn {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  min-height: 54px;
   border-radius: 1rem;
   background: #fffbeb;
   border: 2.5px solid #fde68a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   line-height: 1;
   cursor: grab;
   flex-shrink: 0;
@@ -2610,99 +2477,99 @@
   box-shadow: 0 3px 0 #fde68a, 0 4px 10px rgba(217, 119, 6, 0.1);
 }
 
-#view-fan .fan-sticker-item:active {
+#view-fan .fan-sticker-item:active,
+#view-fan .fan-sticker-btn:active {
   cursor: grabbing;
 }
 
-#view-fan .fan-sticker-act-btn {
-  min-height: 48px;
+#view-fan #fan-sticker-clear-btn {
+  width: 48px;
+  height: 48px;
   min-width: 48px;
-  padding: 0.45rem 0.9rem;
+  min-height: 48px;
   border-radius: 9999px;
   background: #fff1f2;
   border: 2.5px solid #fecdd3;
   color: #be123c;
   font-weight: 900;
-  font-size: 0.88rem;
+  font-size: 1.2rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
-  white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
-}
-
-#view-fan .fan-sticker-act-btn.hidden {
-  display: none !important;
+  box-shadow: 0 3px 0 #fecdd3;
 }
 
 /* ==========================================================================
-   Responsive Adjustments (320px Phones -> 1440px Desktops & Compact Heights)
+   Coarse Pointer & Responsive Refinements (320px Phones -> Tablets/Desktops)
    ========================================================================== */
-@media (max-width: 420px) {
-  #view-fan #fan-count-hud {
-    padding: 0.25rem 0.3rem 0.25rem 0.7rem;
-    gap: 0.35rem;
+@media (pointer: coarse) {
+  #view-fan .fan-tray-tab {
+    min-height: 44px;
+  }
+
+  #view-fan #fan-spin-btn {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Keep top-center counting pill completely clear of top-left actions on narrow phones */
+  #view-fan #fan-stage-actions {
+    top: 4rem;
+    left: 0.5rem;
+  }
+
+  #view-fan .fan-hud-top {
+    top: 0.35rem;
+    left: 0.45rem;
+    right: 0.45rem;
+  }
+
+  #view-fan #fan-goal-hud {
+    padding: 0.22rem 0.28rem;
+    gap: 0.25rem;
   }
 
   #view-fan .fan-subitize-dots {
     max-width: 112px;
-    gap: 0.25rem;
+    gap: 0.22rem;
   }
 
   #view-fan .fan-subitize-dot {
-    width: 18px;
-    height: 18px;
-    border-width: 2px;
+    width: 17px;
+    height: 17px;
   }
 
-  #view-fan .fan-count-btn {
-    padding: 0.4rem 0.75rem;
-    font-size: 0.85rem;
-  }
-
-  #view-fan .fan-speed-btn {
-    padding: 0.4rem 0.72rem;
+  #view-fan #fan-spin-btn {
+    bottom: 0.45rem;
+    right: 0.5rem;
+    padding: 0.38rem 0.8rem;
     font-size: 0.84rem;
   }
-
-  #view-fan .fan-tab-btn {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.82rem;
-  }
 }
 
-@media (min-width: 480px) {
-  #view-fan .fan-subitize-dots {
-    max-width: none;
-  }
-}
-
-@media (max-height: 580px) {
+@media (max-height: 680px) {
   #view-fan #fan-dock {
-    gap: 0.3rem;
-    padding-top: 0.35rem;
-    padding-bottom: max(0.35rem, var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
+    gap: 0.25rem;
+    padding-top: 0.3rem;
+    padding-bottom: max(0.3rem, var(--safe-bottom, env(safe-area-inset-bottom, 0px)));
   }
 
-  #view-fan .fan-hud-top {
-    top: 0.25rem;
-  }
-
-  #view-fan #fan-speed-bar {
-    bottom: 0.3rem;
+  #view-fan .fan-panels,
+  #view-fan .fan-scroll-tray {
+    min-height: 64px;
   }
 }
 
 /* ==========================================================================
-   Reduced Motion Preference (dampen spatial transforms, keep color feedback)
+   Reduced Motion Preference
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   #view-fan .squish-btn:active,
-  #view-fan .fan-tab-btn.active,
-  #view-fan .fan-swatch:hover,
-  #view-fan .fan-swatch.active,
+  #view-fan .fan-blade-card:hover,
+  #view-fan .fan-blade-card:active,
   #view-fan .fan-subitize-dot.active,
   #view-fan .fan-subitize-dot.lit,
   #view-fan .fan-subitize-dot.counting,
@@ -2713,6 +2580,7 @@
   #view-fan *,
   .menu-card[data-view="fan"] * {
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
     </style>
@@ -2837,26 +2705,57 @@
                 </div>
 
                 <div data-view="fan" class="menu-card border-b-8 border-cyan-400 squish-btn">
-                    <span class="absolute top-2.5 right-3 bg-cyan-100 text-cyan-800 text-xs font-black px-2 py-0.5 rounded-full">New!</span>
                     <div class="menu-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="28" cy="26" r="22" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
-                            <path d="M25.5 34H30.5V46H25.5V34Z" fill="#64748b"/>
-                            <rect x="17" y="45" width="22" height="6" rx="3" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.6"/>
-                            <g transform="translate(28,25)">
-                                <path d="M0 0C3 -10 10 -15 15 -14C19 -13 20 -8 16 -3C12 2 5 3 0 0Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
-                                <path d="M0 0C10 3 15 10 14 15C13 19 8 20 3 16C-2 12 -3 5 0 0Z" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/>
-                                <path d="M0 0C-3 10 -10 15 -15 14C-19 13 -20 8 -16 3C-12 -2 -5 -3 0 0Z" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
-                                <path d="M0 0C-10 -3 -15 -10 -14 -15C-13 -19 -8 -20 -3 -16C2 -12 3 -5 0 0Z" fill="#22c55e" stroke="#166534" stroke-width="1.2"/>
-                                <circle cx="0" cy="0" r="6.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.8"/>
-                                <circle cx="-2" cy="-1.2" r="1.2" fill="#1e293b"/>
-                                <circle cx="2" cy="-1.2" r="1.2" fill="#1e293b"/>
-                                <path d="M-2 1.8C-0.8 3.2 0.8 3.2 2 1.8" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round"/>
+                            <!-- Soft warm ceiling medallion halo -->
+                            <circle cx="28" cy="27" r="23.5" fill="#fef9ee" stroke="#fde68a" stroke-width="2"/>
+                            <circle cx="28" cy="27" r="19.5" stroke="#bae6fd" stroke-width="1.2" stroke-dasharray="3 3"/>
+                
+                            <!-- 5 Rainbow Ceiling Fan Blades (72 deg apart around center 28,27) -->
+                            <g transform="translate(28, 27)">
+                                <!-- Blade 1: Red (0 deg) -->
+                                <g transform="rotate(0)">
+                                    <path d="M-2.8 -7 C-4.4 -12.5 -5.8 -19 -3.8 -22.2 C-2 -24.5 2 -24.5 3.8 -22.2 C5.8 -19 4.4 -12.5 2.8 -7 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.4" stroke-linejoin="round"/>
+                                    <path d="M-1.5 -10.5 C-2.2 -15 -2.2 -18.5 -0.8 -20.8" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+                                </g>
+                                <!-- Blade 2: Orange (72 deg) -->
+                                <g transform="rotate(72)">
+                                    <path d="M-2.8 -7 C-4.4 -12.5 -5.8 -19 -3.8 -22.2 C-2 -24.5 2 -24.5 3.8 -22.2 C5.8 -19 4.4 -12.5 2.8 -7 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.4" stroke-linejoin="round"/>
+                                    <path d="M-1.5 -10.5 C-2.2 -15 -2.2 -18.5 -0.8 -20.8" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+                                </g>
+                                <!-- Blade 3: Yellow (144 deg) -->
+                                <g transform="rotate(144)">
+                                    <path d="M-2.8 -7 C-4.4 -12.5 -5.8 -19 -3.8 -22.2 C-2 -24.5 2 -24.5 3.8 -22.2 C5.8 -19 4.4 -12.5 2.8 -7 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.4" stroke-linejoin="round"/>
+                                    <path d="M-1.5 -10.5 C-2.2 -15 -2.2 -18.5 -0.8 -20.8" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round"/>
+                                </g>
+                                <!-- Blade 4: Green (216 deg) -->
+                                <g transform="rotate(216)">
+                                    <path d="M-2.8 -7 C-4.4 -12.5 -5.8 -19 -3.8 -22.2 C-2 -24.5 2 -24.5 3.8 -22.2 C5.8 -19 4.4 -12.5 2.8 -7 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.4" stroke-linejoin="round"/>
+                                    <path d="M-1.5 -10.5 C-2.2 -15 -2.2 -18.5 -0.8 -20.8" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+                                </g>
+                                <!-- Blade 5: Blue (288 deg) -->
+                                <g transform="rotate(288)">
+                                    <path d="M-2.8 -7 C-4.4 -12.5 -5.8 -19 -3.8 -22.2 C-2 -24.5 2 -24.5 3.8 -22.2 C5.8 -19 4.4 -12.5 2.8 -7 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.4" stroke-linejoin="round"/>
+                                    <path d="M-1.5 -10.5 C-2.2 -15 -2.2 -18.5 -0.8 -20.8" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+                                </g>
                             </g>
+                
+                            <!-- Cute Hanging Beaded Pull-Chain -->
+                            <path d="M31.5 33 Q34 39 36 45.5" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+                            <circle cx="32.6" cy="36" r="1.4" fill="#fbbf24" stroke="#92400e" stroke-width="0.9"/>
+                            <circle cx="34.1" cy="39.6" r="1.4" fill="#fbbf24" stroke="#92400e" stroke-width="0.9"/>
+                            <circle cx="35.3" cy="43.2" r="1.4" fill="#fbbf24" stroke="#92400e" stroke-width="0.9"/>
+                            <rect x="34.2" y="45.2" width="4.2" height="5.6" rx="2.1" transform="rotate(-12 36.3 48)" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+                
+                            <!-- Motor Housing Ring & Golden Center Light Globe -->
+                            <circle cx="28" cy="27" r="8.6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+                            <circle cx="28" cy="27" r="6.4" fill="#fde047" stroke="#d97706" stroke-width="1.5"/>
+                            <circle cx="26.1" cy="25.1" r="2.1" fill="#fef9c3" opacity="0.95"/>
+                            <circle cx="29.6" cy="28.8" r="0.9" fill="#ffffff" opacity="0.85"/>
                         </svg>
                     </div>
                     <span class="menu-title">Fan Factory</span>
-                    <span class="menu-sub">Count, Color &amp; Spin!</span>
+                    <span class="menu-sub">Build &amp; Count!</span>
                 </div>
 
                 <div data-view="quiz" class="menu-card border-b-8 border-amber-400 squish-btn">
@@ -3408,104 +3307,66 @@
     </div>
 
     <!-- VIEW: FAN FACTORY -->
-    <div id="view-fan" class="view-section bg-cyan-50">
+    <div id="view-fan" class="view-section bg-amber-50/40">
         <div class="top-bar">
             <button data-action="home" type="button" class="home-btn squish-btn"><span>🏠</span><span>Home</span></button>
             <div class="mode-switch" role="group" aria-label="Fan Factory Mode">
-                <button id="fan-mode-build" type="button" class="mode-pill active" aria-pressed="true">🌀 Build &amp; Count</button>
-                <button id="fan-mode-orders" type="button" class="mode-pill" aria-pressed="false">⭐ Count &amp; Make</button>
+                <button id="fan-mode-build" type="button" class="mode-pill active" aria-pressed="true">🛠️ Build</button>
+                <button id="fan-mode-guided" type="button" class="mode-pill" aria-pressed="false">🎯 Count</button>
             </div>
             <div class="flex items-center gap-1.5 flex-shrink-0">
                 <button type="button" class="options-quick-btn bg-white hover:bg-slate-100 text-slate-700 font-black px-2.5 py-1.5 rounded-full shadow-sm border-2 border-slate-200 squish-btn text-sm" title="Options &amp; Settings" aria-label="Options and Settings">⚙️</button>
-                <div class="audio-vis-pill" title="Audio Activity"><span class="vis-bar bar-1"></span><span class="vis-bar bar-2"></span><span class="vis-bar bar-3"></span><span class="vis-bar bar-4"></span></div>
+                <div class="audio-vis-pill" title="Audio Activity" aria-hidden="true"><span class="vis-bar bar-1"></span><span class="vis-bar bar-2"></span><span class="vis-bar bar-3"></span><span class="vis-bar bar-4"></span></div>
             </div>
         </div>
     
         <div id="fan-stage-wrap">
-            <canvas id="fan-stage-canvas" role="img" aria-label="Interactive custom fan workshop canvas"></canvas>
+            <canvas id="fan-stage-canvas" role="img" aria-label="Interactive ceiling fan builder canvas"></canvas>
             <div id="fan-live-status" class="sr-only" aria-live="polite"></div>
     
-            <!-- ONE Calm Floating Top HUD -->
+            <!-- Top-Left Quiet Utility Actions (hidden when bladeCount === 0) -->
+            <div id="fan-stage-actions" class="hidden">
+                <button id="fan-remove-btn" type="button" class="fan-corner-btn squish-btn" aria-label="Take off one blade" title="Take off 1 blade">−</button>
+                <button id="fan-reset-btn" type="button" class="fan-corner-btn squish-btn" aria-label="Start a new empty fan" title="New Fan">🔄</button>
+            </div>
+    
+            <!-- ONE Serene Top-Center Counting Pill -->
             <div class="fan-hud-top">
-                <!-- Build & Count Mode HUD -->
                 <div id="fan-count-hud">
-                    <span id="fan-count-number">3</span>
+                    <span id="fan-count-number">0</span>
                     <div id="fan-subitize-dots" class="fan-subitize-dots" aria-hidden="true"></div>
-                    <button id="fan-count-btn" type="button" class="fan-count-btn squish-btn" aria-label="Count the fan blades">🔊 Count!</button>
+                    <button id="fan-count-btn" type="button" class="fan-count-btn squish-btn" aria-label="Count fan blades">🔊</button>
                 </div>
     
-                <!-- Count & Make Mode HUD (replaces #fan-count-hud, never stacked) -->
-                <div id="fan-order-bar" class="hidden">
-                    <button id="fan-order-speak-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Hear challenge">🔊</button>
-                    <div class="fan-order-center">
-                        <div id="fan-order-text" class="fan-order-text">Put 3 blades on the fan!</div>
-                        <div id="fan-order-checks" class="fan-order-checks"></div>
-                    </div>
-                    <div class="fan-order-actions">
-                        <span id="fan-order-stars" class="fan-star-pill">⭐ 0</span>
-                        <button id="fan-order-next-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Next challenge" title="Next">⏭️</button>
-                    </div>
+                <div id="fan-goal-hud" class="hidden">
+                    <button id="fan-goal-speak-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Hear target number">🔊</button>
+                    <span id="fan-goal-label" class="fan-goal-label">Put</span>
+                    <span id="fan-goal-number" class="fan-goal-number">3</span>
+                    <div id="fan-goal-dots" class="fan-subitize-dots" aria-hidden="true"></div>
+                    <span id="fan-goal-stars" class="fan-star-pill">⭐ 0</span>
+                    <button id="fan-goal-next-btn" type="button" class="fan-hud-icon-btn squish-btn" aria-label="Next number" title="Next">⏭️</button>
                 </div>
             </div>
     
-            <!-- Minimal 3-Button Speed Pill -->
-            <div id="fan-speed-bar" role="group" aria-label="Fan Speed">
-                <button type="button" class="fan-speed-btn active squish-btn" data-speed="0" aria-pressed="true">⏹️ Stop</button>
-                <button type="button" class="fan-speed-btn squish-btn" data-speed="1" aria-pressed="false">🍃 Slow</button>
-                <button type="button" class="fan-speed-btn squish-btn" data-speed="2" aria-pressed="false">💨 Fast</button>
-            </div>
+            <!-- Bottom-Right Single Pull-Chain / Spin Mirror Pill -->
+            <button id="fan-spin-btn" type="button" class="fan-spin-pill squish-btn" aria-label="Pull ceiling fan chain to change speed"><span aria-hidden="true">⛓️</span><span id="fan-spin-label">Pull to Spin</span></button>
         </div>
     
-        <!-- Calm Single-Row Bottom Dock -->
-        <div id="fan-dock" aria-label="Fan Design Controls">
-            <div class="fan-tabs" role="tablist" aria-label="Fan customization options">
-                <button type="button" class="fan-tab-btn active squish-btn" data-tab="blades" role="tab" aria-selected="true" aria-controls="fan-panel-blades">🌀 Blades</button>
-                <button type="button" class="fan-tab-btn squish-btn" data-tab="colors" role="tab" aria-selected="false" aria-controls="fan-panel-colors">🎨 Colors</button>
-                <button type="button" class="fan-tab-btn squish-btn" data-tab="style" role="tab" aria-selected="false" aria-controls="fan-panel-style">🏗️ Fan</button>
-                <button type="button" class="fan-tab-btn squish-btn" data-tab="stickers" role="tab" aria-selected="false" aria-controls="fan-panel-stickers">⭐ Stickers <span id="fan-sticker-count-badge" class="fan-badge-count hidden">0</span></button>
+        <!-- Ultra-Clean Single-Row Bottom Dock -->
+        <div id="fan-dock" aria-label="Fan Parts">
+            <div class="fan-tray-switch" role="tablist" aria-label="Fan Builder Trays">
+                <button id="fan-tab-blades" type="button" class="fan-tray-tab active squish-btn" data-tray="blades" role="tab" aria-selected="true">🪭 Add a Blade</button>
+                <button id="fan-tab-stickers" type="button" class="fan-tray-tab squish-btn" data-tray="stickers" role="tab" aria-selected="false">⭐ Stickers <span id="fan-sticker-count-badge" class="fan-badge-count hidden">0</span></button>
             </div>
     
             <div class="fan-panels">
-                <!-- Panel 1: Blades (Stepper + Visual Count + 1-2-3 Button) -->
-                <div id="fan-panel-blades" role="tabpanel">
-                    <div class="fan-blades-row">
-                        <button id="fan-blade-minus" type="button" class="fan-stepper-btn fan-stepper-minus squish-btn" aria-label="Remove one blade">−</button>
-                        <div class="fan-blade-readout" aria-live="polite">
-                            <span id="fan-blade-display">3</span>
-                            <span id="fan-blade-word">Blades</span>
-                        </div>
-                        <button id="fan-blade-plus" type="button" class="fan-stepper-btn fan-stepper-plus squish-btn" aria-label="Add one blade">+</button>
-                        <div class="fan-dock-divider" aria-hidden="true"></div>
-                        <button id="fan-dock-count-btn" type="button" class="fan-dock-count-btn squish-btn" aria-label="Count blades 1 2 3">🔢 1-2-3</button>
-                    </div>
+                <div id="fan-panel-blades" role="tabpanel" aria-labelledby="fan-tab-blades">
+                    <div id="fan-blade-tray" class="fan-scroll-tray" aria-label="Painted ceiling fan blades"></div>
                 </div>
     
-                <!-- Panel 2: Colors (Single Row: Swatches + Rainbow) -->
-                <div id="fan-panel-colors" class="hidden" role="tabpanel">
-                    <div class="fan-scroll-tray" tabindex="0" role="region" aria-label="Fan blade colors">
-                        <div id="fan-color-swatches" class="fan-swatch-list"></div>
-                        <button id="fan-rainbow-btn" type="button" class="fan-rainbow-btn squish-btn">🌈 Rainbow</button>
-                    </div>
-                </div>
-    
-                <!-- Panel 3: Fan Style & Shape (Single Row: Styles + Shapes + Cage & Sway) -->
-                <div id="fan-panel-style" class="hidden" role="tabpanel">
-                    <div class="fan-scroll-tray" tabindex="0" role="region" aria-label="Fan styles and shapes">
-                        <div id="fan-style-grid" class="fan-chip-group"></div>
-                        <div class="fan-dock-divider" aria-hidden="true"></div>
-                        <div id="fan-blade-shapes" class="fan-chip-group"></div>
-                        <div class="fan-dock-divider" aria-hidden="true"></div>
-                        <button id="fan-style-cage-toggle" type="button" class="fan-style-opt-btn squish-btn" aria-pressed="false">🕸️ Cage</button>
-                        <button id="fan-style-osc-toggle" type="button" class="fan-style-opt-btn squish-btn" aria-pressed="false">↔️ Sway</button>
-                    </div>
-                </div>
-    
-                <!-- Panel 4: Stickers (Single Row: Sticker Tray + Clear when needed) -->
-                <div id="fan-panel-stickers" class="hidden" role="tabpanel">
-                    <div class="fan-scroll-tray" tabindex="0" role="region" aria-label="Fan stickers">
-                        <div id="fan-sticker-tray" class="fan-sticker-list"></div>
-                        <button id="fan-sticker-clear-btn" type="button" class="fan-sticker-act-btn squish-btn hidden" aria-label="Clear all stickers">🧹 Clear</button>
-                    </div>
+                <div id="fan-panel-stickers" class="hidden" role="tabpanel" aria-labelledby="fan-tab-stickers">
+                    <div id="fan-sticker-tray" class="fan-scroll-tray" aria-label="Fan stickers"></div>
+                    <button id="fan-sticker-clear-btn" type="button" class="squish-btn hidden" aria-label="Clear all stickers" title="Clear stickers">🧹</button>
                 </div>
             </div>
         </div>
@@ -3663,10 +3524,10 @@
                         </button>
                         <button type="button" data-open-submenu="fan" class="game-submenu-trigger min-w-0 p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/70 border-2 border-slate-200 hover:border-indigo-300 text-left flex items-center justify-between gap-1.5 squish-btn transition-colors">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="text-xl leading-none flex-shrink-0">🌀</span>
+                                <span class="text-xl leading-none flex-shrink-0">🪭</span>
                                 <div class="min-w-0">
                                     <div class="text-xs font-black text-slate-800 truncate">Fan Factory</div>
-                                    <div id="submenu-summary-fan" class="text-[10px] font-bold text-slate-500 truncate">1–5 Blades • Numbers On</div>
+                                    <div id="submenu-summary-fan" class="text-[10px] font-bold text-slate-500 truncate">Up to 5 Blades • Numbers On</div>
                                 </div>
                             </div>
                             <span class="text-indigo-500 font-black text-base leading-none flex-shrink-0">›</span>
@@ -4604,20 +4465,21 @@
                     <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 rounded-2xl border border-slate-200/80">
                         <div class="flex flex-col min-w-0">
                             <label for="opt-fan-default-mode" class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🎮</span><span>Starting Mode</span></label>
-                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Open in Build &amp; Count or Count &amp; Make mode</div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Open in Build Ceiling Fan or Guided Count mode</div>
                         </div>
-                        <select id="opt-fan-default-mode" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[148px] sm:max-w-none truncate">
-                            <option value="build">Build &amp; Count (Default)</option>
-                            <option value="orders">Count &amp; Make</option>
+                        <select id="opt-fan-default-mode" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[168px] sm:max-w-none truncate">
+                            <option value="build">Build Ceiling Fan (Default)</option>
+                            <option value="guided">Fill the Blades (Guided Count)</option>
                         </select>
                     </div>
                     <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 rounded-2xl border border-slate-200/80">
                         <div class="flex flex-col min-w-0">
                             <label for="opt-fan-max-blades" class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🔢</span><span>Maximum Fan Blades</span></label>
-                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Highest blade count available in the workshop</div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Highest blade count allowed on the ceiling fan</div>
                         </div>
                         <select id="opt-fan-max-blades" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[168px] sm:max-w-none truncate">
                             <option value="5">Up to 5 Blades (Age 2 Recommended)</option>
+                            <option value="6">Up to 6 Blades</option>
                             <option value="8">Up to 8 Blades</option>
                             <option value="10">Up to 10 Blades</option>
                         </select>
@@ -4632,16 +4494,16 @@
                     </label>
                     <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
                         <div class="flex flex-col pr-2 min-w-0">
-                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🌬️</span><span>Gentle Fan Breeze Sound</span></div>
-                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Play soft breeze and hum audio while blades spin</div>
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🌬️</span><span>Gentle Ceiling Fan Hum</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Play soft ceiling fan hum while blades spin</div>
                         </div>
                         <input id="opt-fan-sound-hum" type="checkbox">
                         <div class="toggle-slider"></div>
                     </label>
                     <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
                         <div class="flex flex-col pr-2 min-w-0">
-                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>🫧</span><span>Wind Ribbons &amp; Floating Bubbles</span></div>
-                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Animate wind streams and bubbles when spinning</div>
+                            <div class="text-xs font-black text-slate-800 flex items-center gap-1.5"><span>✨</span><span>Breeze Swirls &amp; Sparkles</span></div>
+                            <div class="text-[11px] font-bold text-slate-500 leading-tight">Animate gentle breeze swirls and sparkles while spinning</div>
                         </div>
                         <input id="opt-fan-wind-effects" type="checkbox">
                         <div class="toggle-slider"></div>
@@ -8067,7 +7929,7 @@ const app = {
             things: '#faf5ff',
             opposites: '#ecfeff',
             solar: '#090d1f',
-            fan: '#ecfeff'
+            fan: '#fdfbf7'
         };
         const themeColor = themeMap[viewName] || '#e0f2fe';
         const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -13232,7 +13094,7 @@ window.addEventListener('DOMContentLoaded', () => {
         setChk('opt-solar-fact-banner', s.solarShowFactBanner !== false);
 
         // 13. Fan Factory ('fan')
-        setVal('opt-fan-default-mode', s.fanDefaultMode || 'build');
+        setVal('opt-fan-default-mode', s.fanDefaultMode === 'orders' ? 'guided' : (s.fanDefaultMode || 'build'));
         setVal('opt-fan-max-blades', s.fanMaxBlades || 5);
         setChk('opt-fan-blade-numbers', s.fanShowBladeNumbers !== false);
         setChk('opt-fan-sound-hum', s.fanSoundHum !== false);
@@ -22149,7 +22011,7 @@ window.ToddlerLearningHub = {
 
 
 // =============================================================================
-// FAN FACTORY WORKSHOP MODULE v2 (Calm 2-Year-Old Numeracy Edition)
+// FAN FACTORY WORKSHOP MODULE v3 (Calm Looking-Up Ceiling Fan Builder)
 // =============================================================================
 (function () {
   'use strict';
@@ -22157,7 +22019,7 @@ window.ToddlerLearningHub = {
   window.FanWorkshop = window.FanWorkshop || {};
 
   // ==========================================
-  // DATA MODULE (Toddler-First: ~24-36 months)
+  // DATA MODULE (Fan Factory v3 — Ceiling Fan Builder)
   // ==========================================
   const COLORS = [
     { id: 'red', name: 'Red', hex: '#ef4444', light: '#fca5a5', dark: '#b91c1c', stroke: '#991b1b', text: '#ffffff' },
@@ -22165,58 +22027,46 @@ window.ToddlerLearningHub = {
     { id: 'yellow', name: 'Yellow', hex: '#eab308', light: '#fde047', dark: '#a16207', stroke: '#854d0e', text: '#0f172a' },
     { id: 'green', name: 'Green', hex: '#22c55e', light: '#86efac', dark: '#15803d', stroke: '#166534', text: '#ffffff' },
     { id: 'blue', name: 'Blue', hex: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', stroke: '#1e40af', text: '#ffffff' },
-    { id: 'purple', name: 'Purple', hex: '#a855f7', light: '#d8b4fe', dark: '#7e22ce', stroke: '#6b21a8', text: '#ffffff' },
-    { id: 'pink', name: 'Pink', hex: '#ec4899', light: '#f472b6', dark: '#be185d', stroke: '#9d174d', text: '#ffffff' }
+    { id: 'purple', name: 'Purple', hex: '#a855f7', light: '#d8b4fe', dark: '#7e22ce', stroke: '#6b21a8', text: '#ffffff' }
   ];
 
-  // Legacy color fallbacks for previously saved fans in localStorage
+  // Safe legacy fallbacks for any previously saved fans or older color IDs
   const LEGACY_COLORS = {
+    pink: { id: 'pink', name: 'Pink', hex: '#ec4899', light: '#f472b6', dark: '#be185d', stroke: '#9d174d', text: '#ffffff' },
     teal: { id: 'teal', name: 'Teal', hex: '#14b8a6', light: '#5eead4', dark: '#0f766e', stroke: '#115e59', text: '#ffffff' },
     white: { id: 'white', name: 'White', hex: '#f8fafc', light: '#ffffff', dark: '#cbd5e1', stroke: '#94a3b8', text: '#0f172a' },
     gold: { id: 'gold', name: 'Gold', hex: '#fbbf24', light: '#fef08a', dark: '#b45309', stroke: '#92400e', text: '#0f172a' }
   };
 
-  const BLADE_SHAPES = [
-    { id: 'classic', name: 'Classic', icon: '🌀' },
-    { id: 'petal', name: 'Flower', icon: '🌸' },
-    { id: 'pinwheel', name: 'Pinwheel', icon: '🎡' },
-    { id: 'star', name: 'Star', icon: '⭐' }
-  ];
-
-  const FAN_STYLES = [
-    { id: 'desk', name: 'Desk', icon: '🌀' },
-    { id: 'ceiling', name: 'Ceiling', icon: '🏠' },
-    { id: 'pedestal', name: 'Tall', icon: '🗼' },
-    { id: 'pinwheel', name: 'Pinwheel', icon: '🎡' },
-    { id: 'rocket', name: 'Rocket', icon: '🚀' }
-  ];
-
   const STICKERS = [
     { id: 'star', name: 'Star', emoji: '⭐' },
     { id: 'heart', name: 'Heart', emoji: '❤️' },
-    { id: 'rainbow', name: 'Rainbow', emoji: '🌈' },
     { id: 'dino', name: 'Dino', emoji: '🦖' },
     { id: 'rocket', name: 'Rocket', emoji: '🚀' },
     { id: 'car', name: 'Car', emoji: '🚗' },
     { id: 'butterfly', name: 'Butterfly', emoji: '🦋' },
-    { id: 'flower', name: 'Flower', emoji: '🌸' },
-    { id: 'kitty', name: 'Kitty', emoji: '🐱' },
+    { id: 'rainbow', name: 'Rainbow', emoji: '🌈' },
     { id: 'sun', name: 'Sun', emoji: '☀️' }
+  ];
+
+  // Progressive 2-year-old target blade counts
+  const GUIDED_SEQUENCE = [2, 3, 1, 4, 2, 5, 3, 4, 5];
+
+  const WARMUP_PHRASES = [
+    "Fan Factory! Let's build a ceiling fan!",
+    "One!",
+    "Two!",
+    "Three!",
+    "Four!",
+    "Five!",
+    "Pull the chain to spin!",
+    "Turn on the fan light!",
+    "Whoosh! Feel the cool breeze!",
+    "Yay! Great counting!"
   ];
 
   function getColorById(id) {
     return COLORS.find(c => c.id === id) || LEGACY_COLORS[id] || COLORS[4]; // default: blue
-  }
-
-  function getBladeShapeById(id) {
-    if (id === 'round' || id === 'turbo') {
-      return BLADE_SHAPES[0]; // safe legacy mapping to 'classic'
-    }
-    return BLADE_SHAPES.find(s => s.id === id) || BLADE_SHAPES[0];
-  }
-
-  function getFanStyleById(id) {
-    return FAN_STYLES.find(f => f.id === id) || FAN_STYLES[0];
   }
 
   function getStickerById(id) {
@@ -22231,289 +22081,43 @@ window.ToddlerLearningHub = {
     return words[n] || String(n);
   }
 
-  function bladeLabel(count) {
-    return `${count} Blade${count === 1 ? '' : 's'}`;
-  }
-
-  function stickerLabel(count) {
-    return `${count} Sticker${count === 1 ? '' : 's'}`;
-  }
-
-  const redHex = getColorById('red').hex;
-  const blueHex = getColorById('blue').hex;
-  const yellowHex = getColorById('yellow').hex;
-  const greenHex = getColorById('green').hex;
-
-  // 14 ultra-simple, 2-year-old-friendly "Count & Make" challenges
-  const ORDERS = [
-    {
-      id: 'order_1',
-      prompt: 'Put 2 blades on the fan!',
-      shortTitle: '2 Blades',
-      visualIcon: '🌀',
-      checks: [
-        { type: 'blades', value: 2, label: '2 Blades', icon: '🌀' }
-      ]
-    },
-    {
-      id: 'order_2',
-      prompt: 'Put 3 blades on the fan!',
-      shortTitle: '3 Blades',
-      visualIcon: '🌀',
-      checks: [
-        { type: 'blades', value: 3, label: '3 Blades', icon: '🌀' }
-      ]
-    },
-    {
-      id: 'order_3',
-      prompt: 'Make the fan Red!',
-      shortTitle: 'Red Fan',
-      visualIcon: '🎨',
-      checks: [
-        { type: 'color', value: 'red', label: 'Red', icon: '🎨', colorHex: redHex }
-      ]
-    },
-    {
-      id: 'order_4',
-      prompt: 'Put 1 sticker on the fan!',
-      shortTitle: '1 Sticker',
-      visualIcon: '⭐',
-      checks: [
-        { type: 'stickers', value: 1, label: '1 Sticker', icon: '⭐' }
-      ]
-    },
-    {
-      id: 'order_5',
-      prompt: 'Put 4 blades on the fan!',
-      shortTitle: '4 Blades',
-      visualIcon: '🌀',
-      checks: [
-        { type: 'blades', value: 4, label: '4 Blades', icon: '🌀' }
-      ]
-    },
-    {
-      id: 'order_6',
-      prompt: 'Turn the fan on to spin!',
-      shortTitle: 'Spin It!',
-      visualIcon: '💨',
-      checks: [
-        { type: 'speed', value: 1, label: 'Spin!', icon: '💨' }
-      ]
-    },
-    {
-      id: 'order_7',
-      prompt: 'Put 2 Blue blades on the fan!',
-      shortTitle: '2 Blue Blades',
-      visualIcon: '🌀',
-      checks: [
-        { type: 'blades', value: 2, label: '2 Blades', icon: '🌀' },
-        { type: 'color', value: 'blue', label: 'Blue', icon: '🎨', colorHex: blueHex }
-      ]
-    },
-    {
-      id: 'order_8',
-      prompt: 'Put 3 blades and 2 stickers!',
-      shortTitle: '3 Blades + 2 Stickers',
-      visualIcon: '⭐',
-      checks: [
-        { type: 'blades', value: 3, label: '3 Blades', icon: '🌀' },
-        { type: 'stickers', value: 2, label: '2 Stickers', icon: '⭐' }
-      ]
-    },
-    {
-      id: 'order_9',
-      prompt: 'Make a Rainbow fan with 3 blades!',
-      shortTitle: '3 Rainbow Blades',
-      visualIcon: '🌈',
-      checks: [
-        { type: 'blades', value: 3, label: '3 Blades', icon: '🌀' },
-        { type: 'rainbow', value: true, label: 'Rainbow', icon: '🌈' }
-      ]
-    },
-    {
-      id: 'order_10',
-      prompt: 'Put 5 blades on the fan!',
-      shortTitle: '5 Blades',
-      visualIcon: '🌀',
-      checks: [
-        { type: 'blades', value: 5, label: '5 Blades', icon: '🌀' }
-      ]
-    },
-    {
-      id: 'order_11',
-      prompt: 'Make a Yellow Rocket fan!',
-      shortTitle: 'Yellow Rocket',
-      visualIcon: '🚀',
-      checks: [
-        { type: 'style', value: 'rocket', label: 'Rocket', icon: '🚀' },
-        { type: 'color', value: 'yellow', label: 'Yellow', icon: '🎨', colorHex: yellowHex }
-      ]
-    },
-    {
-      id: 'order_12',
-      prompt: 'Put 4 Green blades on the fan!',
-      shortTitle: '4 Green Blades',
-      visualIcon: '🌀',
-      checks: [
-        { type: 'blades', value: 4, label: '4 Blades', icon: '🌀' },
-        { type: 'color', value: 'green', label: 'Green', icon: '🎨', colorHex: greenHex }
-      ]
-    },
-    {
-      id: 'order_13',
-      prompt: 'Make a Ceiling fan and spin it!',
-      shortTitle: 'Ceiling Spin!',
-      visualIcon: '🏠',
-      checks: [
-        { type: 'style', value: 'ceiling', label: 'Ceiling', icon: '🏠' },
-        { type: 'speed', value: 1, label: 'Spin!', icon: '💨' }
-      ]
-    },
-    {
-      id: 'order_14',
-      prompt: 'Make a Rainbow fan with 5 blades!',
-      shortTitle: '5 Rainbow Blades',
-      visualIcon: '🌈',
-      checks: [
-        { type: 'blades', value: 5, label: '5 Blades', icon: '🌀' },
-        { type: 'rainbow', value: true, label: 'Rainbow', icon: '🌈' }
-      ]
-    }
-  ];
-
-  const WARMUP_PHRASES = [
-    "Fan Factory! Let's count fan blades!",
-    "One!",
-    "Two!",
-    "Three!",
-    "Four!",
-    "Five!",
-    "Yay! Great counting!",
-    "Rainbow fan!",
-    "Whoosh! Spin the fan!",
-    "Let's make a cool breeze!"
-  ];
-
-  function getOrder(index, maxBlades = 5) {
+  function getGuidedTarget(index, maxBlades = 5) {
     const safeIndex = Math.max(0, Math.floor(Number(index) || 0));
-    const clampedMax = Math.max(1, Math.min(10, Math.floor(Number(maxBlades) || 5)));
+    const clampedMax = Math.max(1, Math.floor(Number(maxBlades) || 5));
 
-    if (safeIndex < ORDERS.length) {
-      const order = JSON.parse(JSON.stringify(ORDERS[safeIndex]));
-      order.checks.forEach(chk => {
-        if (chk.type === 'blades' && chk.value > clampedMax) {
-          const prevVal = chk.value;
-          chk.value = clampedMax;
-          chk.label = bladeLabel(clampedMax);
-          order.prompt = order.prompt.replace(new RegExp(`\\b${prevVal}\\s+blades?\\b`, 'i'), `${clampedMax} blade${clampedMax === 1 ? '' : 's'}`);
-          if (order.shortTitle) {
-            order.shortTitle = order.shortTitle.replace(new RegExp(`\\b${prevVal}\\b`), String(clampedMax));
-            if (clampedMax === 1) {
-              order.shortTitle = order.shortTitle.replace(/\bBlades\b/g, 'Blade');
-            }
-          }
-        }
-      });
-      return order;
+    let targetBlades;
+    if (safeIndex < GUIDED_SEQUENCE.length) {
+      targetBlades = Math.max(1, Math.min(clampedMax, GUIDED_SEQUENCE[safeIndex]));
+    } else if (clampedMax === 1) {
+      targetBlades = 1;
+    } else {
+      const lastSeq = Math.max(1, Math.min(clampedMax, GUIDED_SEQUENCE[GUIDED_SEQUENCE.length - 1]));
+      const offset = safeIndex - GUIDED_SEQUENCE.length;
+      targetBlades = ((lastSeq + offset) % clampedMax) + 1;
     }
 
-    // Procedurally generate super-simple 1-to-2-check toddler orders
-    const offset = safeIndex - ORDERS.length;
-    const pattern = offset % 5;
-    const minBlades = clampedMax >= 2 ? 2 : 1;
-    const bladeSpan = Math.max(1, clampedMax - minBlades + 1);
-    const bladeCount = minBlades + (offset % bladeSpan);
-    const colorObj = COLORS[(offset * 3 + 1) % COLORS.length];
-    const styleObj = FAN_STYLES[(offset + 1) % FAN_STYLES.length];
-    const stickerCount = (offset % 2 === 0) ? 1 : 2;
-
-    if (pattern === 0) {
-      // Blades + Color
-      return {
-        id: `proc_order_${safeIndex}`,
-        prompt: `Put ${bladeCount} ${colorObj.name} blade${bladeCount === 1 ? '' : 's'} on the fan!`,
-        shortTitle: `${bladeCount} ${colorObj.name}`,
-        visualIcon: '🌀',
-        checks: [
-          { type: 'blades', value: bladeCount, label: bladeLabel(bladeCount), icon: '🌀' },
-          { type: 'color', value: colorObj.id, label: colorObj.name, icon: '🎨', colorHex: colorObj.hex }
-        ]
-      };
-    }
-
-    if (pattern === 1) {
-      // Blades + Rainbow
-      return {
-        id: `proc_order_${safeIndex}`,
-        prompt: `Make a Rainbow fan with ${bladeCount} blade${bladeCount === 1 ? '' : 's'}!`,
-        shortTitle: `${bladeCount} Rainbow`,
-        visualIcon: '🌈',
-        checks: [
-          { type: 'blades', value: bladeCount, label: bladeLabel(bladeCount), icon: '🌀' },
-          { type: 'rainbow', value: true, label: 'Rainbow', icon: '🌈' }
-        ]
-      };
-    }
-
-    if (pattern === 2) {
-      // Blades + Stickers
-      return {
-        id: `proc_order_${safeIndex}`,
-        prompt: `Put ${bladeCount} blade${bladeCount === 1 ? '' : 's'} and ${stickerCount} sticker${stickerCount === 1 ? '' : 's'}!`,
-        shortTitle: `${bladeCount} + ${stickerCount} ⭐`,
-        visualIcon: '⭐',
-        checks: [
-          { type: 'blades', value: bladeCount, label: bladeLabel(bladeCount), icon: '🌀' },
-          { type: 'stickers', value: stickerCount, label: stickerLabel(stickerCount), icon: '⭐' }
-        ]
-      };
-    }
-
-    if (pattern === 3) {
-      // Color + Style
-      return {
-        id: `proc_order_${safeIndex}`,
-        prompt: `Make a ${colorObj.name} ${styleObj.name} fan!`,
-        shortTitle: `${colorObj.name} ${styleObj.name}`,
-        visualIcon: styleObj.icon,
-        checks: [
-          { type: 'style', value: styleObj.id, label: styleObj.name, icon: styleObj.icon },
-          { type: 'color', value: colorObj.id, label: colorObj.name, icon: '🎨', colorHex: colorObj.hex }
-        ]
-      };
-    }
-
-    // pattern === 4: Style + Spin
+    const prompt = `Build a ceiling fan with ${targetBlades} blade${targetBlades === 1 ? '' : 's'}!`;
     return {
-      id: `proc_order_${safeIndex}`,
-      prompt: `Make a ${styleObj.name} fan and spin it!`,
-      shortTitle: `${styleObj.name} Spin!`,
-      visualIcon: styleObj.icon,
-      checks: [
-        { type: 'style', value: styleObj.id, label: styleObj.name, icon: styleObj.icon },
-        { type: 'speed', value: 1, label: 'Spin!', icon: '💨' }
-      ]
+      index: safeIndex,
+      targetBlades,
+      prompt
     };
   }
 
   window.FanWorkshop.Data = {
     COLORS,
-    BLADE_SHAPES,
-    FAN_STYLES,
     STICKERS,
-    ORDERS,
+    GUIDED_SEQUENCE,
     WARMUP_PHRASES,
     getColorById,
-    getBladeShapeById,
-    getFanStyleById,
     getStickerById,
     getNumberWord,
-    getOrder
+    getGuidedTarget
   };
 
 
   // ==========================================
-  // AUDIO MODULE
+  // AUDIO MODULE (Calm Ceiling-Fan Sound Design)
   // ==========================================
   let audioCtx = null;
   let masterGainNode = null;
@@ -22527,7 +22131,7 @@ window.ToddlerLearningHub = {
   let isHumActive = false;
   let currentDuckFactor = 1.0;
 
-  // C-major ascending scale (C4..E5) for 1-based counting steps
+  // 1-based C-major ascending scale (C4..E5)
   const COUNT_SCALE_HZ = [
     261.63, // 1: C4
     293.66, // 2: D4
@@ -22568,12 +22172,22 @@ window.ToddlerLearningHub = {
         return window.app.settings;
       }
     } catch (e) {}
-    return { sfxEnabled: true, sfxVolume: 0.8, fanSoundHum: true };
+    return { sfxEnabled: true, sfxVolume: 0.85, fanSoundHum: true };
+  }
+
+  function computeTargetMasterGain() {
+    const settings = getSettings();
+    const enabled = settings.sfxEnabled !== false;
+    const vol = typeof settings.sfxVolume === 'number'
+      ? Math.max(0, Math.min(1, settings.sfxVolume))
+      : 0.85;
+    return enabled ? (vol * currentDuckFactor) : 0;
   }
 
   function ensureMasterGain(ctx) {
     if (!masterGainNode && ctx) {
       masterGainNode = ctx.createGain();
+      masterGainNode.gain.setValueAtTime(computeTargetMasterGain(), ctx.currentTime);
       masterGainNode.connect(ctx.destination);
     }
     return masterGainNode;
@@ -22584,10 +22198,7 @@ window.ToddlerLearningHub = {
       const ctx = getAudioContext();
       if (!ctx) return;
       ensureMasterGain(ctx);
-      const settings = getSettings();
-      const enabled = settings.sfxEnabled !== false;
-      const vol = typeof settings.sfxVolume === 'number' ? Math.max(0, Math.min(1, settings.sfxVolume)) : 0.8;
-      const targetGain = enabled ? (vol * currentDuckFactor) : 0;
+      const targetGain = computeTargetMasterGain();
       masterGainNode.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.05);
     } catch (e) {}
   }
@@ -22598,11 +22209,12 @@ window.ToddlerLearningHub = {
   }
 
   function initHumGraph(ctx) {
-    if (noiseNode) return; // already initialized
+    if (noiseNode) return;
     try {
+      ensureMasterGain(ctx);
       syncMasterGain();
 
-      // Create pink-filtered noise buffer for gentle breeze
+      // Soft pink-filtered noise buffer for cozy overhead ceiling-fan breeze
       const bufferSize = ctx.sampleRate * 2;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
@@ -22615,8 +22227,7 @@ window.ToddlerLearningHub = {
         b3 = 0.86650 * b3 + white * 0.3104856;
         b4 = 0.55000 * b4 + white * 0.5329522;
         b5 = -0.7616 * b5 - white * 0.0168980;
-        data[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-        data[i] *= 0.11;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
         b6 = white * 0.115926;
       }
 
@@ -22626,7 +22237,8 @@ window.ToddlerLearningHub = {
 
       noiseFilter = ctx.createBiquadFilter();
       noiseFilter.type = 'lowpass';
-      noiseFilter.frequency.value = 250;
+      noiseFilter.Q.value = 0.6;
+      noiseFilter.frequency.value = 220;
 
       noiseGain = ctx.createGain();
       noiseGain.gain.value = 0;
@@ -22636,10 +22248,10 @@ window.ToddlerLearningHub = {
       noiseGain.connect(masterGainNode);
       noiseNode.start();
 
-      // Soft warm motor hum oscillator
+      // Gentle low motor hum (kept warm, low, and non-intrusive)
       humOsc = ctx.createOscillator();
       humOsc.type = 'sine';
-      humOsc.frequency.value = 65;
+      humOsc.frequency.value = 64;
 
       humGain = ctx.createGain();
       humGain.gain.value = 0;
@@ -22648,11 +22260,14 @@ window.ToddlerLearningHub = {
       humGain.connect(masterGainNode);
       humOsc.start();
 
-      // Gentle LFO modulation
+      // Subtle blade-sweep LFO modulation on breeze filter cutoff
       lfoNode = ctx.createOscillator();
-      lfoNode.frequency.value = 1.5;
+      lfoNode.type = 'sine';
+      lfoNode.frequency.value = 1.4;
+
       lfoGain = ctx.createGain();
-      lfoGain.gain.value = 15;
+      lfoGain.gain.value = 14;
+
       lfoNode.connect(lfoGain);
       lfoGain.connect(noiseFilter.frequency);
       lfoNode.start();
@@ -22664,11 +22279,12 @@ window.ToddlerLearningHub = {
       const settings = getSettings();
       const sfxEnabled = settings.sfxEnabled !== false;
       const fanSoundHum = settings.fanSoundHum !== false;
+      const norm = Math.max(0, Math.min(1, Number(rpmNorm) || 0));
 
-      if (!isActive || rpmNorm < 0.03 || !sfxEnabled || !fanSoundHum) {
+      if (!isActive || norm < 0.03 || !sfxEnabled || !fanSoundHum) {
         if (isHumActive && noiseGain && humGain && audioCtx) {
-          noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
-          humGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+          noiseGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.09);
+          humGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.09);
         }
         return;
       }
@@ -22683,17 +22299,22 @@ window.ToddlerLearningHub = {
 
       syncMasterGain();
 
-      const norm = Math.max(0, Math.min(1, rpmNorm));
-      const targetNoiseGain = 0.08 + norm * 0.12;
-      const targetHumGain = 0.04 + norm * 0.08;
-      const targetCutoff = 180 + norm * 770;
+      // Cozy lowpass-filtered breeze + soft motor warmth (never harsh)
+      const targetNoiseGain = 0.06 + norm * 0.11;
+      const targetHumGain = 0.025 + norm * 0.045;
+      const targetCutoff = 160 + norm * 540;
+      const targetHumFreq = 60 + norm * 14;
 
       if (noiseGain && humGain && noiseFilter) {
         noiseGain.gain.setTargetAtTime(targetNoiseGain, ctx.currentTime, 0.08);
         humGain.gain.setTargetAtTime(targetHumGain, ctx.currentTime, 0.08);
         noiseFilter.frequency.setTargetAtTime(targetCutoff, ctx.currentTime, 0.08);
+        if (humOsc) {
+          humOsc.frequency.setTargetAtTime(targetHumFreq, ctx.currentTime, 0.1);
+        }
         if (lfoNode) {
-          lfoNode.frequency.setTargetAtTime(1.0 + norm * ((bladeCount || 3) * 0.4), ctx.currentTime, 0.1);
+          const blades = Math.max(1, Number(bladeCount) || 3);
+          lfoNode.frequency.setTargetAtTime(0.9 + norm * (blades * 0.35), ctx.currentTime, 0.1);
         }
       }
     } catch (e) {}
@@ -22701,26 +22322,43 @@ window.ToddlerLearningHub = {
 
   function stopHum() {
     try {
-      if (noiseGain && humGain && audioCtx) {
-        noiseGain.gain.setValueAtTime(0, audioCtx.currentTime);
-        humGain.gain.setValueAtTime(0, audioCtx.currentTime);
+      if (noiseGain && audioCtx) {
+        try { noiseGain.gain.setValueAtTime(0, audioCtx.currentTime); } catch (e) {}
+      }
+      if (humGain && audioCtx) {
+        try { humGain.gain.setValueAtTime(0, audioCtx.currentTime); } catch (e) {}
       }
       if (noiseNode) {
         try { noiseNode.stop(); } catch (e) {}
+        try { noiseNode.disconnect(); } catch (e) {}
         noiseNode = null;
+      }
+      if (noiseFilter) {
+        try { noiseFilter.disconnect(); } catch (e) {}
+        noiseFilter = null;
+      }
+      if (noiseGain) {
+        try { noiseGain.disconnect(); } catch (e) {}
+        noiseGain = null;
       }
       if (humOsc) {
         try { humOsc.stop(); } catch (e) {}
+        try { humOsc.disconnect(); } catch (e) {}
         humOsc = null;
+      }
+      if (humGain) {
+        try { humGain.disconnect(); } catch (e) {}
+        humGain = null;
       }
       if (lfoNode) {
         try { lfoNode.stop(); } catch (e) {}
+        try { lfoNode.disconnect(); } catch (e) {}
         lfoNode = null;
       }
-      noiseFilter = null;
-      noiseGain = null;
-      humGain = null;
-      lfoGain = null;
+      if (lfoGain) {
+        try { lfoGain.disconnect(); } catch (e) {}
+        lfoGain = null;
+      }
       isHumActive = false;
     } catch (e) {}
   }
@@ -22753,22 +22391,120 @@ window.ToddlerLearningHub = {
       }
 
       gain.gain.setValueAtTime(0, start);
-      gain.gain.linearRampToValueAtTime(vol, start + 0.015);
+      gain.gain.linearRampToValueAtTime(vol, start + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
 
       osc.connect(gain);
       gain.connect(masterGainNode);
 
       osc.start(start);
-      osc.stop(start + duration + 0.01);
+      osc.stop(start + duration + 0.015);
     } catch (e) {}
   }
 
-  // Warm xylophone/marimba note for 1-based counting steps
-  function playMarimbaNote(freq, duration = 0.24, vol = 0.22, delaySec = 0) {
+  // Warm wooden marimba note (sine fundamental + soft triangle octave overtone)
+  function playMarimbaNote(freq, duration = 0.25, vol = 0.2, delaySec = 0) {
     playTone(freq, 'sine', duration, vol, delaySec);
-    // Soft octave-up overtone for warm wooden xylophone sparkle
-    playTone(freq * 2, 'triangle', duration * 0.45, vol * 0.22, delaySec);
+    playTone(freq * 2, 'triangle', duration * 0.42, vol * 0.22, delaySec);
+  }
+
+  // Soft wooden clunk-pop layered with an ascending C-major marimba note
+  function playBladeSnap(count) {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const settings = getSettings();
+      if (settings.sfxEnabled === false) return;
+
+      ensureMasterGain(ctx);
+      syncMasterGain();
+
+      const start = ctx.currentTime;
+      const thudOsc = ctx.createOscillator();
+      const thudFilter = ctx.createBiquadFilter();
+      const thudGain = ctx.createGain();
+
+      thudOsc.type = 'triangle';
+      thudOsc.frequency.setValueAtTime(175, start);
+      thudOsc.frequency.exponentialRampToValueAtTime(76, start + 0.085);
+
+      thudFilter.type = 'lowpass';
+      thudFilter.frequency.setValueAtTime(420, start);
+      thudFilter.Q.value = 1.1;
+
+      thudGain.gain.setValueAtTime(0, start);
+      thudGain.gain.linearRampToValueAtTime(0.24, start + 0.008);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.095);
+
+      thudOsc.connect(thudFilter);
+      thudFilter.connect(thudGain);
+      thudGain.connect(masterGainNode);
+
+      thudOsc.start(start);
+      thudOsc.stop(start + 0.11);
+
+      const idx = Math.max(1, Math.min(COUNT_SCALE_HZ.length, Math.floor(Number(count) || 1))) - 1;
+      playMarimbaNote(COUNT_SCALE_HZ[idx], 0.25, 0.2, 0.015);
+    } catch (e) {}
+  }
+
+  function playBladeRemove() {
+    playTone([380, 260], 'triangle', 0.14, 0.16, 0);
+  }
+
+  // Authentic crisp metallic click-clack pull-chain sound (two ticks 55ms apart)
+  function playChainPull(speedLevel) {
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const settings = getSettings();
+      if (settings.sfxEnabled === false) return;
+
+      ensureMasterGain(ctx);
+      syncMasterGain();
+
+      const lvl = Math.max(0, Math.floor(Number(speedLevel) || 0));
+      const nudge = 1 + lvl * 0.08;
+
+      const triggerTick = (delaySec, fStart, fEnd, overtoneFreq, vol) => {
+        const t0 = ctx.currentTime + delaySec;
+
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(fStart * nudge, t0);
+        osc.frequency.exponentialRampToValueAtTime(fEnd * nudge, t0 + 0.028);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(2200 * nudge, t0);
+        filter.Q.value = 1.6;
+
+        gain.gain.setValueAtTime(0, t0);
+        gain.gain.linearRampToValueAtTime(vol, t0 + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.032);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGainNode);
+
+        osc.start(t0);
+        osc.stop(t0 + 0.04);
+
+        // Crisp metallic shimmer ping
+        playTone(overtoneFreq * nudge, 'sine', 0.024, vol * 0.45, delaySec);
+      };
+
+      // "Click" followed 55ms later by "clack"
+      triggerTick(0, 2150, 1450, 3600, 0.14);
+      triggerTick(0.055, 1780, 1180, 3050, 0.16);
+    } catch (e) {}
+  }
+
+  function playLightClick(isOn) {
+    const freqs = isOn ? [520, 740] : [480, 320];
+    playTone(freqs, 'triangle', 0.085, 0.15, 0);
   }
 
   function playCountStep(stepIndex) {
@@ -22778,47 +22514,48 @@ window.ToddlerLearningHub = {
   }
 
   function playCountComplete() {
-    // Joyful rising C-major chime arpeggio when child finishes tapping all blades
     const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
     notes.forEach((freq, i) => {
       playMarimbaNote(freq, 0.28 + (i === notes.length - 1 ? 0.16 : 0), 0.2, i * 0.075);
     });
   }
 
-  function playBladeAdd(count) {
-    const idx = Math.max(1, Math.min(10, Math.floor(Number(count) || 1))) - 1;
-    const baseFreq = COUNT_SCALE_HZ[idx];
-    playTone([baseFreq, baseFreq * 1.25], 'sine', 0.18, 0.2);
-  }
-
-  function playBladeRemove(count) {
-    const startFreq = 360 + Math.min(10, Math.max(0, Number(count) || 0)) * 12;
-    playTone([startFreq, 280], 'triangle', 0.15, 0.15);
-  }
-
   function playStickerPop() {
-    playTone([523.25, 659.25, 1046.50], 'triangle', 0.22, 0.18);
-  }
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const settings = getSettings();
+      if (settings.sfxEnabled === false) return;
 
-  function playColorSplash() {
-    playTone([349.23, 440.00, 523.25, 698.46], 'sine', 0.24, 0.18);
-  }
+      ensureMasterGain(ctx);
+      syncMasterGain();
 
-  function playSpeedClick(level) {
-    const lvl = Math.max(0, Math.floor(Number(level) || 0));
-    const base = 360 + lvl * 130;
-    playTone([base, base * 1.25], 'triangle', 0.08, 0.14);
+      const start = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(360, start);
+      osc.frequency.exponentialRampToValueAtTime(760, start + 0.09);
+
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.18, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.11);
+
+      osc.connect(gain);
+      gain.connect(masterGainNode);
+
+      osc.start(start);
+      osc.stop(start + 0.12);
+
+      // Sparkle chime
+      playTone(1046.50, 'sine', 0.16, 0.11, 0.04);
+      playTone(1318.51, 'triangle', 0.18, 0.08, 0.08);
+    } catch (e) {}
   }
 
   function playBladeTick() {
-    playTone([784, 587], 'sine', 0.035, 0.05);
-  }
-
-  function playOrderWin() {
-    const chord = [523.25, 659.25, 783.99, 1046.50];
-    chord.forEach((freq, i) => {
-      playMarimbaNote(freq, 0.34, 0.22, i * 0.085);
-    });
+    playTone([760, 540], 'sine', 0.03, 0.045, 0);
   }
 
   function speak(text, onEnd) {
@@ -22839,15 +22576,14 @@ window.ToddlerLearningHub = {
     setSpeechDucking,
     updateHum,
     stopHum,
-    playBladeAdd,
+    playBladeSnap,
     playBladeRemove,
+    playChainPull,
+    playLightClick,
     playCountStep,
     playCountComplete,
     playStickerPop,
-    playColorSplash,
-    playSpeedClick,
     playBladeTick,
-    playOrderWin,
     speak
   };
 
@@ -22864,6 +22600,19 @@ window.ToddlerLearningHub = {
     text: '#ffffff'
   };
 
+  var DEFAULT_COLORS = {
+    red:    { id: 'red',    hex: '#ef4444', light: '#fca5a5', dark: '#b91c1c', stroke: '#991b1b', text: '#ffffff' },
+    orange: { id: 'orange', hex: '#f97316', light: '#fdba74', dark: '#c2410c', stroke: '#9a3412', text: '#ffffff' },
+    yellow: { id: 'yellow', hex: '#eab308', light: '#fde047', dark: '#a16207', stroke: '#854d0e', text: '#0f172a' },
+    green:  { id: 'green',  hex: '#22c55e', light: '#86efac', dark: '#15803d', stroke: '#166534', text: '#ffffff' },
+    blue:   { id: 'blue',   hex: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', stroke: '#1e40af', text: '#ffffff' },
+    purple: { id: 'purple', hex: '#a855f7', light: '#d8b4fe', dark: '#7e22ce', stroke: '#6b21a8', text: '#ffffff' },
+    pink:   { id: 'pink',   hex: '#ec4899', light: '#f472b6', dark: '#be185d', stroke: '#9d174d', text: '#ffffff' },
+    teal:   { id: 'teal',   hex: '#14b8a6', light: '#5eead4', dark: '#0f766e', stroke: '#115e59', text: '#ffffff' },
+    white:  { id: 'white',  hex: '#f8fafc', light: '#ffffff', dark: '#cbd5e1', stroke: '#94a3b8', text: '#0f172a' },
+    gold:   { id: 'gold',   hex: '#fbbf24', light: '#fef08a', dark: '#b45309', stroke: '#92400e', text: '#0f172a' }
+  };
+
   var SPARKLE_PALETTE = [
     '#fbbf24', '#f472b6', '#38bdf8', '#34d399', '#a78bfa', '#fb7185', '#facc15'
   ];
@@ -22875,24 +22624,26 @@ window.ToddlerLearningHub = {
     width: 640,
     height: 480,
     cx: 320,
-    cy: 215,
-    bladeRadius: 160,
-    hubRadius: 36,
+    cy: 240,
+    bladeRadius: 175,
+    hubRadius: 42,
     dpr: 1
   };
 
-  // Internal particle pools
-  var breezeRibbons = [];
-  var bubbles = [];
-  var windSparkles = [];
+  // Internal particle pools for calm breeze motes & burst sparkles
+  var swirlArcs = [];
+  var breezeMotes = [];
   var burstSparkles = [];
-  var ribbonTimer = 0;
-  var bubbleTimer = 0;
-  var windSparkleTimer = 0;
+  var swirlTimer = 0;
+  var moteTimer = 0;
   var lastRenderMs = 0;
 
   function clamp(val, min, max) {
     return val < min ? min : (val > max ? max : val);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
   }
 
   function normalizeAngle(a) {
@@ -22949,44 +22700,50 @@ window.ToddlerLearningHub = {
         };
       }
     }
-    if (typeof id === 'string' && id.charAt(0) === '#') {
-      return {
-        hex: id,
-        light: shadeHex(id, 0.42),
-        dark: shadeHex(id, -0.25),
-        stroke: shadeHex(id, -0.38),
-        text: '#ffffff'
-      };
+    if (typeof id === 'string') {
+      if (DEFAULT_COLORS[id]) return DEFAULT_COLORS[id];
+      if (id.charAt(0) === '#') {
+        return {
+          hex: id,
+          light: shadeHex(id, 0.42),
+          dark: shadeHex(id, -0.25),
+          stroke: shadeHex(id, -0.38),
+          text: '#ffffff'
+        };
+      }
     }
     return FALLBACK_COLOR;
   }
 
   function getBladeWidthFactor(bladeCount) {
-    if (bladeCount <= 4) return 1.12;
-    if (bladeCount <= 5) return 1.08;
-    if (bladeCount <= 6) return 1.0;
-    return 0.85;
+    var count = Math.max(1, bladeCount || 1);
+    if (count <= 4) return 1.12;
+    if (count <= 6) return 1.0;
+    return 0.84;
+  }
+
+  function getDpr() {
+    var raw = (typeof window !== 'undefined' && typeof window.devicePixelRatio === 'number')
+      ? window.devicePixelRatio
+      : 1;
+    return clamp(raw || 1, 1, 2);
   }
 
   function computeMetrics() {
     if (!canvas) return metrics;
     var w = Math.max(240, canvas.clientWidth || canvas.width || 640);
     var h = Math.max(220, canvas.clientHeight || canvas.height || 480);
-    var dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+    var dpr = getDpr();
 
-    // Slim top HUD pill (~62px) and compact bottom 3-button speed pill (~56px)
-    var topPad = h < 360 ? Math.max(40, h * 0.14) : 64;
-    var bottomPad = h < 360 ? Math.max(40, h * 0.14) : 58;
-    var availH = Math.max(120, h - topPad - bottomPad);
-    var availW = Math.max(140, w - 24);
+    var topPad = h < 360 ? Math.max(54, h * 0.16) : 74;
+    var bottomPad = h < 360 ? Math.max(18, h * 0.06) : 26;
+    var availH = Math.max(130, h - topPad - bottomPad);
+    var availW = Math.max(150, w - 32);
 
-    // Generous, prominent framing:
-    // ~1.04 * R above cy (blades + cage/shroud) + ~1.36 * R below cy (baseY = 1.14 * R + base skirt)
-    var bladeRadius = Math.max(54, Math.min(availW / 2.24, availH / 2.44, 218));
-    var hubRadius = Math.max(18, bladeRadius * 0.225);
+    var bladeRadius = Math.max(56, Math.min(availW / 2.26, availH / 2.18, 224));
+    var hubRadius = Math.max(20, bladeRadius * 0.24);
     var cx = w * 0.5;
-    var totalSpan = 2.40 * bladeRadius;
-    var cy = topPad + Math.max(0, (availH - totalSpan) * 0.5) + bladeRadius * 1.04;
+    var cy = topPad + availH * 0.5;
 
     metrics = {
       width: w,
@@ -23010,16 +22767,14 @@ window.ToddlerLearningHub = {
 
   function resize() {
     if (!canvas) return metrics;
-    var w = canvas.clientWidth || 0;
-    var h = canvas.clientHeight || 0;
-    var dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+    var w = canvas.clientWidth || canvas.width || 640;
+    var h = canvas.clientHeight || canvas.height || 480;
+    var dpr = getDpr();
     if (w > 0 && h > 0) {
       var targetW = Math.round(w * dpr);
       var targetH = Math.round(h * dpr);
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
-      }
+      if (canvas.width !== targetW) canvas.width = targetW;
+      if (canvas.height !== targetH) canvas.height = targetH;
     }
     return computeMetrics();
   }
@@ -23036,1389 +22791,724 @@ window.ToddlerLearningHub = {
     };
   }
 
-  // Exact layout geometry shared between renderFrame and hitTest
-  function getStyleGeometry(state, m) {
-    var s = state || {};
-    var style = s.fanStyle || 'desk';
-    var R = m.bladeRadius;
-    var hr = m.hubRadius;
-    var oscSin = s.oscillateOn ? Math.sin(s.oscPhase || 0) : 0;
-    var headCx = m.cx + oscSin * 12;
-    var headCy = m.cy;
-    var headScaleX = 1 - 0.10 * Math.abs(oscSin);
+  // Compute actual world angle for attached blade i
+  function getBladeWorldAngle(state, index, bladeCount) {
+    var baseAngle = state.angle || 0;
+    var relAngles = Array.isArray(state.bladeAngles) ? state.bladeAngles : null;
+    var rel = (relAngles && typeof relAngles[index] === 'number')
+      ? relAngles[index]
+      : (index * Math.PI * 2) / Math.max(1, bladeCount);
+    return baseAngle + rel;
+  }
 
-    var speedBtns = [];
-    var bodyRects = [];
-    var pullChain = null;
-    var baseY = m.cy + R * 1.14;
-    var floorY = m.cy + R * 1.34;
+  // Compute empty dotted blade slots for guided mode or empty build mode
+  function getEmptySlots(state) {
+    var slots = [];
+    var bladeCount = Math.max(0, state.bladeCount || 0);
+    var baseAngle = state.angle || 0;
 
-    if (style === 'desk') {
-      // Base sits completely below downward blade sweep (even at 1.12x highlight)
-      baseY = m.cy + R * 1.14;
-      floorY = baseY + R * 0.22;
-      var baseRx = R * 0.72;
-      var baseRy = R * 0.185;
-      bodyRects.push({
-        type: 'ellipse',
-        cx: m.cx,
-        cy: baseY,
-        rx: baseRx * 1.05,
-        ry: baseRy * 1.18
-      });
-      bodyRects.push({
-        type: 'rect',
-        x: m.cx - hr * 0.68,
-        y: headCy,
-        w: hr * 1.36,
-        h: baseY - headCy
-      });
-
-      // 3 chunky, oversized, toddler-friendly physical speed buttons (0 Stop, 1 Slow, 2 Fast)
-      var btnSpacing = Math.min(R * 0.36, Math.max(36, baseRx * 0.48));
-      var btnY = baseY + baseRy * 0.16;
-      var btnR = clamp(R * 0.115, 14, 22);
-      for (var i = 0; i < 3; i++) {
-        var bx = m.cx + (i - 1) * btnSpacing;
-        speedBtns.push({
-          speedLevel: i,
-          cx: bx,
-          cy: btnY,
-          r: btnR,
-          hitR: Math.max(24, btnR * 1.45)
+    if (state.mode === 'guided' && state.targetBladeCount > 0) {
+      var target = Math.max(bladeCount, Math.floor(state.targetBladeCount));
+      for (var s = bladeCount; s < target; s++) {
+        slots.push({
+          slotIndex: s,
+          numeral: String(s + 1),
+          angle: baseAngle + (s * Math.PI * 2) / target,
+          widthFactor: getBladeWidthFactor(target)
         });
       }
-    } else if (style === 'pedestal') {
-      var podY = m.cy + R * 0.86;
-      var footY = m.cy + R * 1.28;
-      baseY = podY;
-      floorY = footY + R * 0.09;
-      bodyRects.push({
-        type: 'rect',
-        x: m.cx - hr * 0.55,
-        y: headCy,
-        w: hr * 1.10,
-        h: footY - headCy
-      });
-      bodyRects.push({
-        type: 'ellipse',
-        cx: m.cx,
-        cy: footY,
-        rx: R * 0.58,
-        ry: R * 0.11
-      });
-
-      // Chunky 3-button control pod along the pedestal pole
-      var podW = clamp(R * 0.33, 38, 54);
-      var podH = clamp(R * 0.54, 78, 112);
-      bodyRects.push({
-        type: 'rect',
-        x: m.cx - podW * 0.65,
-        y: podY - podH * 0.55,
-        w: podW * 1.3,
-        h: podH * 1.1
-      });
-      var pBtnR = clamp(podH * 0.125, 12, 17);
-      var pStep = (podH * 0.64) / 2;
-      for (var j = 0; j < 3; j++) {
-        var pby = podY - podH * 0.32 + j * pStep;
-        speedBtns.push({
-          speedLevel: j,
-          cx: m.cx,
-          cy: pby,
-          r: pBtnR,
-          hitR: Math.max(22, pBtnR * 1.6)
-        });
-      }
-    } else if (style === 'ceiling') {
-      var ceilingTopY = 14;
-      var canopyY = ceilingTopY + 8;
-      var rodBottom = headCy - hr * 0.85;
-      baseY = (canopyY + rodBottom) * 0.5;
-      floorY = m.height - 36;
-      bodyRects.push({
-        type: 'rect',
-        x: m.cx - R * 0.32,
-        y: 0,
-        w: R * 0.64,
-        h: canopyY + 28
-      });
-      bodyRects.push({
-        type: 'rect',
-        x: headCx - hr * 0.52,
-        y: canopyY,
-        w: hr * 1.04,
-        h: Math.max(20, headCy - canopyY)
-      });
-
-      var stretch = clamp(s.pullChainStretch || 0, 0, 1.5);
-      var chainX = headCx + hr * 1.15 * headScaleX;
-      var chainTopY = headCy + hr * 0.35;
-      var chainBottomY = headCy + R * 0.74 + stretch * 22;
-      var fobR = clamp(R * 0.105, 12, 19);
-      pullChain = {
-        x: chainX,
-        topY: chainTopY,
-        bottomY: chainBottomY,
-        fobR: fobR,
-        hitPad: Math.max(28, fobR * 2.1)
-      };
-    } else if (style === 'pinwheel') {
-      baseY = m.cy + R * 0.88;
-      floorY = m.cy + R * 1.28;
-      bodyRects.push({
-        type: 'rect',
-        x: m.cx - clamp(R * 0.13, 13, 22),
-        y: headCy,
-        w: clamp(R * 0.26, 26, 44),
-        h: floorY - headCy
-      });
-      bodyRects.push({
-        type: 'ellipse',
-        cx: m.cx,
-        cy: floorY - R * 0.04,
-        rx: R * 0.38,
-        ry: R * 0.095
-      });
-    } else if (style === 'rocket') {
-      baseY = m.cy + R * 1.06;
-      floorY = m.cy + R * 1.32;
-      bodyRects.push({
-        type: 'ring',
-        cx: headCx,
-        cy: headCy,
-        scaleX: headScaleX,
-        innerR: R * 0.88,
-        outerR: R * 1.14
-      });
-      bodyRects.push({
-        type: 'ellipse',
-        cx: m.cx,
-        cy: baseY + R * 0.14,
-        rx: R * 0.58,
-        ry: R * 0.12
-      });
-      bodyRects.push({
-        type: 'rect',
-        x: m.cx - R * 0.34,
-        y: headCy + R * 0.58,
-        w: R * 0.68,
-        h: R * 0.58
+    } else if ((state.mode === 'build' || !state.mode) && bladeCount === 0) {
+      slots.push({
+        slotIndex: 0,
+        numeral: '1',
+        isFirstPrompt: true,
+        angle: -Math.PI / 2,
+        widthFactor: getBladeWidthFactor(1)
       });
     }
+    return slots;
+  }
+
+  // Pull-chain geometry helper (used by both drawPullChain and hitTest)
+  function getPullChainGeometry(state, m, nowMs) {
+    var stretch = clamp(typeof state.pullChainStretch === 'number' ? state.pullChainStretch : 0, 0, 1.5);
+    var speedAbs = Math.abs(state.angularVelocity || 0);
+    var timeSec = (nowMs || 0) * 0.001;
+
+    var anchorAngle = Math.PI * 0.30; // ~54 deg lower-right of motor housing
+    var anchorR = m.hubRadius * 0.98;
+    var anchorX = m.cx + Math.cos(anchorAngle) * anchorR;
+    var anchorY = m.cy + Math.sin(anchorAngle) * anchorR;
+
+    var baseDropY = m.cy + m.bladeRadius * 0.78;
+    var stretchPx = stretch * m.bladeRadius * 0.14;
+    var fobY = Math.max(anchorY + m.hubRadius * 0.95, baseDropY + stretchPx);
+
+    // Gentle sway when spinning + soft pendulum motion
+    var swayAmp = clamp(speedAbs * 0.85, 0, 9);
+    var swayX = Math.sin(timeSec * 3.4) * swayAmp + Math.sin(timeSec * 1.3) * 1.6;
+    var fobX = anchorX + m.hubRadius * 0.14 + swayX;
+
+    var fobR = clamp(m.bladeRadius * 0.075, 11, 17);
+    var hitPad = Math.max(28, fobR * 1.85);
 
     return {
-      style: style,
-      headCx: headCx,
-      headCy: headCy,
-      headScaleX: headScaleX,
-      oscSin: oscSin,
-      baseY: baseY,
-      floorY: floorY,
-      speedBtns: speedBtns,
-      pullChain: pullChain,
-      bodyRects: bodyRects
+      anchorX: anchorX,
+      anchorY: anchorY,
+      fobX: fobX,
+      fobY: fobY,
+      fobR: fobR,
+      hitPad: hitPad,
+      stretch: stretch
     };
   }
 
-  function roundRectPath(c, x, y, w, h, r) {
-    var rad = Math.min(r, w * 0.5, h * 0.5);
+  // Path helper for authentic tapered paddle ceiling-fan blade (pointing along +X)
+  function traceCeilingBladePath(c, innerR, outerR, bladeRadius, widthFactor) {
+    var wf = widthFactor || 1.0;
+    var neckY = bladeRadius * 0.105 * wf;
+    var midY = bladeRadius * 0.195 * wf;
+    var tipBackX = outerR - bladeRadius * 0.13 * wf;
+    var tipY = bladeRadius * 0.165 * wf;
+
     c.beginPath();
-    c.moveTo(x + rad, y);
-    c.lineTo(x + w - rad, y);
-    c.quadraticCurveTo(x + w, y, x + w, y + rad);
-    c.lineTo(x + w, y + h - rad);
-    c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
-    c.lineTo(x + rad, y + h);
-    c.quadraticCurveTo(x, y + h, x, y + h - rad);
-    c.lineTo(x, y + rad);
-    c.quadraticCurveTo(x, y, x + rad, y);
+    c.moveTo(innerR, -neckY);
+    c.bezierCurveTo(
+      lerp(innerR, tipBackX, 0.36), -neckY * 1.06,
+      lerp(innerR, tipBackX, 0.72), -midY * 1.06,
+      tipBackX, -tipY
+    );
+    c.bezierCurveTo(
+      outerR + bladeRadius * 0.015, -tipY * 0.65,
+      outerR + bladeRadius * 0.015, tipY * 0.65,
+      tipBackX, tipY
+    );
+    c.bezierCurveTo(
+      lerp(innerR, tipBackX, 0.72), midY * 1.06,
+      lerp(innerR, tipBackX, 0.36), neckY * 1.06,
+      innerR, neckY
+    );
     c.closePath();
   }
 
-  function drawStarPath(c, cx, cy, outerR, innerR, points, rotOffset) {
-    var pts = points || 5;
+  function drawStarPath(c, cx, cy, outerR, innerR, points, rot) {
+    var pts = points || 4;
+    var angle = rot || 0;
     var step = Math.PI / pts;
-    var a = rotOffset || -Math.PI * 0.5;
     c.beginPath();
     for (var i = 0; i < pts * 2; i++) {
       var r = (i % 2 === 0) ? outerR : innerR;
-      var px = cx + Math.cos(a + i * step) * r;
-      var py = cy + Math.sin(a + i * step) * r;
-      if (i === 0) c.moveTo(px, py);
-      else c.lineTo(px, py);
+      var x = cx + Math.cos(angle) * r;
+      var y = cy + Math.sin(angle) * r;
+      if (i === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+      angle += step;
     }
     c.closePath();
   }
 
-  // 1. Calm Storybook Workshop Backdrop
-  function drawBackdrop(c, state, m, geo, nowMs) {
+  // 1. Cozy Bedroom Ceiling Backdrop + Plaster Ceiling Medallion + Warm Lamp Glow
+  function drawCeilingBackdrop(c, state, m, nowMs) {
     var w = m.width;
     var h = m.height;
-    var skyGrad = c.createLinearGradient(0, 0, 0, h);
-    skyGrad.addColorStop(0, '#e0f4ff');
-    skyGrad.addColorStop(0.55, '#effdf9');
-    skyGrad.addColorStop(1, '#fefbe8');
-    c.fillStyle = skyGrad;
+    var maxR = Math.hypot(w * 0.5, h * 0.5) * 1.15;
+
+    var bgGrad = c.createRadialGradient(m.cx, m.cy, m.hubRadius * 0.4, m.cx, m.cy, maxR);
+    bgGrad.addColorStop(0, '#fffdf8');
+    bgGrad.addColorStop(0.55, '#faf6ec');
+    bgGrad.addColorStop(1, '#f4efe2');
+    c.fillStyle = bgGrad;
     c.fillRect(0, 0, w, h);
 
-    // Warm sunlit glow & soft sunbeams
+    // Subtle sunlit plaster ceiling medallion behind the fan hub
+    var medOuterR = m.hubRadius * 2.25;
+    var medMidR = m.hubRadius * 1.75;
+    var medInnerR = m.hubRadius * 1.32;
+    var petalCount = 16;
+
     c.save();
-    var sunX = w * 0.16;
-    var sunY = h * 0.14;
-    var sunGlow = c.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(w, h) * 0.55);
-    sunGlow.addColorStop(0, 'rgba(254, 249, 195, 0.72)');
-    sunGlow.addColorStop(0.45, 'rgba(254, 249, 195, 0.18)');
-    sunGlow.addColorStop(1, 'rgba(254, 249, 195, 0)');
-    c.fillStyle = sunGlow;
-    c.fillRect(0, 0, w, h);
+    c.translate(m.cx, m.cy);
 
-    c.fillStyle = 'rgba(255, 255, 255, 0.20)';
-    for (var b = 0; b < 3; b++) {
+    // Outer recessed medallion shadow & cream plaster face
+    var medGrad = c.createRadialGradient(0, -medOuterR * 0.15, medInnerR * 0.2, 0, 0, medOuterR);
+    medGrad.addColorStop(0, '#fffef9');
+    medGrad.addColorStop(0.7, '#f8f2e4');
+    medGrad.addColorStop(1, '#efe7d4');
+    c.fillStyle = medGrad;
+    c.beginPath();
+    c.arc(0, 0, medOuterR, 0, Math.PI * 2);
+    c.fill();
+
+    // Subtle embossed scalloped petals
+    for (var p = 0; p < petalCount; p++) {
+      var pa = (p * Math.PI * 2) / petalCount;
+      c.save();
+      c.rotate(pa);
       c.beginPath();
-      var bx = w * (0.08 + b * 0.22);
-      c.moveTo(bx, 0);
-      c.lineTo(bx + w * 0.09, 0);
-      c.lineTo(bx + w * 0.34, h);
-      c.lineTo(bx + w * 0.18, h);
-      c.closePath();
-      c.fill();
+      c.moveTo(medInnerR * 0.85, -medOuterR * 0.08);
+      c.quadraticCurveTo(medMidR * 1.04, 0, medInnerR * 0.85, medOuterR * 0.08);
+      c.strokeStyle = 'rgba(204, 190, 165, 0.34)';
+      c.lineWidth = 1.6;
+      c.stroke();
+      c.restore();
     }
 
-    // Slow, calm drifting clouds
-    var cloudSeeds = [
-      { yFrac: 0.20, scale: 1.0, speed: 0.0038, offset: 0.12 },
-      { yFrac: 0.33, scale: 0.76, speed: 0.0026, offset: 0.68 },
-      { yFrac: 0.16, scale: 0.64, speed: 0.0032, offset: 0.44 }
+    // Concentric plaster rings
+    var rings = [
+      { r: medOuterR, lw: 3, stroke: 'rgba(206, 193, 168, 0.42)' },
+      { r: medOuterR - 3, lw: 1.5, stroke: 'rgba(255, 255, 255, 0.85)' },
+      { r: medMidR, lw: 2, stroke: 'rgba(206, 193, 168, 0.34)' },
+      { r: medInnerR, lw: 2, stroke: 'rgba(206, 193, 168, 0.32)' }
     ];
-    for (var k = 0; k < cloudSeeds.length; k++) {
-      var cs = cloudSeeds[k];
-      var span = w + 220;
-      var cxCloud = ((cs.offset * span + (nowMs || 0) * cs.speed) % span) - 110;
-      var cyCloud = h * cs.yFrac;
-      var sc = cs.scale * clamp(w / 700, 0.65, 1.15);
-      c.fillStyle = 'rgba(255, 255, 255, 0.68)';
+    for (var rg = 0; rg < rings.length; rg++) {
+      c.strokeStyle = rings[rg].stroke;
+      c.lineWidth = rings[rg].lw;
       c.beginPath();
-      c.arc(cxCloud, cyCloud, 24 * sc, 0, Math.PI * 2);
-      c.arc(cxCloud + 22 * sc, cyCloud - 8 * sc, 28 * sc, 0, Math.PI * 2);
-      c.arc(cxCloud + 46 * sc, cyCloud + 1 * sc, 22 * sc, 0, Math.PI * 2);
-      c.arc(cxCloud + 24 * sc, cyCloud + 8 * sc, 22 * sc, 0, Math.PI * 2);
-      c.fill();
+      c.arc(0, 0, rings[rg].r, 0, Math.PI * 2);
+      c.stroke();
     }
+
     c.restore();
 
-    if (geo.style === 'ceiling') {
-      c.save();
-      var beamH = 18;
-      var beamGrad = c.createLinearGradient(0, 0, 0, beamH);
-      beamGrad.addColorStop(0, '#f5d0a9');
-      beamGrad.addColorStop(0.75, '#fde68a');
-      beamGrad.addColorStop(1, '#d97706');
-      c.fillStyle = beamGrad;
-      c.fillRect(0, 0, w, beamH);
-      c.fillStyle = 'rgba(180, 83, 9, 0.14)';
-      c.fillRect(0, beamH, w, 5);
-      c.restore();
-    } else {
-      c.save();
-      var tableTop = clamp(geo.floorY - m.bladeRadius * 0.06, h * 0.56, h - 68);
-      var tableGrad = c.createLinearGradient(0, tableTop, 0, h);
-      tableGrad.addColorStop(0, '#fef3c7');
-      tableGrad.addColorStop(0.24, '#fde68a');
-      tableGrad.addColorStop(1, '#f3d19c');
-      c.fillStyle = tableGrad;
-      c.fillRect(0, tableTop, w, h - tableTop);
-
-      c.fillStyle = 'rgba(255, 255, 255, 0.65)';
-      c.fillRect(0, tableTop, w, 3);
-      c.strokeStyle = 'rgba(217, 119, 6, 0.20)';
-      c.lineWidth = 1.5;
-      c.beginPath();
-      c.moveTo(0, tableTop);
-      c.lineTo(w, tableTop);
-      c.stroke();
-
-      // Contact shadow directly beneath the fan
-      var shadowRx = geo.style === 'pinwheel' ? m.bladeRadius * 0.40 : m.bladeRadius * 0.68;
-      var shadowRy = m.bladeRadius * 0.095;
-      var shadowGrad = c.createRadialGradient(m.cx, geo.floorY, 2, m.cx, geo.floorY, shadowRx);
-      shadowGrad.addColorStop(0, 'rgba(146, 64, 14, 0.20)');
-      shadowGrad.addColorStop(0.7, 'rgba(146, 64, 14, 0.07)');
-      shadowGrad.addColorStop(1, 'rgba(146, 64, 14, 0)');
-      c.fillStyle = shadowGrad;
-      c.beginPath();
-      c.ellipse(m.cx, geo.floorY, shadowRx, shadowRy, 0, 0, Math.PI * 2);
-      c.fill();
-      c.restore();
+    // Cozy warm golden ceiling lamp glow when state.lightOn is true
+    if (state.lightOn) {
+      var glowPulse = 1 + 0.025 * Math.sin((nowMs || 0) * 0.003);
+      var glowR = Math.max(m.bladeRadius * 1.85, maxR * 0.72) * glowPulse;
+      var lampGrad = c.createRadialGradient(m.cx, m.cy, m.hubRadius * 0.35, m.cx, m.cy, glowR);
+      lampGrad.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+      lampGrad.addColorStop(0.32, 'rgba(253, 224, 71, 0.24)');
+      lampGrad.addColorStop(0.68, 'rgba(253, 230, 138, 0.09)');
+      lampGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      c.fillStyle = lampGrad;
+      c.fillRect(0, 0, w, h);
     }
   }
 
-  // 2. Calm, Joyful Wind Ribbons & Iridescent Soap Bubbles
-  function updateAndDrawWind(c, state, m, geo, dt, nowMs) {
+  // 2. Gentle Swirling Ceiling Breeze Effects
+  function updateAndDrawCeilingBreeze(c, state, m, dt, nowMs) {
     var speedAbs = Math.abs(state.angularVelocity || 0);
-    var windActive = state.windEffects !== false && speedAbs > 0.5;
-    var rpmNorm = typeof state.rpmNorm === 'number'
-      ? clamp(state.rpmNorm, 0, 1)
-      : clamp(speedAbs / 12, 0, 1);
-    var bladeCount = Math.max(1, state.bladeCount || 3);
-    var bladeFactor = clamp(bladeCount / 4, 0.5, 1.4);
-    var R = m.bladeRadius;
+    var active = state.windEffects !== false && speedAbs > 0.6;
+    var sign = (state.angularVelocity || 1) >= 0 ? 1 : -1;
 
-    if (windActive) {
-      // Gentle translucent breeze ribbons
-      ribbonTimer += dt * (2.0 + rpmNorm * 6.5 * bladeFactor);
-      while (ribbonTimer >= 1 && breezeRibbons.length < 14) {
-        ribbonTimer -= 1;
-        breezeRibbons.push({
-          x: geo.headCx + (Math.random() - 0.35) * R * 0.65,
-          y: geo.headCy + (Math.random() - 0.5) * R * 1.4,
-          vx: (85 + rpmNorm * 210) * (0.85 + Math.random() * 0.3),
-          len: R * (0.40 + rpmNorm * 0.52 + Math.random() * 0.22),
-          amp: 6 + Math.random() * 9,
-          freq: 3.5 + Math.random() * 3.5,
-          phase: Math.random() * Math.PI * 2,
+    if (active) {
+      var rate = clamp((speedAbs - 0.6) / 10, 0.15, 1.0);
+      swirlTimer += dt * (1.8 + rate * 2.5);
+      moteTimer += dt * (3.5 + rate * 5.0);
+
+      if (swirlTimer >= 1 && swirlArcs.length < 8) {
+        swirlTimer = 0;
+        swirlArcs.push({
+          angle: Math.random() * Math.PI * 2,
+          radius: m.bladeRadius * (0.88 + Math.random() * 0.32),
+          span: 0.42 + Math.random() * 0.48,
+          vAng: sign * (1.2 + rate * 2.6),
           life: 0,
-          maxLife: 0.85 + Math.random() * 0.55,
-          tint: Math.random() < 0.45 ? 'cyan' : 'white',
-          width: 2.2 + Math.random() * 2.4
+          maxLife: 1.4 + Math.random() * 0.9,
+          width: 2 + Math.random() * 1.8
         });
       }
 
-      // Shimmering iridescent soap bubbles
-      if (rpmNorm > 0.08) {
-        bubbleTimer += dt * (1.2 + rpmNorm * 4.2 * bladeFactor);
-        while (bubbleTimer >= 1 && bubbles.length < 16) {
-          bubbleTimer -= 1;
-          bubbles.push({
-            x: geo.headCx + (Math.random() - 0.25) * R * 0.65,
-            y: geo.headCy + (Math.random() - 0.5) * R * 1.3,
-            vx: 50 + rpmNorm * 130 + Math.random() * 35,
-            vy: -12 - Math.random() * 22,
-            r: 7 + Math.random() * 12,
-            wobblePhase: Math.random() * Math.PI * 2,
-            wobbleFreq: 2.2 + Math.random() * 1.8,
-            hueShift: Math.random() * 360,
-            life: 0,
-            maxLife: 1.7 + Math.random() * 1.3
-          });
-        }
+      if (moteTimer >= 1 && breezeMotes.length < 18) {
+        moteTimer = 0;
+        breezeMotes.push({
+          angle: Math.random() * Math.PI * 2,
+          radius: m.bladeRadius * (0.72 + Math.random() * 0.52),
+          vRad: 8 + Math.random() * 14,
+          vAng: sign * (1.4 + rate * 2.8),
+          size: 2.5 + Math.random() * 3.5,
+          isStar: Math.random() < 0.45,
+          color: Math.random() < 0.5 ? '#fde68a' : '#bae6fd',
+          life: 0,
+          maxLife: 1.1 + Math.random() * 0.8
+        });
       }
-
-      // Soft wind sparkles at fast speed 2
-      if (state.speedLevel >= 2 || rpmNorm > 0.65) {
-        windSparkleTimer += dt * (5 + rpmNorm * 10);
-        while (windSparkleTimer >= 1 && windSparkles.length < 18) {
-          windSparkleTimer -= 1;
-          windSparkles.push({
-            x: geo.headCx + (Math.random() - 0.2) * R * 0.7,
-            y: geo.headCy + (Math.random() - 0.5) * R * 1.4,
-            vx: 130 + Math.random() * 170,
-            vy: (Math.random() - 0.5) * 38,
-            size: 3.5 + Math.random() * 4.2,
-            rot: Math.random() * Math.PI,
-            color: SPARKLE_PALETTE[Math.floor(Math.random() * SPARKLE_PALETTE.length)],
-            life: 0,
-            maxLife: 0.6 + Math.random() * 0.45
-          });
-        }
-      }
-    } else {
-      ribbonTimer = 0;
-      bubbleTimer = 0;
-      windSparkleTimer = 0;
     }
 
-    // Update & Draw Breeze Ribbons
     c.save();
-    c.lineCap = 'round';
-    for (var i = breezeRibbons.length - 1; i >= 0; i--) {
-      var rb = breezeRibbons[i];
-      rb.life += dt;
-      if (rb.life >= rb.maxLife || rb.x - rb.len > m.width + 40) {
-        breezeRibbons.splice(i, 1);
+
+    for (var i = swirlArcs.length - 1; i >= 0; i--) {
+      var s = swirlArcs[i];
+      s.life += dt;
+      if (s.life >= s.maxLife) {
+        swirlArcs.splice(i, 1);
         continue;
       }
-      rb.x += rb.vx * dt;
-      var tNorm = rb.life / rb.maxLife;
-      var alpha = Math.sin(tNorm * Math.PI) * (0.34 + rpmNorm * 0.32) * clamp(bladeFactor, 0.75, 1.15);
-      if (!windActive) alpha *= 0.65;
-      if (alpha <= 0.01) continue;
+      s.angle += s.vAng * dt;
+      s.radius += 6 * dt;
+      var t = s.life / s.maxLife;
+      var alpha = Math.sin(t * Math.PI) * 0.36;
 
-      c.strokeStyle = rb.tint === 'cyan'
-        ? 'rgba(125, 211, 252, ' + alpha.toFixed(3) + ')'
-        : 'rgba(255, 255, 255, ' + (alpha * 1.15).toFixed(3) + ')';
-      c.lineWidth = rb.width;
-      c.beginPath();
-      var segs = 10;
-      for (var sIdx = 0; sIdx <= segs; sIdx++) {
-        var frac = sIdx / segs;
-        var px = rb.x - rb.len * (1 - frac);
-        var py = rb.y + Math.sin(rb.phase + frac * Math.PI * 2 + rb.life * rb.freq) * rb.amp;
-        if (sIdx === 0) c.moveTo(px, py);
-        else c.lineTo(px, py);
-      }
-      c.stroke();
-    }
-    c.restore();
-
-    // Update & Draw Shimmering Iridescent Soap Bubbles
-    c.save();
-    for (var j = bubbles.length - 1; j >= 0; j--) {
-      var bb = bubbles[j];
-      bb.life += dt;
-      if (bb.life >= bb.maxLife || bb.x - bb.r > m.width + 30) {
-        bubbles.splice(j, 1);
-        continue;
-      }
-      bb.x += bb.vx * dt;
-      bb.y += bb.vy * dt + Math.sin(bb.wobblePhase + bb.life * bb.wobbleFreq) * 16 * dt;
-      var bNorm = bb.life / bb.maxLife;
-      var bAlpha = Math.sin(bNorm * Math.PI) * 0.80;
-      if (bAlpha <= 0.02) continue;
-
-      c.globalAlpha = bAlpha;
-      var hue = (bb.hueShift + (nowMs || 0) * 0.06) % 360;
-      var grad = c.createRadialGradient(
-        bb.x - bb.r * 0.3, bb.y - bb.r * 0.3, bb.r * 0.1,
-        bb.x, bb.y, bb.r
-      );
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.48)');
-      grad.addColorStop(0.65, 'hsla(' + hue.toFixed(0) + ', 90%, 82%, 0.20)');
-      grad.addColorStop(1, 'hsla(' + ((hue + 80) % 360).toFixed(0) + ', 95%, 72%, 0.56)');
-
-      c.fillStyle = grad;
-      c.beginPath();
-      c.arc(bb.x, bb.y, bb.r, 0, Math.PI * 2);
-      c.fill();
-
-      c.strokeStyle = 'rgba(255, 255, 255, 0.78)';
-      c.lineWidth = 1.3;
-      c.stroke();
-
-      c.fillStyle = 'rgba(255, 255, 255, 0.88)';
-      c.beginPath();
-      c.ellipse(bb.x - bb.r * 0.34, bb.y - bb.r * 0.34, bb.r * 0.24, bb.r * 0.12, -Math.PI * 0.25, 0, Math.PI * 2);
-      c.fill();
-    }
-    c.restore();
-
-    // Update & Draw Wind Sparkles
-    c.save();
-    for (var k = windSparkles.length - 1; k >= 0; k--) {
-      var ws = windSparkles[k];
-      ws.life += dt;
-      if (ws.life >= ws.maxLife) {
-        windSparkles.splice(k, 1);
-        continue;
-      }
-      ws.x += ws.vx * dt;
-      ws.y += ws.vy * dt;
-      ws.rot += dt * 3.5;
-      var wNorm = ws.life / ws.maxLife;
-      c.globalAlpha = Math.sin(wNorm * Math.PI) * 0.82;
-      c.fillStyle = ws.color;
-      drawStarPath(c, ws.x, ws.y, ws.size, ws.size * 0.42, 4, ws.rot);
-      c.fill();
-    }
-    c.restore();
-  }
-
-  // Chunky, oversized, toddler-friendly physical speed button (0 Stop, 1 Slow, 2 Fast)
-  function drawSpeedButton(c, btn, activeSpeed, bodyCol) {
-    var isActive = activeSpeed === btn.speedLevel;
-    var r = btn.r;
-    c.save();
-
-    // Recessed bezel shadow
-    c.fillStyle = isActive ? '#0f172a' : 'rgba(15, 23, 42, 0.24)';
-    c.beginPath();
-    c.arc(btn.cx, btn.cy + 2, r + 2.5, 0, Math.PI * 2);
-    c.fill();
-
-    // Soft glowing halo for active speed
-    if (isActive) {
-      var glowColor = btn.speedLevel === 0 ? 'rgba(251, 146, 60, 0.58)' : 'rgba(74, 222, 128, 0.68)';
-      var halo = c.createRadialGradient(btn.cx, btn.cy, r * 0.5, btn.cx, btn.cy, r * 1.65);
-      halo.addColorStop(0, glowColor);
-      halo.addColorStop(1, 'rgba(74, 222, 128, 0)');
-      c.fillStyle = halo;
-      c.beginPath();
-      c.arc(btn.cx, btn.cy, r * 1.65, 0, Math.PI * 2);
-      c.fill();
-    }
-
-    // Tactile button cap
-    var btnGrad = c.createLinearGradient(btn.cx, btn.cy - r, btn.cx, btn.cy + r);
-    if (isActive) {
-      if (btn.speedLevel === 0) {
-        btnGrad.addColorStop(0, '#fed7aa');
-        btnGrad.addColorStop(1, '#fb923c');
-      } else {
-        btnGrad.addColorStop(0, '#fef08a');
-        btnGrad.addColorStop(0.5, '#86efac');
-        btnGrad.addColorStop(1, '#22c55e');
-      }
-    } else {
-      btnGrad.addColorStop(0, '#ffffff');
-      btnGrad.addColorStop(1, '#e2e8f0');
-    }
-
-    c.fillStyle = btnGrad;
-    c.beginPath();
-    c.arc(btn.cx, btn.cy, r, 0, Math.PI * 2);
-    c.fill();
-
-    c.strokeStyle = isActive
-      ? (btn.speedLevel === 0 ? '#c2410c' : '#15803d')
-      : bodyCol.stroke;
-    c.lineWidth = isActive ? 2.6 : 1.8;
-    c.stroke();
-
-    // Specular pill highlight
-    c.fillStyle = 'rgba(255, 255, 255, 0.68)';
-    c.beginPath();
-    c.ellipse(btn.cx, btn.cy - r * 0.44, r * 0.52, r * 0.20, 0, 0, Math.PI * 2);
-    c.fill();
-
-    // Crisp, oversized numeral label
-    c.fillStyle = isActive ? '#0f172a' : '#334155';
-    c.font = '800 ' + Math.round(r * 1.08) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.fillText(String(btn.speedLevel), btn.cx, btn.cy + 0.5);
-    c.restore();
-  }
-
-  // 3. Render Fan Body / Stand / Mount behind blades
-  function drawFanBody(c, state, m, geo, nowMs) {
-    var bodyCol = resolveColor(state.bodyColor || 'teal');
-    var R = m.bladeRadius;
-    var hr = m.hubRadius;
-    var style = geo.style;
-    var activeSpeed = typeof state.speedLevel === 'number' ? state.speedLevel : 0;
-    var speedAbs = Math.abs(state.angularVelocity || 0);
-    var rpmNorm = typeof state.rpmNorm === 'number' ? clamp(state.rpmNorm, 0, 1) : clamp(speedAbs / 12, 0, 1);
-
-    c.save();
-
-    if (style === 'desk') {
-      // Rear motor housing peeking behind hub
-      c.save();
-      c.translate(geo.headCx, geo.headCy);
-      c.scale(geo.headScaleX, 1);
-      var motGrad = c.createRadialGradient(-hr * 0.3, -hr * 0.3, 4, 0, 0, hr * 1.35);
-      motGrad.addColorStop(0, bodyCol.light);
-      motGrad.addColorStop(0.65, bodyCol.hex);
-      motGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = motGrad;
-      c.beginPath();
-      c.arc(0, 0, hr * 1.28, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.6;
-      c.stroke();
-      c.restore();
-
-      // Sturdy curved neck from base to oscillating head
-      var neckW = hr * 0.62;
-      var baseTopY = geo.baseY - R * 0.08;
-      c.beginPath();
-      c.moveTo(m.cx - neckW * 0.72, baseTopY);
-      c.quadraticCurveTo(m.cx - neckW * 0.4, (baseTopY + geo.headCy) * 0.52, geo.headCx - neckW * 0.48, geo.headCy);
-      c.lineTo(geo.headCx + neckW * 0.48, geo.headCy);
-      c.quadraticCurveTo(m.cx + neckW * 0.4, (baseTopY + geo.headCy) * 0.52, m.cx + neckW * 0.72, baseTopY);
-      c.closePath();
-
-      var neckGrad = c.createLinearGradient(m.cx - neckW, 0, m.cx + neckW, 0);
-      neckGrad.addColorStop(0, bodyCol.dark);
-      neckGrad.addColorStop(0.35, bodyCol.light);
-      neckGrad.addColorStop(0.7, bodyCol.hex);
-      neckGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = neckGrad;
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.6;
-      c.stroke();
-
-      // Lush rounded oval base completely below blade sweep
-      var baseRx = R * 0.72;
-      var baseRy = R * 0.185;
-      c.fillStyle = bodyCol.dark;
-      c.beginPath();
-      c.ellipse(m.cx, geo.baseY + R * 0.05, baseRx, baseRy, 0, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.6;
-      c.stroke();
-
-      var baseGrad = c.createLinearGradient(m.cx, geo.baseY - baseRy, m.cx, geo.baseY + baseRy);
-      baseGrad.addColorStop(0, bodyCol.light);
-      baseGrad.addColorStop(0.45, bodyCol.hex);
-      baseGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = baseGrad;
-      c.beginPath();
-      c.ellipse(m.cx, geo.baseY, baseRx, baseRy, 0, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.6;
-      c.stroke();
-
-      // Specular rim highlight on base
-      c.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-      c.lineWidth = 2.2;
-      c.beginPath();
-      c.ellipse(m.cx, geo.baseY - 2, baseRx * 0.85, baseRy * 0.65, 0, Math.PI * 1.1, Math.PI * 1.9);
-      c.stroke();
-
-      for (var i = 0; i < geo.speedBtns.length; i++) {
-        drawSpeedButton(c, geo.speedBtns[i], activeSpeed, bodyCol);
-      }
-    } else if (style === 'pedestal') {
-      var footY = m.cy + R * 1.28;
-      var podY = geo.baseY;
-
-      // Weighted floor base
-      var footRx = R * 0.58;
-      var footRy = R * 0.11;
-      c.fillStyle = bodyCol.dark;
-      c.beginPath();
-      c.ellipse(m.cx, footY + 4, footRx, footRy, 0, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.4;
-      c.stroke();
-
-      var footGrad = c.createLinearGradient(m.cx, footY - footRy, m.cx, footY + footRy);
-      footGrad.addColorStop(0, bodyCol.light);
-      footGrad.addColorStop(0.5, bodyCol.hex);
-      footGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = footGrad;
-      c.beginPath();
-      c.ellipse(m.cx, footY, footRx, footRy, 0, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.4;
-      c.stroke();
-
-      // Lower outer pole
-      var outerPoleW = clamp(hr * 0.55, 13, 24);
-      var outerGrad = c.createLinearGradient(m.cx - outerPoleW * 0.5, 0, m.cx + outerPoleW * 0.5, 0);
-      outerGrad.addColorStop(0, bodyCol.dark);
-      outerGrad.addColorStop(0.35, bodyCol.light);
-      outerGrad.addColorStop(0.7, bodyCol.hex);
-      outerGrad.addColorStop(1, bodyCol.dark);
-      roundRectPath(c, m.cx - outerPoleW * 0.5, podY, outerPoleW, footY - podY, 4);
-      c.fillStyle = outerGrad;
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2;
-      c.stroke();
-
-      // Upper telescoping chrome pole
-      var innerW = outerPoleW * 0.65;
-      c.beginPath();
-      c.moveTo(m.cx - innerW * 0.5, podY);
-      c.lineTo(geo.headCx - innerW * 0.45, geo.headCy);
-      c.lineTo(geo.headCx + innerW * 0.45, geo.headCy);
-      c.lineTo(m.cx + innerW * 0.5, podY);
-      c.closePath();
-      var chromeGrad = c.createLinearGradient(m.cx - innerW, 0, m.cx + innerW, 0);
-      chromeGrad.addColorStop(0, '#94a3b8');
-      chromeGrad.addColorStop(0.35, '#f8fafc');
-      chromeGrad.addColorStop(0.7, '#cbd5e1');
-      chromeGrad.addColorStop(1, '#64748b');
-      c.fillStyle = chromeGrad;
-      c.fill();
-      c.strokeStyle = '#475569';
-      c.lineWidth = 2;
-      c.stroke();
-
-      // Rear motor dome
-      c.save();
-      c.translate(geo.headCx, geo.headCy);
-      c.scale(geo.headScaleX, 1);
-      c.fillStyle = bodyCol.hex;
-      c.beginPath();
-      c.arc(0, 0, hr * 1.24, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.4;
-      c.stroke();
-      c.restore();
-
-      // Chunky 3-button control pod on pole
-      var podW = clamp(R * 0.33, 38, 54);
-      var podH = clamp(R * 0.54, 78, 112);
-      var podGrad = c.createLinearGradient(m.cx - podW * 0.5, podY - podH * 0.5, m.cx + podW * 0.5, podY + podH * 0.5);
-      podGrad.addColorStop(0, bodyCol.light);
-      podGrad.addColorStop(0.5, bodyCol.hex);
-      podGrad.addColorStop(1, bodyCol.dark);
-      roundRectPath(c, m.cx - podW * 0.5, podY - podH * 0.5, podW, podH, podW * 0.45);
-      c.fillStyle = podGrad;
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.4;
-      c.stroke();
-
-      for (var p = 0; p < geo.speedBtns.length; p++) {
-        drawSpeedButton(c, geo.speedBtns[p], activeSpeed, bodyCol);
-      }
-    } else if (style === 'ceiling') {
-      var ceilingY = 18;
-      var rodW = clamp(hr * 0.42, 10, 18);
-      var rodGrad = c.createLinearGradient(m.cx - rodW * 0.5, 0, m.cx + rodW * 0.5, 0);
-      rodGrad.addColorStop(0, '#94a3b8');
-      rodGrad.addColorStop(0.4, '#f8fafc');
-      rodGrad.addColorStop(1, '#64748b');
-      c.beginPath();
-      c.moveTo(m.cx - rodW * 0.5, ceilingY);
-      c.lineTo(geo.headCx - rodW * 0.5, geo.headCy);
-      c.lineTo(geo.headCx + rodW * 0.5, geo.headCy);
-      c.lineTo(m.cx + rodW * 0.5, ceilingY);
-      c.closePath();
-      c.fillStyle = rodGrad;
-      c.fill();
-      c.strokeStyle = '#475569';
-      c.lineWidth = 2;
-      c.stroke();
-
-      // Ceiling canopy dome
-      var canopyW = clamp(R * 0.48, 56, 92);
-      var canopyH = clamp(R * 0.16, 18, 30);
-      var canGrad = c.createLinearGradient(m.cx, ceilingY, m.cx, ceilingY + canopyH);
-      canGrad.addColorStop(0, bodyCol.light);
-      canGrad.addColorStop(0.6, bodyCol.hex);
-      canGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = canGrad;
-      c.beginPath();
-      c.moveTo(m.cx - canopyW * 0.5, ceilingY);
-      c.quadraticCurveTo(m.cx - canopyW * 0.45, ceilingY + canopyH, m.cx - rodW * 0.75, ceilingY + canopyH);
-      c.lineTo(m.cx + rodW * 0.75, ceilingY + canopyH);
-      c.quadraticCurveTo(m.cx + canopyW * 0.45, ceilingY + canopyH, m.cx + canopyW * 0.5, ceilingY);
-      c.closePath();
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.4;
-      c.stroke();
-
-      // Motor housing behind blades
-      c.save();
-      c.translate(geo.headCx, geo.headCy);
-      c.scale(geo.headScaleX, 1);
-      var housingGrad = c.createRadialGradient(-hr * 0.3, -hr * 0.3, 4, 0, 0, hr * 1.45);
-      housingGrad.addColorStop(0, bodyCol.light);
-      housingGrad.addColorStop(0.6, bodyCol.hex);
-      housingGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = housingGrad;
-      c.beginPath();
-      c.arc(0, 0, hr * 1.32, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.6;
-      c.stroke();
-      c.restore();
-
-      // Chunky beaded pull-chain with friendly acorn/star fob
-      if (geo.pullChain) {
-        var pc = geo.pullChain;
-        var swayX = Math.sin((nowMs || 0) * 0.003 + rpmNorm * 3) * (2 + rpmNorm * 5);
-        var chainLen = pc.bottomY - pc.topY;
-        var beadCount = Math.max(5, Math.floor(chainLen / 8.5));
-        for (var bIdx = 0; bIdx <= beadCount; bIdx++) {
-          var bf = bIdx / beadCount;
-          var bx = pc.x + swayX * bf;
-          var by = pc.topY + chainLen * bf;
-          c.fillStyle = '#d97706';
-          c.beginPath();
-          c.arc(bx, by, 3.4, 0, Math.PI * 2);
-          c.fill();
-          c.fillStyle = '#fef08a';
-          c.beginPath();
-          c.arc(bx - 0.8, by - 0.8, 1.4, 0, Math.PI * 2);
-          c.fill();
-        }
-
-        var fx = pc.x + swayX;
-        var fy = pc.bottomY + pc.fobR * 0.55;
-        var fobGrad = c.createRadialGradient(fx - 3, fy - 3, 2, fx, fy, pc.fobR);
-        fobGrad.addColorStop(0, '#fef08a');
-        fobGrad.addColorStop(0.55, '#f59e0b');
-        fobGrad.addColorStop(1, '#b45309');
-        c.fillStyle = fobGrad;
-        c.beginPath();
-        c.ellipse(fx, fy, pc.fobR * 0.82, pc.fobR, 0, 0, Math.PI * 2);
-        c.fill();
-        c.strokeStyle = '#92400e';
-        c.lineWidth = 2.2;
-        c.stroke();
-
-        c.fillStyle = bodyCol.hex;
-        c.beginPath();
-        c.ellipse(fx, fy - pc.fobR * 0.68, pc.fobR * 0.88, pc.fobR * 0.42, 0, Math.PI, Math.PI * 2);
-        c.closePath();
-        c.fill();
-        c.strokeStyle = bodyCol.stroke;
-        c.lineWidth = 2;
-        c.stroke();
-
-        c.fillStyle = '#fffbeb';
-        drawStarPath(c, fx, fy + pc.fobR * 0.14, pc.fobR * 0.44, pc.fobR * 0.20, 5);
-        c.fill();
-      }
-    } else if (style === 'pinwheel') {
-      var stickW = clamp(R * 0.12, 13, 22);
-      var stickTopY = geo.headCy;
-      var stickBotY = geo.floorY - R * 0.04;
-
-      c.save();
-      c.beginPath();
-      c.moveTo(geo.headCx - stickW * 0.5, stickTopY);
-      c.lineTo(m.cx - stickW * 0.5, stickBotY);
-      c.lineTo(m.cx + stickW * 0.5, stickBotY);
-      c.lineTo(geo.headCx + stickW * 0.5, stickTopY);
-      c.closePath();
-      c.clip();
-
-      var woodGrad = c.createLinearGradient(m.cx - stickW, 0, m.cx + stickW, 0);
-      woodGrad.addColorStop(0, '#f59e0b');
-      woodGrad.addColorStop(0.4, '#fef3c7');
-      woodGrad.addColorStop(1, '#d97706');
-      c.fillStyle = woodGrad;
-      c.fillRect(m.cx - stickW * 2, stickTopY, stickW * 4, stickBotY - stickTopY);
-
-      c.fillStyle = bodyCol.hex;
-      c.globalAlpha = 0.65;
-      for (var sy = stickTopY - 20; sy < stickBotY + 30; sy += 28) {
-        c.beginPath();
-        c.moveTo(m.cx - stickW * 1.5, sy);
-        c.lineTo(m.cx + stickW * 1.5, sy + 14);
-        c.lineTo(m.cx + stickW * 1.5, sy + 24);
-        c.lineTo(m.cx - stickW * 1.5, sy + 10);
-        c.closePath();
-        c.fill();
-      }
-      c.restore();
-
-      c.beginPath();
-      c.moveTo(geo.headCx - stickW * 0.5, stickTopY);
-      c.lineTo(m.cx - stickW * 0.5, stickBotY);
-      c.lineTo(m.cx + stickW * 0.5, stickBotY);
-      c.lineTo(geo.headCx + stickW * 0.5, stickTopY);
-      c.closePath();
-      c.strokeStyle = '#92400e';
-      c.lineWidth = 2.2;
-      c.stroke();
-
-      var holderGrad = c.createLinearGradient(m.cx, stickBotY - 12, m.cx, stickBotY + 12);
-      holderGrad.addColorStop(0, bodyCol.light);
-      holderGrad.addColorStop(0.6, bodyCol.hex);
-      holderGrad.addColorStop(1, bodyCol.dark);
-      c.fillStyle = holderGrad;
-      c.beginPath();
-      c.ellipse(m.cx, stickBotY, R * 0.36, R * 0.09, 0, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.4;
-      c.stroke();
-
-      // Fluttering ribbon tails tied to pinwheel stick
-      var collarY = geo.headCy + hr * 1.18;
-      var collarX = m.cx + (geo.headCx - m.cx) * 0.72;
-      var ribTime = (nowMs || 0) * (0.0038 + rpmNorm * 0.012);
-      var ribSpread = 0.25 + rpmNorm * 0.90;
-      var ribColors = [bodyCol.hex, '#facc15'];
-      for (var rIdx = 0; rIdx < 2; rIdx++) {
-        var dir = rIdx === 0 ? 1 : -1;
-        var ribLen = R * (0.62 + rIdx * 0.1);
-        c.save();
-        c.strokeStyle = ribColors[rIdx];
-        c.lineWidth = clamp(R * 0.055, 6, 11);
-        c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(collarX, collarY);
-        for (var seg = 1; seg <= 10; seg++) {
-          var f = seg / 10;
-          var rx = collarX + (dir * 18 + rpmNorm * R * 0.55) * f + Math.sin(ribTime + f * 4 + rIdx) * (5 + rpmNorm * 11) * f;
-          var ry = collarY + ribLen * (1 - rpmNorm * 0.45) * f + Math.cos(ribTime + f * 3.5 + rIdx) * (4 + ribSpread * 8) * f;
-          c.lineTo(rx, ry);
-        }
-        c.stroke();
-        c.restore();
-      }
-
-      roundRectPath(c, collarX - stickW * 0.78, collarY - 7, stickW * 1.56, 14, 7);
-      c.fillStyle = bodyCol.light;
-      c.fill();
-      c.strokeStyle = bodyCol.stroke;
-      c.lineWidth = 2.2;
-      c.stroke();
-    } else if (style === 'rocket') {
-      var padY = geo.baseY + R * 0.14;
-      var padGrad = c.createLinearGradient(m.cx, padY - 16, m.cx, padY + 16);
-      padGrad.addColorStop(0, '#e2e8f0');
-      padGrad.addColorStop(0.5, '#94a3b8');
-      padGrad.addColorStop(1, '#475569');
-      c.fillStyle = padGrad;
-      c.beginPath();
-      c.ellipse(m.cx, padY, R * 0.58, R * 0.12, 0, 0, Math.PI * 2);
-      c.fill();
-      c.strokeStyle = '#334155';
-      c.lineWidth = 2.4;
-      c.stroke();
-
-      c.strokeStyle = '#64748b';
-      c.lineWidth = clamp(R * 0.08, 8, 15);
+      c.strokeStyle = state.lightOn
+        ? 'rgba(255, 251, 235, ' + (alpha * 1.15).toFixed(3) + ')'
+        : 'rgba(125, 211, 252, ' + alpha.toFixed(3) + ')';
+      c.lineWidth = s.width;
       c.lineCap = 'round';
       c.beginPath();
-      c.moveTo(m.cx - R * 0.28, padY - 2);
-      c.lineTo(geo.headCx - R * 0.18, geo.headCy + R * 0.88);
-      c.moveTo(m.cx + R * 0.28, padY - 2);
-      c.lineTo(geo.headCx + R * 0.18, geo.headCy + R * 0.88);
+      c.arc(m.cx, m.cy, s.radius, s.angle, s.angle + s.span);
       c.stroke();
+    }
+
+    for (var j = breezeMotes.length - 1; j >= 0; j--) {
+      var p = breezeMotes[j];
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        breezeMotes.splice(j, 1);
+        continue;
+      }
+      p.angle += p.vAng * dt;
+      p.radius += p.vRad * dt;
+      var mt = p.life / p.maxLife;
+      var px = m.cx + Math.cos(p.angle) * p.radius;
+      var py = m.cy + Math.sin(p.angle) * p.radius;
+
+      c.globalAlpha = Math.sin(mt * Math.PI) * 0.72;
+      c.fillStyle = p.color;
+      if (p.isStar) {
+        drawStarPath(c, px, py, p.size * 1.35, p.size * 0.55, 4, p.angle);
+        c.fill();
+      } else {
+        c.beginPath();
+        c.arc(px, py, p.size * 0.6, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+
+    c.restore();
+  }
+
+  // 3. Soft Ceiling Shadow under blades & hub
+  function drawCeilingShadow(c, state, m, bladeCount) {
+    var shadowOffX = clamp(m.bladeRadius * 0.045, 5, 11);
+    var shadowOffY = clamp(m.bladeRadius * 0.075, 8, 17);
+    var widthFactor = getBladeWidthFactor(Math.max(1, bladeCount));
+
+    c.save();
+    c.translate(m.cx + shadowOffX, m.cy + shadowOffY);
+
+    // Hub shadow
+    c.fillStyle = 'rgba(120, 106, 82, 0.14)';
+    c.beginPath();
+    c.arc(0, 0, m.hubRadius * 1.18, 0, Math.PI * 2);
+    c.fill();
+
+    // Blade shadows
+    for (var i = 0; i < bladeCount; i++) {
+      var bAngle = getBladeWorldAngle(state, i, bladeCount);
+      var popS = (state.bladePopScales && typeof state.bladePopScales[i] === 'number')
+        ? state.bladePopScales[i]
+        : 1;
+      var hiS = state.highlightedBlade === i ? 1.12 : 1.0;
+      var scaleBoost = popS * hiS;
 
       c.save();
-      c.translate(geo.headCx, geo.headCy);
-      c.scale(geo.headScaleX, 1);
-
-      var finSides = [-1, 1];
-      for (var fs = 0; fs < 2; fs++) {
-        var side = finSides[fs];
-        if (speedAbs > 0.5) {
-          var flamePulse = 0.85 + 0.15 * Math.sin((nowMs || 0) * 0.022 + fs);
-          var flameLen = R * (0.22 + rpmNorm * 0.34) * flamePulse;
-          var fxPos = side * R * 1.03;
-          var fyPos = R * 0.34;
-          var fGrad = c.createLinearGradient(fxPos, fyPos, fxPos, fyPos + flameLen);
-          fGrad.addColorStop(0, '#ffffff');
-          fGrad.addColorStop(0.3, '#38bdf8');
-          fGrad.addColorStop(0.75, '#fb923c');
-          fGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
-          c.fillStyle = fGrad;
-          c.beginPath();
-          c.moveTo(fxPos - 10, fyPos);
-          c.quadraticCurveTo(fxPos, fyPos + flameLen * 1.15, fxPos + 10, fyPos);
-          c.closePath();
-          c.fill();
-        }
-
-        c.fillStyle = bodyCol.hex;
-        c.beginPath();
-        c.moveTo(side * R * 0.88, -R * 0.18);
-        c.quadraticCurveTo(side * R * 1.24, R * 0.02, side * R * 1.14, R * 0.36);
-        c.lineTo(side * R * 0.84, R * 0.28);
-        c.closePath();
-        c.fill();
-        c.strokeStyle = bodyCol.stroke;
-        c.lineWidth = 2.5;
-        c.stroke();
-
-        roundRectPath(c, side * R * 0.95 - 10, R * 0.18, 20, 22, 6);
-        c.fillStyle = '#475569';
-        c.fill();
-        c.strokeStyle = '#1e293b';
-        c.lineWidth = 2;
-        c.stroke();
-      }
-
-      var shroudOuter = R * 1.07;
-      var shroudInner = R * 0.90;
-      var shroudGrad = c.createLinearGradient(0, -shroudOuter, 0, shroudOuter);
-      shroudGrad.addColorStop(0, '#f8fafc');
-      shroudGrad.addColorStop(0.5, '#cbd5e1');
-      shroudGrad.addColorStop(1, '#64748b');
-
-      c.fillStyle = shroudGrad;
-      c.beginPath();
-      c.arc(0, 0, shroudOuter, 0, Math.PI * 2);
-      c.arc(0, 0, shroudInner, 0, Math.PI * 2, true);
+      c.rotate(bAngle);
+      c.scale(scaleBoost, scaleBoost);
+      traceCeilingBladePath(c, m.bladeRadius * 0.22, m.bladeRadius * 0.99, m.bladeRadius, widthFactor);
+      c.fillStyle = 'rgba(120, 106, 82, 0.11)';
       c.fill();
-      c.strokeStyle = '#334155';
-      c.lineWidth = 2.5;
-      c.beginPath();
-      c.arc(0, 0, shroudOuter, 0, Math.PI * 2);
-      c.stroke();
-      c.beginPath();
-      c.arc(0, 0, shroudInner, 0, Math.PI * 2);
-      c.stroke();
-
-      c.strokeStyle = bodyCol.hex;
-      c.lineWidth = Math.max(4, (shroudOuter - shroudInner) * 0.34);
-      c.beginPath();
-      c.arc(0, 0, (shroudOuter + shroudInner) * 0.5, 0, Math.PI * 2);
-      c.stroke();
-
-      var rivetR = (shroudOuter + shroudInner) * 0.5;
-      for (var rv = 0; rv < 8; rv++) {
-        var ra = rv * (Math.PI / 4) + Math.PI / 8;
-        c.fillStyle = '#f8fafc';
-        c.beginPath();
-        c.arc(Math.cos(ra) * rivetR, Math.sin(ra) * rivetR, 2.4, 0, Math.PI * 2);
-        c.fill();
-      }
       c.restore();
     }
 
     c.restore();
   }
 
-  // 4. Chunky, Soft-Cornered, Vibrant Blade Shapes (along +X from r0 to R)
-  function traceBladeShape(c, shape, r0, R, widthFactor) {
-    var wf = widthFactor || 1.0;
-    c.beginPath();
-    if (shape === 'petal') {
-      // Lush soft-rounded flower petal blade
-      c.moveTo(r0, -R * 0.08 * wf);
-      c.bezierCurveTo(R * 0.34, -R * 0.18 * wf, R * 0.55, -R * 0.44 * wf, R * 0.85, -R * 0.33 * wf);
-      c.bezierCurveTo(R * 1.02, -R * 0.26 * wf, R * 1.03, -R * 0.06 * wf, R * 0.90, 0);
-      c.bezierCurveTo(R * 1.03, R * 0.06 * wf, R * 1.02, R * 0.26 * wf, R * 0.85, R * 0.33 * wf);
-      c.bezierCurveTo(R * 0.55, R * 0.44 * wf, R * 0.34, R * 0.18 * wf, r0, R * 0.08 * wf);
-      c.closePath();
-    } else if (shape === 'pinwheel') {
-      // Friendly soft-cornered origami pinwheel vane
-      c.moveTo(r0, -R * 0.04 * wf);
-      c.quadraticCurveTo(R * 0.38, -R * 0.36 * wf, R * 0.50, -R * 0.36 * wf);
-      c.quadraticCurveTo(R * 0.84, -R * 0.36 * wf, R * 0.99, -R * 0.05 * wf);
-      c.quadraticCurveTo(R * 0.95, R * 0.25 * wf, R * 0.58, R * 0.26 * wf);
-      c.quadraticCurveTo(R * 0.36, R * 0.22 * wf, r0, R * 0.09 * wf);
-      c.closePath();
-    } else if (shape === 'star') {
-      // Playful chubby soft-cornered star-tip blade
-      c.moveTo(r0, -R * 0.09 * wf);
-      c.lineTo(R * 0.44, -R * 0.14 * wf);
-      c.quadraticCurveTo(R * 0.56, -R * 0.39 * wf, R * 0.67, -R * 0.35 * wf);
-      c.quadraticCurveTo(R * 0.72, -R * 0.22 * wf, R * 0.76, -R * 0.17 * wf);
-      c.quadraticCurveTo(R * 0.99, -R * 0.10 * wf, R * 1.01, 0);
-      c.quadraticCurveTo(R * 0.99, R * 0.10 * wf, R * 0.76, R * 0.17 * wf);
-      c.quadraticCurveTo(R * 0.72, R * 0.22 * wf, R * 0.67, R * 0.35 * wf);
-      c.quadraticCurveTo(R * 0.56, R * 0.39 * wf, R * 0.44, R * 0.14 * wf);
-      c.lineTo(r0, R * 0.09 * wf);
-      c.closePath();
-    } else if (shape === 'round') {
-      c.moveTo(r0, -R * 0.09 * wf);
-      c.bezierCurveTo(R * 0.32, -R * 0.16 * wf, R * 0.42, -R * 0.41 * wf, R * 0.72, -R * 0.39 * wf);
-      c.bezierCurveTo(R * 0.99, -R * 0.35 * wf, R * 1.02, -R * 0.12 * wf, R * 1.00, 0);
-      c.bezierCurveTo(R * 1.02, R * 0.12 * wf, R * 0.99, R * 0.35 * wf, R * 0.72, R * 0.39 * wf);
-      c.bezierCurveTo(R * 0.42, R * 0.41 * wf, R * 0.32, R * 0.16 * wf, r0, R * 0.09 * wf);
-      c.closePath();
-    } else if (shape === 'turbo') {
-      c.moveTo(r0, -R * 0.095 * wf);
-      c.bezierCurveTo(R * 0.38, -R * 0.28 * wf, R * 0.72, -R * 0.34 * wf, R * 0.98, -R * 0.14 * wf);
-      c.quadraticCurveTo(R * 1.03, -R * 0.03 * wf, R * 0.96, R * 0.09 * wf);
-      c.bezierCurveTo(R * 0.74, R * 0.06 * wf, R * 0.46, R * 0.18 * wf, r0, R * 0.10 * wf);
-      c.closePath();
-    } else {
-      // 'classic': plump, friendly, soft-cornered storybook fan paddle
-      c.moveTo(r0, -R * 0.095 * wf);
-      c.bezierCurveTo(R * 0.34, -R * 0.25 * wf, R * 0.66, -R * 0.37 * wf, R * 0.93, -R * 0.24 * wf);
-      c.bezierCurveTo(R * 1.03, -R * 0.14 * wf, R * 1.03, R * 0.14 * wf, R * 0.92, R * 0.25 * wf);
-      c.bezierCurveTo(R * 0.66, R * 0.35 * wf, R * 0.36, R * 0.20 * wf, r0, R * 0.095 * wf);
-      c.closePath();
-    }
-  }
+  // 4. Empty Dotted Blade Slots (Guided mode & empty Build mode)
+  function drawEmptySlots(c, state, m, nowMs) {
+    var slots = getEmptySlots(state);
+    if (!slots.length) return;
 
-  function drawSingleBlade(c, shape, r0, R, col, widthFactor, isHighlighted, isCounted, needsTapPulse, nowMs) {
-    c.save();
+    var pulse = 0.5 + 0.5 * Math.sin((nowMs || 0) * 0.0055);
+    var innerR = m.bladeRadius * 0.24;
+    var outerR = m.bladeRadius * 0.98;
+    var badgeR = clamp(m.bladeRadius * 0.115, 13, 20);
 
-    // 1. Highlight / Counted golden glow / Uncounted gentle dotted pulse halo
-    if (isHighlighted || isCounted) {
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      var sScale = 1 + 0.025 * Math.sin((nowMs || 0) * 0.005 + i * 0.9);
+
       c.save();
-      traceBladeShape(c, shape, r0, R, widthFactor);
-      if (isHighlighted) {
-        c.shadowColor = 'rgba(250, 204, 21, 0.95)';
-        c.shadowBlur = 20;
-        c.strokeStyle = '#fde047';
-        c.lineWidth = 8;
-        c.stroke();
-      } else {
-        var shimmer = 0.72 + 0.24 * Math.sin((nowMs || 0) * 0.007);
-        c.shadowColor = 'rgba(251, 191, 36, 0.75)';
-        c.shadowBlur = 12;
-        c.strokeStyle = 'rgba(253, 224, 71, ' + shimmer.toFixed(2) + ')';
-        c.lineWidth = 6.5;
-        c.stroke();
-      }
-      c.restore();
-    } else if (needsTapPulse) {
-      // Gentle soft pulsing dotted halo on remaining uncounted blades
-      var pulse = 0.45 + 0.40 * Math.sin((nowMs || 0) * 0.0055);
-      c.save();
-      traceBladeShape(c, shape, r0, R * 1.03, widthFactor * 1.05);
-      c.setLineDash([7, 6]);
+      c.translate(m.cx, m.cy);
+      c.rotate(slot.angle);
+      c.scale(sScale, sScale);
+
+      traceCeilingBladePath(c, innerR, outerR, m.bladeRadius, slot.widthFactor);
+      c.fillStyle = 'rgba(251, 191, 36, ' + (0.07 + 0.06 * pulse).toFixed(3) + ')';
+      c.fill();
+
+      c.setLineDash([8, 6]);
       c.lineDashOffset = -((nowMs || 0) * 0.015);
-      c.strokeStyle = 'rgba(251, 191, 36, ' + pulse.toFixed(2) + ')';
-      c.lineWidth = 4;
-      c.lineCap = 'round';
+      c.strokeStyle = 'rgba(217, 119, 6, ' + (0.42 + 0.26 * pulse).toFixed(3) + ')';
+      c.lineWidth = 2.6;
       c.stroke();
       c.setLineDash([]);
-      c.restore();
-    }
 
-    // 2. Lush main blade gradient
-    var wf = widthFactor || 1.0;
-    var grad = c.createLinearGradient(r0, -R * 0.32 * wf, R, R * 0.32 * wf);
-    grad.addColorStop(0, col.light);
-    grad.addColorStop(0.52, col.hex);
-    grad.addColorStop(1, col.dark);
-
-    traceBladeShape(c, shape, r0, R, wf);
-    c.fillStyle = grad;
-    c.fill();
-
-    // 3. Soft gloss & surface highlights
-    if (shape === 'pinwheel') {
-      c.save();
-      traceBladeShape(c, shape, r0, R, wf);
-      c.clip();
-      c.fillStyle = col.light;
-      c.globalAlpha = 0.52;
+      // Subtle dashed bracket hint near hub
       c.beginPath();
-      c.moveTo(r0, 0);
-      c.lineTo(R * 0.50, -R * 0.36 * wf);
-      c.lineTo(R * 0.99, -R * 0.05 * wf);
-      c.closePath();
+      c.moveTo(m.hubRadius * 0.95, 0);
+      c.lineTo(innerR * 1.05, 0);
+      c.strokeStyle = 'rgba(180, 140, 60, 0.35)';
+      c.lineWidth = 3;
+      c.stroke();
+
+      c.restore();
+
+      // Faint upright target numeral (slot + 1) inside dotted outline at 0.45 * bladeRadius
+      var bx = m.cx + Math.cos(slot.angle) * m.bladeRadius * 0.45 * sScale;
+      var by = m.cy + Math.sin(slot.angle) * m.bladeRadius * 0.45 * sScale;
+
+      c.save();
+      c.globalAlpha = 0.65 + 0.25 * pulse;
+      c.fillStyle = 'rgba(255, 251, 235, 0.85)';
+      c.beginPath();
+      c.arc(bx, by, badgeR, 0, Math.PI * 2);
       c.fill();
 
-      c.strokeStyle = 'rgba(255, 255, 255, 0.58)';
-      c.lineWidth = 1.8;
-      c.beginPath();
-      c.moveTo(r0, 0);
-      c.lineTo(R * 0.97, -R * 0.04 * wf);
+      c.setLineDash([4, 3]);
+      c.strokeStyle = 'rgba(217, 119, 6, 0.72)';
+      c.lineWidth = 2;
       c.stroke();
-      c.restore();
-    } else if (shape === 'petal') {
-      c.save();
-      traceBladeShape(c, shape, r0, R, wf);
-      c.clip();
-      c.strokeStyle = 'rgba(255, 255, 255, 0.52)';
-      c.lineWidth = 2.2;
-      c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(R * 0.26, -R * 0.02 * wf);
-      c.quadraticCurveTo(R * 0.56, -R * 0.15 * wf, R * 0.82, -R * 0.15 * wf);
-      c.moveTo(R * 0.26, R * 0.02 * wf);
-      c.quadraticCurveTo(R * 0.56, R * 0.15 * wf, R * 0.82, R * 0.15 * wf);
-      c.stroke();
-      c.restore();
-    } else if (shape === 'star') {
-      c.save();
-      c.fillStyle = 'rgba(255, 255, 255, 0.44)';
-      drawStarPath(c, R * 0.68, 0, R * 0.12 * wf, R * 0.055 * wf, 5, 0);
-      c.fill();
-      c.restore();
-    } else {
-      c.save();
-      traceBladeShape(c, shape, r0, R, wf);
-      c.clip();
-      c.strokeStyle = 'rgba(255, 255, 255, 0.54)';
-      c.lineWidth = clamp(R * 0.055, 4, 9);
-      c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(R * 0.28, -R * 0.09 * wf);
-      c.quadraticCurveTo(R * 0.58, -R * 0.24 * wf, R * 0.86, -R * 0.13 * wf);
-      c.stroke();
+      c.setLineDash([]);
+
+      c.fillStyle = '#b45309';
+      c.font = '800 ' + Math.round(badgeR * 1.1) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(slot.isFirstPrompt ? '+1' : slot.numeral, bx, by + 0.5);
       c.restore();
     }
-
-    // 4. Clean storybook outline
-    traceBladeShape(c, shape, r0, R, wf);
-    c.strokeStyle = (isHighlighted || isCounted) ? '#ca8a04' : col.stroke;
-    c.lineWidth = (isHighlighted || isCounted) ? 3.2 : 2.5;
-    c.lineJoin = 'round';
-    c.stroke();
-
-    c.restore();
   }
 
-  // Smooth radial motion-blur color sweeps behind blades at speed 2 (Fast)
-  function drawMotionBlur(c, state, m, geo, bladeCount, bladeAngleFn) {
-    var vel = state.angularVelocity || 0;
-    var absVel = Math.abs(vel);
-    var isFastMode = (state.speedLevel || 0) >= 2;
-    if (absVel <= 4.2 && (!isFastMode || absVel <= 2.5)) return;
+  // 5. Fast-Speed Motion Blur Arcs
+  function drawMotionBlur(c, state, m, bladeCount) {
+    var speedAbs = Math.abs(state.angularVelocity || 0);
+    if (bladeCount <= 0) return;
+    if ((state.speedLevel || 0) < 2 && speedAbs <= 7) return;
 
-    var blurNorm = clamp((absVel - 4.0) / 8.0, 0.12, 1);
-    var sign = vel >= 0 ? 1 : -1;
-    var sweep = 0.24 + blurNorm * 0.46;
-    var R = m.bladeRadius;
-    var innerR = m.hubRadius * 1.05;
+    var intensity = clamp((speedAbs - 5.5) / 8, 0.25, 1.0);
+    var sign = (state.angularVelocity || 1) >= 0 ? 1 : -1;
+    var sweepArc = clamp((Math.PI * 1.15) / Math.max(2, bladeCount), 0.22, 0.68) * intensity;
+    var innerR = m.bladeRadius * 0.26;
+    var outerR = m.bladeRadius * 0.98;
 
     c.save();
-    c.translate(geo.headCx, geo.headCy);
-    c.scale(geo.headScaleX, 1);
-
+    c.translate(m.cx, m.cy);
     for (var i = 0; i < bladeCount; i++) {
+      var bAngle = getBladeWorldAngle(state, i, bladeCount);
       var colId = (state.bladeColors && state.bladeColors[i]) || 'blue';
       var col = resolveColor(colId);
-      var a = bladeAngleFn(i);
-      var aStart = a - sign * sweep;
-      var aEnd = a;
 
-      c.fillStyle = col.hex;
-      c.globalAlpha = 0.11 + blurNorm * 0.16;
+      var startA = sign > 0 ? bAngle - sweepArc : bAngle;
+      var endA = sign > 0 ? bAngle : bAngle + sweepArc;
+
+      c.globalAlpha = 0.20 * intensity;
+      c.fillStyle = col.light;
       c.beginPath();
-      c.arc(0, 0, R * 0.98, aStart, aEnd, sign < 0);
-      c.arc(0, 0, innerR, aEnd, aStart, sign >= 0);
+      c.arc(0, 0, outerR, startA, endA);
+      c.arc(0, 0, innerR, endA, startA, true);
       c.closePath();
       c.fill();
     }
     c.restore();
   }
 
-  // 5. Center Hub + Friendly Storybook Face (auto-hidden when hub has a sticker)
-  function drawHub(c, state, m, geo, nowMs) {
-    var hubCol = resolveColor(state.hubColor || 'yellow');
-    var hr = m.hubRadius;
+  // 6. Authentic Tapered Ceiling-Fan Blade + Brushed Brass Blade-Iron Bracket with 2 Rivets
+  function drawSingleCeilingBlade(c, m, col, widthFactor, isHighlighted, isCounted, needsTapPulse, nowMs) {
+    var bladeRadius = m.bladeRadius;
+    var hubRadius = m.hubRadius;
+    var wf = widthFactor || 1.0;
 
+    // A) Colored Tapered Paddle Blade (drawn first so blade-iron bracket overlaps cleanly on the hub-side)
+    var innerR = bladeRadius * 0.24;
+    var outerR = bladeRadius * 0.99;
+
+    traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+
+    var bladeGrad = c.createLinearGradient(innerR, -bladeRadius * 0.2 * wf, outerR, bladeRadius * 0.2 * wf);
+    bladeGrad.addColorStop(0, col.light);
+    bladeGrad.addColorStop(0.45, col.hex);
+    bladeGrad.addColorStop(1, col.dark);
+    c.fillStyle = bladeGrad;
+    c.fill();
+
+    // Subtle painted wood-grain sheen & specular top gloss
     c.save();
-    c.translate(geo.headCx, geo.headCy);
-    c.scale(geo.headScaleX, 1);
+    traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+    c.clip();
 
-    // Soft drop shadow under hub
-    c.fillStyle = 'rgba(15, 23, 42, 0.16)';
+    // Glossy edge highlight along leading side
+    c.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+    c.lineWidth = clamp(bladeRadius * 0.032, 3, 6);
     c.beginPath();
-    c.arc(0, 3, hr * 1.05, 0, Math.PI * 2);
-    c.fill();
-
-    // Metallic trim ring
-    var rimGrad = c.createLinearGradient(-hr, -hr, hr, hr);
-    rimGrad.addColorStop(0, '#f8fafc');
-    rimGrad.addColorStop(0.5, '#cbd5e1');
-    rimGrad.addColorStop(1, '#64748b');
-    c.fillStyle = rimGrad;
-    c.beginPath();
-    c.arc(0, 0, hr * 1.05, 0, Math.PI * 2);
-    c.fill();
-    c.strokeStyle = '#475569';
-    c.lineWidth = 2;
+    c.moveTo(innerR + 4, -bladeRadius * 0.075 * wf);
+    c.quadraticCurveTo(
+      bladeRadius * 0.62, -bladeRadius * 0.145 * wf,
+      outerR - bladeRadius * 0.08, -bladeRadius * 0.075 * wf
+    );
     c.stroke();
 
-    // Glossy domed cap
-    var capR = hr * 0.89;
-    var capGrad = c.createRadialGradient(-capR * 0.32, -capR * 0.34, capR * 0.1, 0, 0, capR);
-    capGrad.addColorStop(0, hubCol.light);
-    capGrad.addColorStop(0.55, hubCol.hex);
-    capGrad.addColorStop(1, hubCol.dark);
-    c.fillStyle = capGrad;
-    c.beginPath();
-    c.arc(0, 0, capR, 0, Math.PI * 2);
-    c.fill();
-    c.strokeStyle = hubCol.stroke;
-    c.lineWidth = 2.2;
-    c.stroke();
+    // Gentle wood-grain lines
+    c.strokeStyle = 'rgba(255, 255, 255, 0.13)';
+    c.lineWidth = 1.4;
+    var grainOffsets = [-0.045, 0.015, 0.068];
+    for (var g = 0; g < grainOffsets.length; g++) {
+      var gy = bladeRadius * grainOffsets[g] * wf;
+      c.beginPath();
+      c.moveTo(innerR + bladeRadius * 0.06, gy * 0.72);
+      c.quadraticCurveTo(bladeRadius * 0.60, gy * 1.15, outerR - bladeRadius * 0.07, gy * 0.85);
+      c.stroke();
+    }
+    c.restore();
 
-    // Specular crescent highlight
-    c.fillStyle = 'rgba(255, 255, 255, 0.55)';
-    c.beginPath();
-    c.ellipse(-capR * 0.28, -capR * 0.38, capR * 0.34, capR * 0.15, -Math.PI * 0.22, 0, Math.PI * 2);
-    c.fill();
-
-    // Check if any sticker is placed on the hub
-    var hasHubSticker = false;
-    var stickers = state.stickers;
-    if (stickers && stickers.length) {
-      for (var i = 0; i < stickers.length; i++) {
-        if (stickers[i] && stickers[i].target === 'hub') {
-          hasHubSticker = true;
-          break;
-        }
-      }
+    // Highlight or counting rim glow
+    if (isHighlighted || isCounted) {
+      traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+      c.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+      c.lineWidth = 5;
+      c.stroke();
+    } else if (needsTapPulse) {
+      var tapPulse = 0.3 + 0.35 * Math.sin((nowMs || 0) * 0.008);
+      traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+      c.strokeStyle = 'rgba(251, 191, 36, ' + tapPulse.toFixed(3) + ')';
+      c.lineWidth = 4;
+      c.stroke();
     }
 
-    // Friendly Storybook Hub Face (hidden if hub has a sticker)
-    if (!hasHubSticker) {
-      var tNow = nowMs || 0;
-      var blinkCycle = tNow % 4100;
-      var isBlinking = blinkCycle > 3940;
-      var isJoyful = Math.abs(state.angularVelocity || 0) > 0.5 ||
-                     (state.speedLevel || 0) > 0 ||
-                     state.celebrating === true ||
-                     (typeof state.celebratingUntil === 'number' && tNow < state.celebratingUntil);
+    // Crisp friendly blade outline
+    traceCeilingBladePath(c, innerR, outerR, bladeRadius, wf);
+    c.strokeStyle = col.stroke;
+    c.lineWidth = 2.4;
+    c.stroke();
 
-      var eyeX = capR * 0.32;
-      var eyeY = -capR * 0.10;
-      var eyeR = clamp(capR * 0.135, 2.5, 6.2);
+    // B) Metal Blade-Iron Mounting Bracket + 2 Cute Rivets/Screws
+    var brStart = hubRadius * 0.52;
+    var brNeckEnd = bladeRadius * 0.255;
+    var brPlateEnd = bladeRadius * 0.335;
+    var brNeckW = clamp(bladeRadius * 0.036 * Math.min(1.08, wf), 4, 8);
+    var brPlateW = clamp(bladeRadius * 0.078 * Math.min(1.08, wf), 8.5, 16);
 
-      // Soft warm cream backing tint so dark eyes stay legible on deep hub colors
-      c.fillStyle = 'rgba(255, 255, 255, 0.24)';
+    c.beginPath();
+    c.moveTo(brStart, -brNeckW * 0.9);
+    c.lineTo(brNeckEnd, -brNeckW);
+    c.quadraticCurveTo(brPlateEnd, -brPlateW, brPlateEnd, -brPlateW * 0.55);
+    c.quadraticCurveTo(brPlateEnd + 3, 0, brPlateEnd, brPlateW * 0.55);
+    c.quadraticCurveTo(brPlateEnd, brPlateW, brNeckEnd, brNeckW);
+    c.lineTo(brStart, brNeckW * 0.9);
+    c.closePath();
+
+    var brassGrad = c.createLinearGradient(brStart, -brPlateW, brPlateEnd, brPlateW);
+    brassGrad.addColorStop(0, '#fef3c7');
+    brassGrad.addColorStop(0.35, '#e2b95b');
+    brassGrad.addColorStop(0.75, '#c6932b');
+    brassGrad.addColorStop(1, '#8c6316');
+    c.fillStyle = brassGrad;
+    c.fill();
+
+    c.strokeStyle = '#714f11';
+    c.lineWidth = 1.6;
+    c.stroke();
+
+    // 2 cute metallic rivets/screws on the mounting bracket plate
+    var rivetX = lerp(brNeckEnd, brPlateEnd, 0.45);
+    var rivetOffY = brPlateW * 0.44;
+    var rivetR = clamp(bladeRadius * 0.017, 2.2, 3.6);
+    var rivets = [-rivetOffY, rivetOffY];
+    for (var rv = 0; rv < rivets.length; rv++) {
+      var ry = rivets[rv];
+      c.fillStyle = '#fef9c3';
       c.beginPath();
-      c.arc(0, capR * 0.04, capR * 0.78, 0, Math.PI * 2);
+      c.arc(rivetX, ry, rivetR, 0, Math.PI * 2);
       c.fill();
+      c.strokeStyle = '#785616';
+      c.lineWidth = 1.1;
+      c.stroke();
 
-      // Rosy cheeks
-      c.fillStyle = 'rgba(244, 114, 182, 0.52)';
+      // Tiny screw slot
       c.beginPath();
-      c.ellipse(-capR * 0.48, capR * 0.14, capR * 0.16, capR * 0.10, 0, 0, Math.PI * 2);
-      c.ellipse(capR * 0.48, capR * 0.14, capR * 0.16, capR * 0.10, 0, 0, Math.PI * 2);
-      c.fill();
+      c.moveTo(rivetX - rivetR * 0.55, ry - rivetR * 0.25);
+      c.lineTo(rivetX + rivetR * 0.55, ry + rivetR * 0.25);
+      c.strokeStyle = '#785616';
+      c.lineWidth = 0.9;
+      c.stroke();
+    }
+  }
 
-      // Cute dark eyes (softly blink every ~4s)
-      c.strokeStyle = '#1e293b';
-      c.fillStyle = '#1e293b';
-      c.lineCap = 'round';
-      for (var side = -1; side <= 1; side += 2) {
-        var ex = side * eyeX;
-        if (isBlinking) {
-          c.lineWidth = Math.max(2, capR * 0.09);
+  // 7. Flying Blades snapping from tray onto the hub
+  function drawFlyingBlades(c, state, m) {
+    var flying = state.flyingBlades;
+    if (!Array.isArray(flying) || !flying.length) return;
+
+    var totalNextCount = Math.max(1, (state.bladeCount || 0) + flying.length);
+    var widthFactor = getBladeWidthFactor(totalNextCount);
+    var baseAngle = state.angle || 0;
+    var midOffset = m.bladeRadius * 0.58;
+
+    for (var i = 0; i < flying.length; i++) {
+      var fb = flying[i];
+      if (!fb) continue;
+      var t = clamp(typeof fb.progress === 'number' ? fb.progress : 0, 0, 1);
+      var easeT = 1 - Math.pow(1 - t, 3);
+
+      var targetWorldAngle = baseAngle + (typeof fb.targetAngle === 'number' ? fb.targetAngle : 0);
+      var targetMidX = m.cx + Math.cos(targetWorldAngle) * midOffset;
+      var targetMidY = m.cy + Math.sin(targetWorldAngle) * midOffset;
+
+      var sx = typeof fb.startX === 'number' ? fb.startX : m.cx;
+      var sy = typeof fb.startY === 'number' ? fb.startY : (m.height - 40);
+
+      var curMidX = lerp(sx, targetMidX, easeT);
+      var curMidY = lerp(sy, targetMidY, easeT) - Math.sin(t * Math.PI) * (m.bladeRadius * 0.14);
+
+      var startAngle = -Math.PI / 2;
+      var angleDiff = normalizeAngle(targetWorldAngle - startAngle);
+      var curAngle = startAngle + angleDiff * easeT;
+
+      var scale = lerp(0.56, 1.0, easeT);
+      var col = resolveColor(fb.colorId || 'blue');
+
+      // Soft flight shadow
+      c.save();
+      c.translate(curMidX + 8 * (1 - easeT) + 6, curMidY + 14 * (1 - easeT) + 10);
+      c.rotate(curAngle);
+      c.scale(scale, scale);
+      c.translate(-midOffset, 0);
+      traceCeilingBladePath(c, m.bladeRadius * 0.24, m.bladeRadius * 0.99, m.bladeRadius, widthFactor);
+      c.fillStyle = 'rgba(120, 106, 82, 0.14)';
+      c.fill();
+      c.restore();
+
+      // Flying blade
+      c.save();
+      c.translate(curMidX, curMidY);
+      c.rotate(curAngle);
+      c.scale(scale, scale);
+      c.translate(-midOffset, 0);
+      drawSingleCeilingBlade(c, m, col, widthFactor, false, false, false, 0);
+      c.restore();
+    }
+  }
+
+  // 8. Upright Blade Number Badges & 1-to-1 Counting Visuals (at 0.45 * bladeRadius)
+  function drawBladeCountingBadges(c, state, m, bladeCount, nowMs) {
+    if (bladeCount <= 0) return;
+
+    var countingProgress = typeof state.countingProgress === 'number' ? state.countingProgress : 0;
+    var isTapCounting = countingProgress > 0;
+    var countedOrder = Array.isArray(state.countedOrder) ? state.countedOrder : null;
+    var showNumbers = state.showBladeNumbers !== false;
+
+    if (!isTapCounting && !showNumbers) return;
+
+    var speedAbs = Math.abs(state.angularVelocity || 0);
+    var badgeAlpha = (!isTapCounting && state.speedLevel >= 2 && speedAbs > 8.5) ? 0.62 : 1.0;
+    var baseBadgeR = clamp(m.bladeRadius * 0.115, 13, 20);
+
+    c.save();
+    c.globalAlpha = badgeAlpha;
+
+    for (var n = 0; n < bladeCount; n++) {
+      var na = getBladeWorldAngle(state, n, bladeCount);
+      var popN = (state.bladePopScales && typeof state.bladePopScales[n] === 'number')
+        ? state.bladePopScales[n]
+        : 1;
+      var hiN = state.highlightedBlade === n;
+      var scaleN = popN * (hiN ? 1.12 : 1.0);
+      var nr = m.bladeRadius * 0.45 * scaleN;
+      var bx = m.cx + Math.cos(na) * nr;
+      var by = m.cy + Math.sin(na) * nr;
+      var bCol = resolveColor((state.bladeColors && state.bladeColors[n]) || 'blue');
+      var tapOrderNum = (countedOrder && typeof countedOrder[n] === 'number') ? countedOrder[n] : 0;
+
+      if (isTapCounting) {
+        if (tapOrderNum > 0) {
+          var bigR = baseBadgeR * 1.24;
+          var glowGrad = c.createRadialGradient(bx, by, bigR * 0.4, bx, by, bigR * 1.7);
+          glowGrad.addColorStop(0, 'rgba(250, 204, 21, 0.78)');
+          glowGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          c.fillStyle = glowGrad;
           c.beginPath();
-          c.arc(ex, eyeY + eyeR * 0.2, eyeR * 1.1, Math.PI * 1.1, Math.PI * 1.9);
+          c.arc(bx, by, bigR * 1.7, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = 'rgba(15, 23, 42, 0.22)';
+          c.beginPath();
+          c.arc(bx, by + 2, bigR, 0, Math.PI * 2);
+          c.fill();
+
+          var goldGrad = c.createRadialGradient(bx - bigR * 0.25, by - bigR * 0.3, 2, bx, by, bigR);
+          goldGrad.addColorStop(0, '#fef9c3');
+          goldGrad.addColorStop(0.6, '#fde047');
+          goldGrad.addColorStop(1, '#f59e0b');
+          c.fillStyle = goldGrad;
+          c.beginPath();
+          c.arc(bx, by, bigR, 0, Math.PI * 2);
+          c.fill();
+
+          c.strokeStyle = '#b45309';
+          c.lineWidth = 2.8;
           c.stroke();
+
+          c.fillStyle = '#0f172a';
+          c.font = '900 ' + Math.round(bigR * 1.15) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(String(tapOrderNum), bx, by + 0.5);
         } else {
+          var pulseScale = 1 + 0.10 * Math.sin((nowMs || 0) * 0.006 + n);
+          var dotR = baseBadgeR * 0.96 * pulseScale;
+
+          c.fillStyle = 'rgba(255, 255, 255, 0.65)';
           c.beginPath();
-          c.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
+          c.arc(bx, by, dotR, 0, Math.PI * 2);
           c.fill();
 
-          // Eye catchlight sparkle
-          c.fillStyle = '#ffffff';
+          c.save();
+          c.setLineDash([4, 4]);
+          c.strokeStyle = '#f59e0b';
+          c.lineWidth = 2.5;
           c.beginPath();
-          c.arc(ex - eyeR * 0.3, eyeY - eyeR * 0.32, eyeR * 0.38, 0, Math.PI * 2);
-          c.fill();
-          c.fillStyle = '#1e293b';
+          c.arc(bx, by, dotR, 0, Math.PI * 2);
+          c.stroke();
+          c.setLineDash([]);
+          c.restore();
         }
-      }
+      } else if (showNumbers) {
+        var r = hiN ? baseBadgeR * 1.16 : baseBadgeR;
+        if (hiN) {
+          var hiGlow = c.createRadialGradient(bx, by, r * 0.5, bx, by, r * 1.65);
+          hiGlow.addColorStop(0, 'rgba(250, 204, 21, 0.65)');
+          hiGlow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          c.fillStyle = hiGlow;
+          c.beginPath();
+          c.arc(bx, by, r * 1.65, 0, Math.PI * 2);
+          c.fill();
+        }
 
-      // Happy smile -> widens into a joyful open grin when spinning or celebrating
-      var mouthY = capR * 0.18;
-      if (isJoyful) {
-        var grinW = capR * 0.36;
-        var grinH = capR * 0.29;
-        c.fillStyle = '#881337';
+        c.fillStyle = 'rgba(15, 23, 42, 0.18)';
         c.beginPath();
-        c.moveTo(-grinW, mouthY);
-        c.quadraticCurveTo(0, mouthY + grinH * 1.75, grinW, mouthY);
-        c.closePath();
+        c.arc(bx, by + 1.5, r, 0, Math.PI * 2);
         c.fill();
 
-        // Cute pink tongue inside open grin
-        c.save();
-        c.clip();
-        c.fillStyle = '#fb7185';
+        c.fillStyle = hiN ? '#fef08a' : 'rgba(255, 255, 255, 0.96)';
         c.beginPath();
-        c.ellipse(0, mouthY + grinH * 1.05, grinW * 0.62, grinH * 0.48, 0, 0, Math.PI * 2);
+        c.arc(bx, by, r, 0, Math.PI * 2);
         c.fill();
-        c.restore();
 
-        c.strokeStyle = '#1e293b';
-        c.lineWidth = Math.max(1.8, capR * 0.075);
-        c.beginPath();
-        c.moveTo(-grinW, mouthY);
-        c.quadraticCurveTo(0, mouthY + grinH * 1.75, grinW, mouthY);
-        c.closePath();
+        c.strokeStyle = hiN ? '#ca8a04' : bCol.stroke;
+        c.lineWidth = hiN ? 2.8 : 2.1;
         c.stroke();
-      } else {
-        var smileW = capR * 0.28;
-        c.strokeStyle = '#1e293b';
-        c.lineWidth = Math.max(2, capR * 0.085);
-        c.beginPath();
-        c.moveTo(-smileW, mouthY);
-        c.quadraticCurveTo(0, mouthY + capR * 0.24, smileW, mouthY);
-        c.stroke();
+
+        c.fillStyle = '#0f172a';
+        c.font = '800 ' + Math.round(r * 1.14) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(String(n + 1), bx, by + 0.5);
       }
     }
 
     c.restore();
   }
 
-  // 6. Die-cut Stickers Rendering
+  // 9. Die-cut Stickers Rendering (rendered AFTER number badges)
   function getStickerSpringScale(bornAt, nowMs) {
     if (!bornAt || !nowMs) return 1;
     var elapsed = nowMs - bornAt;
@@ -24457,11 +23547,11 @@ window.ToddlerLearningHub = {
     c.restore();
   }
 
-  function drawStickers(c, state, m, geo, nowMs, targetFilter) {
+  function drawStickers(c, state, m, nowMs, targetFilter) {
     var stickers = state.stickers;
-    if (!stickers || !stickers.length) return;
+    if (!Array.isArray(stickers) || !stickers.length) return;
 
-    var bladeCount = Math.max(1, state.bladeCount || 3);
+    var bladeCount = Math.max(0, state.bladeCount || 0);
     var angle = state.angle || 0;
     var stickerBaseR = clamp(m.bladeRadius * 0.125, 14, 22);
 
@@ -24471,36 +23561,364 @@ window.ToddlerLearningHub = {
       var target = st.target || 'blade';
       if (targetFilter && target !== targetFilter) continue;
 
-      var xNorm = st.xNorm !== undefined ? st.xNorm : (st.localX || 0);
-      var yNorm = st.yNorm !== undefined ? st.yNorm : (st.localY || 0);
-      var sx = geo.headCx;
-      var sy = geo.headCy;
+      var sx = m.cx;
+      var sy = m.cy;
 
       if (target === 'hub') {
+        var xNorm = st.xNorm !== undefined ? st.xNorm : (st.localX || 0);
+        var yNorm = st.yNorm !== undefined ? st.yNorm : (st.localY || 0);
         var ca = Math.cos(angle);
         var sa = Math.sin(angle);
-        sx = geo.headCx + (xNorm * ca - yNorm * sa) * m.hubRadius * geo.headScaleX;
-        sy = geo.headCy + (xNorm * sa + yNorm * ca) * m.hubRadius;
+        sx = m.cx + (xNorm * ca - yNorm * sa) * m.hubRadius * 0.72;
+        sy = m.cy + (xNorm * sa + yNorm * ca) * m.hubRadius * 0.72;
       } else if (target === 'blade') {
+        if (bladeCount <= 0) continue;
         var bi = (((st.bladeIndex || 0) % bladeCount) + bladeCount) % bladeCount;
-        var bladeBaseAngle = bi * ((Math.PI * 2) / bladeCount);
+        var bAngle = getBladeWorldAngle(state, bi, bladeCount);
         var popS = (state.bladePopScales && typeof state.bladePopScales[bi] === 'number')
           ? state.bladePopScales[bi]
           : 1;
         var hiS = state.highlightedBlade === bi ? 1.12 : 1.0;
-        var sAngle = angle + bladeBaseAngle + (st.angleOffset || 0);
-        // Outer stickers positioned cleanly at 0.75 * R, separated from inner badges at 0.43 * R
+        var sAngle = bAngle + (st.angleOffset || 0);
         var sr = (st.radiusRatio || 0.75) * m.bladeRadius * popS * hiS;
-        sx = geo.headCx + Math.cos(sAngle) * sr * geo.headScaleX;
-        sy = geo.headCy + Math.sin(sAngle) * sr;
-      } else if (target === 'body') {
-        sx = m.cx + xNorm * m.bladeRadius;
-        sy = geo.baseY + yNorm * m.bladeRadius;
+        sx = m.cx + Math.cos(sAngle) * sr;
+        sy = m.cy + Math.sin(sAngle) * sr;
       }
 
       var spring = getStickerSpringScale(st.bornAt, nowMs);
       drawDieCutSticker(c, sx, sy, st.emoji, spring, stickerBaseR);
     }
+  }
+
+  // 10. Center Motor Housing + Frosted Glass Light Globe + Cute Face
+  function drawMotorHousingAndGlobe(c, state, m, nowMs) {
+    var hr = m.hubRadius;
+    var outerR = hr * 1.12;
+    var innerRimR = hr * 0.90;
+    var domeR = hr * 0.78;
+    var lightOn = !!state.lightOn;
+
+    c.save();
+    c.translate(m.cx, m.cy);
+
+    // Outer decorative brushed-brass motor housing ring
+    var housingGrad = c.createLinearGradient(-outerR, -outerR, outerR, outerR);
+    housingGrad.addColorStop(0, '#fef3c7');
+    housingGrad.addColorStop(0.32, '#e4bc60');
+    housingGrad.addColorStop(0.68, '#b88524');
+    housingGrad.addColorStop(1, '#7c5512');
+    c.fillStyle = housingGrad;
+    c.beginPath();
+    c.arc(0, 0, outerR, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = '#6b470c';
+    c.lineWidth = 2;
+    c.stroke();
+
+    // Subtle radial motor vent slots along brushed brass ring
+    var ventCount = 12;
+    var ventInner = hr * 0.94;
+    var ventOuter = hr * 1.06;
+    c.save();
+    c.rotate((state.angle || 0) * 0.35);
+    c.strokeStyle = 'rgba(107, 71, 12, 0.42)';
+    c.lineWidth = clamp(hr * 0.045, 1.5, 2.8);
+    c.lineCap = 'round';
+    for (var v = 0; v < ventCount; v++) {
+      var va = (v * Math.PI * 2) / ventCount;
+      c.beginPath();
+      c.moveTo(Math.cos(va) * ventInner, Math.sin(va) * ventInner);
+      c.lineTo(Math.cos(va) * ventOuter, Math.sin(va) * ventOuter);
+      c.stroke();
+    }
+    c.restore();
+
+    // Inner brass bezel collar holding the frosted glass dome
+    c.fillStyle = '#d4a644';
+    c.beginPath();
+    c.arc(0, 0, innerRimR, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = '#855c14';
+    c.lineWidth = 1.6;
+    c.stroke();
+
+    // Warm halo around light dome when lightOn
+    if (lightOn) {
+      var haloGrad = c.createRadialGradient(0, 0, domeR * 0.6, 0, 0, outerR * 1.65);
+      haloGrad.addColorStop(0, 'rgba(254, 240, 138, 0.65)');
+      haloGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      c.fillStyle = haloGrad;
+      c.beginPath();
+      c.arc(0, 0, outerR * 1.65, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Center frosted glass light dome
+    var domeGrad = c.createRadialGradient(-domeR * 0.25, -domeR * 0.28, domeR * 0.1, 0, 0, domeR);
+    if (lightOn) {
+      domeGrad.addColorStop(0, '#ffffff');
+      domeGrad.addColorStop(0.45, '#fef08a');
+      domeGrad.addColorStop(0.85, '#fde047');
+      domeGrad.addColorStop(1, '#f59e0b');
+    } else {
+      domeGrad.addColorStop(0, '#ffffff');
+      domeGrad.addColorStop(0.62, '#fdf9ef');
+      domeGrad.addColorStop(1, '#e7decb');
+    }
+    c.fillStyle = domeGrad;
+    c.beginPath();
+    c.arc(0, 0, domeR, 0, Math.PI * 2);
+    c.fill();
+
+    c.strokeStyle = lightOn ? '#d97706' : '#b7a98d';
+    c.lineWidth = 1.6;
+    c.stroke();
+
+    // Soft glass specular crescent highlight
+    c.fillStyle = 'rgba(255, 255, 255, 0.52)';
+    c.beginPath();
+    c.ellipse(-domeR * 0.28, -domeR * 0.34, domeR * 0.32, domeR * 0.14, -0.55, 0, Math.PI * 2);
+    c.fill();
+
+    // Cute blinking eyes & smile on frosted dome (hidden if a sticker is placed on 'hub')
+    var hasHubSticker = false;
+    if (Array.isArray(state.stickers)) {
+      for (var s = 0; s < state.stickers.length; s++) {
+        if (state.stickers[s] && state.stickers[s].target === 'hub') {
+          hasHubSticker = true;
+          break;
+        }
+      }
+    }
+
+    if (!hasHubSticker) {
+      var isSpinning = Math.abs(state.angularVelocity || 0) > 0.6;
+      var isCelebrating = state.celebratingUntil && (nowMs || 0) < state.celebratingUntil;
+      var joyful = isSpinning || isCelebrating;
+      var isBlinking = ((nowMs || 0) % 3800) < 140;
+
+      var eyeOffsetX = domeR * 0.28;
+      var eyeY = -domeR * 0.08;
+      var eyeR = clamp(domeR * 0.10, 2.2, 4.2);
+
+      // Soft rosy cheeks
+      c.fillStyle = joyful ? 'rgba(244, 114, 182, 0.45)' : 'rgba(244, 114, 182, 0.26)';
+      c.beginPath();
+      c.ellipse(-domeR * 0.42, domeR * 0.14, domeR * 0.14, domeR * 0.09, 0, 0, Math.PI * 2);
+      c.ellipse(domeR * 0.42, domeR * 0.14, domeR * 0.14, domeR * 0.09, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Eyes
+      c.strokeStyle = '#334155';
+      c.fillStyle = '#334155';
+      c.lineWidth = clamp(domeR * 0.075, 1.6, 2.6);
+      c.lineCap = 'round';
+      for (var ex = -1; ex <= 1; ex += 2) {
+        var cxEye = ex * eyeOffsetX;
+        if (isBlinking) {
+          c.beginPath();
+          c.arc(cxEye, eyeY + 1, eyeR * 1.15, Math.PI * 0.1, Math.PI * 0.9);
+          c.stroke();
+        } else {
+          c.beginPath();
+          c.arc(cxEye, eyeY, eyeR, 0, Math.PI * 2);
+          c.fill();
+          // Tiny eye catchlight
+          c.fillStyle = '#ffffff';
+          c.beginPath();
+          c.arc(cxEye - eyeR * 0.3, eyeY - eyeR * 0.3, eyeR * 0.35, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#334155';
+        }
+      }
+
+      // Gentle smile -> joyful grin when spinning or celebrating
+      var smileY = domeR * 0.14;
+      var smileW = joyful ? domeR * 0.30 : domeR * 0.22;
+      c.beginPath();
+      if (joyful) {
+        c.arc(0, smileY - smileW * 0.15, smileW, 0.15 * Math.PI, 0.85 * Math.PI);
+        c.closePath();
+        c.fillStyle = '#fb7185';
+        c.fill();
+        c.strokeStyle = '#334155';
+        c.stroke();
+      } else {
+        c.arc(0, smileY - smileW * 0.25, smileW, 0.2 * Math.PI, 0.8 * Math.PI);
+        c.strokeStyle = '#334155';
+        c.stroke();
+      }
+    }
+
+    c.restore();
+  }
+
+  // 11. Hanging Beaded Brass Pull-Chain (drawn ON TOP of blades!)
+  function drawPullChain(c, state, m, nowMs) {
+    var pc = getPullChainGeometry(state, m, nowMs);
+    var pulsing = state.pulseChainUntil && (nowMs || 0) < state.pulseChainUntil;
+    var pulse = pulsing ? (0.5 + 0.5 * Math.sin((nowMs || 0) * 0.008)) : 0;
+
+    c.save();
+
+    // Soft golden invitation glow when fan is ready to spin
+    if (pulsing) {
+      var glowGrad = c.createRadialGradient(pc.fobX, pc.fobY, pc.fobR * 0.4, pc.fobX, pc.fobY, pc.fobR * (2.2 + 0.45 * pulse));
+      glowGrad.addColorStop(0, 'rgba(250, 204, 21, ' + (0.65 + 0.2 * pulse).toFixed(3) + ')');
+      glowGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      c.fillStyle = glowGrad;
+      c.beginPath();
+      c.arc(pc.fobX, pc.fobY, pc.fobR * (2.2 + 0.45 * pulse), 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Small brass eyelet grommet at motor housing anchor
+    c.fillStyle = '#b4821f';
+    c.beginPath();
+    c.arc(pc.anchorX, pc.anchorY, 4.2, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = '#fef3c7';
+    c.lineWidth = 1.2;
+    c.stroke();
+
+    // Slight quadratic chain curve from anchor to fob
+    var ctrlX = lerp(pc.anchorX, pc.fobX, 0.38);
+    var ctrlY = lerp(pc.anchorY, pc.fobY, 0.52);
+
+    // Subtle chain drop shadow
+    c.strokeStyle = 'rgba(120, 106, 82, 0.22)';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(pc.anchorX + 3, pc.anchorY + 3);
+    c.quadraticCurveTo(ctrlX + 3, ctrlY + 3, pc.fobX + 3, pc.fobY - pc.fobR * 0.6 + 3);
+    c.stroke();
+
+    // Connector wire beneath beads
+    c.strokeStyle = '#926c1c';
+    c.lineWidth = 1.8;
+    c.beginPath();
+    c.moveTo(pc.anchorX, pc.anchorY);
+    c.quadraticCurveTo(ctrlX, ctrlY, pc.fobX, pc.fobY - pc.fobR * 0.7);
+    c.stroke();
+
+    // Gleaming metallic brass beads spaced along the curve
+    var totalLen = Math.hypot(pc.fobX - pc.anchorX, (pc.fobY - pc.fobR * 0.7) - pc.anchorY);
+    var beadStep = 8.5;
+    var beadCount = Math.max(4, Math.floor(totalLen / beadStep));
+    for (var b = 1; b <= beadCount; b++) {
+      var bt = b / (beadCount + 1);
+      var omt = 1 - bt;
+      var bx = omt * omt * pc.anchorX + 2 * omt * bt * ctrlX + bt * bt * pc.fobX;
+      var by = omt * omt * pc.anchorY + 2 * omt * bt * ctrlY + bt * bt * (pc.fobY - pc.fobR * 0.7);
+
+      c.fillStyle = '#d4a644';
+      c.beginPath();
+      c.arc(bx, by, 2.7, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#fef9c3';
+      c.beginPath();
+      c.arc(bx - 0.8, by - 0.8, 1.0, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Chunky, lovable wooden acorn / fan pull fob
+    var fx = pc.fobX;
+    var fy = pc.fobY;
+    var fr = pc.fobR;
+    var tilt = clamp((pc.fobX - pc.anchorX) * 0.012, -0.25, 0.25);
+
+    c.translate(fx, fy);
+    c.rotate(tilt);
+
+    // Drop shadow under fob
+    c.fillStyle = 'rgba(15, 23, 42, 0.20)';
+    c.beginPath();
+    c.ellipse(2, 3.5, fr * 0.82, fr * 1.08, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Brass top cap collar
+    c.fillStyle = '#e2b95b';
+    c.beginPath();
+    c.ellipse(0, -fr * 0.82, fr * 0.42, fr * 0.24, 0, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = '#785616';
+    c.lineWidth = 1.4;
+    c.stroke();
+
+    // Wooden acorn body
+    var woodGrad = c.createRadialGradient(-fr * 0.25, -fr * 0.2, fr * 0.1, 0, 0, fr * 1.15);
+    woodGrad.addColorStop(0, '#f5d0a9');
+    woodGrad.addColorStop(0.55, '#c68642');
+    woodGrad.addColorStop(1, '#7c4a1d');
+    c.fillStyle = woodGrad;
+    c.beginPath();
+    c.moveTo(0, -fr * 0.85);
+    c.bezierCurveTo(fr * 0.92, -fr * 0.72, fr * 0.95, fr * 0.55, 0, fr * 1.08);
+    c.bezierCurveTo(-fr * 0.95, fr * 0.55, -fr * 0.92, -fr * 0.72, 0, -fr * 0.85);
+    c.closePath();
+    c.fill();
+
+    c.strokeStyle = pulsing ? '#f59e0b' : '#5c3410';
+    c.lineWidth = pulsing ? 2.6 : 1.8;
+    c.stroke();
+
+    // Subtle wood highlight & cute breeze swirl icon on fob
+    c.strokeStyle = 'rgba(255, 248, 231, 0.72)';
+    c.lineWidth = 1.6;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(0, fr * 0.08, fr * 0.34, Math.PI * 0.2, Math.PI * 1.55);
+    c.stroke();
+    c.beginPath();
+    c.arc(0, fr * 0.08, fr * 0.16, Math.PI * 0.9, Math.PI * 2.1);
+    c.stroke();
+
+    c.restore();
+  }
+
+  // 12. Dragging Previews (Blade & Sticker)
+  function drawDraggingBlade(c, state, m, nowMs) {
+    var drag = state.draggingBlade;
+    if (!drag) return;
+    var dx = drag.x !== undefined ? drag.x : drag.canvasX;
+    var dy = drag.y !== undefined ? drag.y : drag.canvasY;
+    if (typeof dx !== 'number' || typeof dy !== 'number') return;
+
+    var pulse = 1 + 0.08 * Math.sin((nowMs || 0) * 0.01);
+    var col = resolveColor(drag.colorId || 'blue');
+    var nextCount = Math.max(1, (state.bladeCount || 0) + 1);
+    var wf = getBladeWidthFactor(nextCount);
+
+    // Soft glowing snap-target ring at hub
+    c.save();
+    var targetR = m.hubRadius * 1.48 * pulse;
+    var snapGrad = c.createRadialGradient(m.cx, m.cy, m.hubRadius * 0.6, m.cx, m.cy, targetR);
+    snapGrad.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+    snapGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    c.fillStyle = snapGrad;
+    c.beginPath();
+    c.arc(m.cx, m.cy, targetR, 0, Math.PI * 2);
+    c.fill();
+
+    c.setLineDash([6, 5]);
+    c.strokeStyle = 'rgba(217, 119, 6, 0.72)';
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.arc(m.cx, m.cy, m.hubRadius * 1.28 * pulse, 0, Math.PI * 2);
+    c.stroke();
+    c.setLineDash([]);
+    c.restore();
+
+    // Semi-translucent dragged blade following pointer
+    c.save();
+    c.globalAlpha = 0.88;
+    c.translate(dx, dy);
+    c.rotate(-Math.PI / 2);
+    c.scale(0.86, 0.86);
+    c.translate(-m.bladeRadius * 0.58, 0);
+    drawSingleCeilingBlade(c, m, col, wf, false, false, false, nowMs);
+    c.restore();
   }
 
   function drawDraggingSticker(c, state, m, nowMs) {
@@ -24536,70 +23954,7 @@ window.ToddlerLearningHub = {
     drawDieCutSticker(c, dx, dy - 6, drag.emoji, 1.14, dragR);
   }
 
-  // 7. Optional Translucent Safety Cage
-  function drawSafetyCage(c, m, geo) {
-    var cageR = m.bladeRadius * 1.07;
-    var innerR = m.hubRadius * 1.05;
-
-    c.save();
-    c.translate(geo.headCx, geo.headCy);
-    c.scale(geo.headScaleX, 1);
-
-    c.strokeStyle = 'rgba(255, 255, 255, 0.56)';
-    c.lineWidth = 2;
-    for (var s = 0; s < 12; s++) {
-      var a = (s * Math.PI * 2) / 12;
-      c.beginPath();
-      c.moveTo(Math.cos(a) * innerR, Math.sin(a) * innerR);
-      c.lineTo(Math.cos(a) * cageR, Math.sin(a) * cageR);
-      c.stroke();
-    }
-
-    var ringFracs = [0.40, 0.62, 0.82];
-    for (var r = 0; r < ringFracs.length; r++) {
-      var rr = cageR * ringFracs[r];
-      c.strokeStyle = 'rgba(148, 163, 184, 0.42)';
-      c.lineWidth = 3;
-      c.beginPath();
-      c.arc(0, 0, rr, 0, Math.PI * 2);
-      c.stroke();
-
-      c.strokeStyle = 'rgba(255, 255, 255, 0.66)';
-      c.lineWidth = 1.5;
-      c.beginPath();
-      c.arc(0, 0, rr, 0, Math.PI * 2);
-      c.stroke();
-    }
-
-    c.strokeStyle = 'rgba(100, 116, 139, 0.55)';
-    c.lineWidth = 5.5;
-    c.beginPath();
-    c.arc(0, 0, cageR, 0, Math.PI * 2);
-    c.stroke();
-
-    c.strokeStyle = 'rgba(248, 250, 252, 0.82)';
-    c.lineWidth = 2.5;
-    c.beginPath();
-    c.arc(0, 0, cageR, 0, Math.PI * 2);
-    c.stroke();
-
-    for (var cl = 0; cl < 4; cl++) {
-      var ca = cl * (Math.PI * 0.5);
-      c.save();
-      c.rotate(ca);
-      roundRectPath(c, cageR - 5, -6, 10, 12, 3);
-      c.fillStyle = '#e2e8f0';
-      c.fill();
-      c.strokeStyle = '#64748b';
-      c.lineWidth = 1.4;
-      c.stroke();
-      c.restore();
-    }
-
-    c.restore();
-  }
-
-  // 8. Sparkle Burst Particles
+  // 13. Sparkle Burst Particles
   function spawnSparkles(x, y, color, count) {
     var total = typeof count === 'number' ? count : 14;
     var baseCol = color ? resolveColor(color) : null;
@@ -24636,7 +23991,7 @@ window.ToddlerLearningHub = {
         continue;
       }
       p.vy += 190 * dt;
-      p.vx *= (1 - 1.5 * dt);
+      p.vx *= Math.max(0, 1 - 1.5 * dt);
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.rot += p.vRot * dt;
@@ -24657,123 +24012,6 @@ window.ToddlerLearningHub = {
     c.restore();
   }
 
-  // 9. Pedagogical 1-to-1 Counting Badges (at inner 0.43 * R)
-  function drawBladeCountingBadges(c, state, m, geo, bladeCount, bladeAngleFn, nowMs) {
-    if (bladeCount <= 0) return;
-
-    var countingProgress = typeof state.countingProgress === 'number' ? state.countingProgress : 0;
-    var isTapCounting = countingProgress > 0;
-    var countedOrder = Array.isArray(state.countedOrder) ? state.countedOrder : null;
-    var showNumbers = state.showBladeNumbers !== false;
-
-    if (!isTapCounting && !showNumbers) return;
-
-    var speedAbs = Math.abs(state.angularVelocity || 0);
-    var rpmNorm = typeof state.rpmNorm === 'number' ? clamp(state.rpmNorm, 0, 1) : clamp(speedAbs / 12, 0, 1);
-    var badgeAlpha = (!isTapCounting && state.speedLevel >= 2 && rpmNorm > 0.78)
-      ? 0.55
-      : 1.0;
-
-    var baseBadgeR = clamp(m.bladeRadius * 0.11, 12, 19);
-
-    c.save();
-    c.globalAlpha = badgeAlpha;
-
-    for (var n = 0; n < bladeCount; n++) {
-      var na = bladeAngleFn(n);
-      var popN = (state.bladePopScales && typeof state.bladePopScales[n] === 'number') ? state.bladePopScales[n] : 1;
-      var hiN = state.highlightedBlade === n;
-      var scaleN = popN * (hiN ? 1.12 : 1.0);
-      var nr = m.bladeRadius * 0.43 * scaleN;
-      var bx = geo.headCx + Math.cos(na) * nr * geo.headScaleX;
-      var by = geo.headCy + Math.sin(na) * nr;
-      var bCol = resolveColor((state.bladeColors && state.bladeColors[n]) || 'blue');
-
-      var tapOrderNum = (countedOrder && typeof countedOrder[n] === 'number') ? countedOrder[n] : 0;
-
-      if (isTapCounting) {
-        if (tapOrderNum > 0) {
-          // Already-counted blade: bright glowing golden ring + oversized badge with tapOrderNum
-          var bigR = baseBadgeR * 1.24;
-          var glowGrad = c.createRadialGradient(bx, by, bigR * 0.4, bx, by, bigR * 1.65);
-          glowGrad.addColorStop(0, 'rgba(250, 204, 21, 0.72)');
-          glowGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
-          c.fillStyle = glowGrad;
-          c.beginPath();
-          c.arc(bx, by, bigR * 1.65, 0, Math.PI * 2);
-          c.fill();
-
-          c.fillStyle = 'rgba(15, 23, 42, 0.22)';
-          c.beginPath();
-          c.arc(bx, by + 2, bigR, 0, Math.PI * 2);
-          c.fill();
-
-          var goldGrad = c.createRadialGradient(bx - bigR * 0.25, by - bigR * 0.3, 2, bx, by, bigR);
-          goldGrad.addColorStop(0, '#fef9c3');
-          goldGrad.addColorStop(0.6, '#fde047');
-          goldGrad.addColorStop(1, '#f59e0b');
-          c.fillStyle = goldGrad;
-          c.beginPath();
-          c.arc(bx, by, bigR, 0, Math.PI * 2);
-          c.fill();
-
-          c.strokeStyle = '#b45309';
-          c.lineWidth = 2.8;
-          c.stroke();
-
-          c.fillStyle = '#0f172a';
-          c.font = '900 ' + Math.round(bigR * 1.16) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          c.fillText(String(tapOrderNum), bx, by + 0.5);
-        } else {
-          // Remaining uncounted blade: gentle soft pulsing dotted circle
-          var pulseScale = 1 + 0.10 * Math.sin((nowMs || 0) * 0.006 + n);
-          var dotR = baseBadgeR * 0.96 * pulseScale;
-
-          c.fillStyle = 'rgba(255, 255, 255, 0.55)';
-          c.beginPath();
-          c.arc(bx, by, dotR, 0, Math.PI * 2);
-          c.fill();
-
-          c.save();
-          c.setLineDash([4, 4]);
-          c.strokeStyle = '#f59e0b';
-          c.lineWidth = 2.4;
-          c.beginPath();
-          c.arc(bx, by, dotR, 0, Math.PI * 2);
-          c.stroke();
-          c.setLineDash([]);
-          c.restore();
-        }
-      } else if (showNumbers) {
-        // Standard upright numeral badge at 0.43 * R
-        var r = hiN ? baseBadgeR * 1.15 : baseBadgeR;
-        c.fillStyle = 'rgba(15, 23, 42, 0.18)';
-        c.beginPath();
-        c.arc(bx, by + 1.5, r, 0, Math.PI * 2);
-        c.fill();
-
-        c.fillStyle = hiN ? '#fef08a' : 'rgba(255, 255, 255, 0.96)';
-        c.beginPath();
-        c.arc(bx, by, r, 0, Math.PI * 2);
-        c.fill();
-
-        c.strokeStyle = hiN ? '#ca8a04' : bCol.stroke;
-        c.lineWidth = hiN ? 2.8 : 2.1;
-        c.stroke();
-
-        c.fillStyle = '#0f172a';
-        c.font = '800 ' + Math.round(r * 1.14) + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.fillText(String(n + 1), bx, by + 0.5);
-      }
-    }
-
-    c.restore();
-  }
-
   // Main 60fps render function
   function renderFrame(state, dt, nowMs) {
     if (!canvas || !ctx) return;
@@ -24785,7 +24023,7 @@ window.ToddlerLearningHub = {
     lastRenderMs = now;
 
     if (canvas.clientWidth && canvas.clientHeight) {
-      var expectedDpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+      var expectedDpr = getDpr();
       if (
         Math.abs(canvas.width - Math.round(canvas.clientWidth * expectedDpr)) > 2 ||
         Math.abs(canvas.height - Math.round(canvas.clientHeight * expectedDpr)) > 2
@@ -24795,63 +24033,53 @@ window.ToddlerLearningHub = {
     }
 
     var m = metrics;
-    var geo = getStyleGeometry(s, m);
+    var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 0);
+    var widthFactor = getBladeWidthFactor(Math.max(1, bladeCount));
+    var isTapCounting = typeof s.countingProgress === 'number' && s.countingProgress > 0;
+    var countedOrder = Array.isArray(s.countedOrder) ? s.countedOrder : null;
 
     ctx.save();
     ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
 
-    // 1. Calm Backdrop
-    drawBackdrop(ctx, s, m, geo, now);
+    // 1. Cozy Ceiling Backdrop + Plaster Medallion + Warm Lamp Glow
+    drawCeilingBackdrop(ctx, s, m, now);
 
-    // 2. Wind ribbons, iridescent bubbles, soft wind sparkles
-    updateAndDrawWind(ctx, s, m, geo, safeDt, now);
+    // 2. Gentle Swirling Ceiling Breeze Effects
+    updateAndDrawCeilingBreeze(ctx, s, m, safeDt, now);
 
-    // 3. Fan body / stand / mount + body stickers
-    drawFanBody(ctx, s, m, geo, now);
-    drawStickers(ctx, s, m, geo, now, 'body');
+    // 3. Soft Ceiling Shadow under fan
+    drawCeilingShadow(ctx, s, m, bladeCount);
 
-    // 4. Fan blades + speed-2 motion blur
-    var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 3);
-    var baseAngle = s.angle || 0;
-    var bladeShape = s.bladeShape || 'classic';
-    var widthFactor = getBladeWidthFactor(Math.max(1, bladeCount));
-    var isTapCounting = (typeof s.countingProgress === 'number' && s.countingProgress > 0);
-    var countedOrder = Array.isArray(s.countedOrder) ? s.countedOrder : null;
+    // 4. Empty Dotted Blade Slots (Guided mode / empty Build mode)
+    drawEmptySlots(ctx, s, m, now);
 
-    function bladeAngleAt(idx) {
-      return baseAngle + (idx * (Math.PI * 2)) / Math.max(1, bladeCount);
-    }
-
+    // 5. Fast-Speed Motion Blur + Attached Ceiling-Fan Blades
     if (bladeCount > 0) {
-      drawMotionBlur(ctx, s, m, geo, bladeCount, bladeAngleAt);
+      drawMotionBlur(ctx, s, m, bladeCount);
 
       for (var i = 0; i < bladeCount; i++) {
-        var bAngle = bladeAngleAt(i);
+        var bAngle = getBladeWorldAngle(s, i, bladeCount);
         var popS = (s.bladePopScales && typeof s.bladePopScales[i] === 'number')
           ? s.bladePopScales[i]
           : 1;
         var isHighlighted = s.highlightedBlade === i;
         var isOrderedCounted = !!(isTapCounting && countedOrder && countedOrder[i] > 0);
-        var isCounted = isOrderedCounted || !!(s.countedBlades && s.countedBlades[i]);
         var needsTapPulse = isTapCounting && !isOrderedCounted;
         var scaleBoost = popS * (isHighlighted ? 1.12 : 1.0);
         var colId = (s.bladeColors && s.bladeColors[i]) || 'blue';
         var col = resolveColor(colId);
 
         ctx.save();
-        ctx.translate(geo.headCx, geo.headCy);
-        ctx.scale(geo.headScaleX, 1);
+        ctx.translate(m.cx, m.cy);
         ctx.rotate(bAngle);
         ctx.scale(scaleBoost, scaleBoost);
-        drawSingleBlade(
+        drawSingleCeilingBlade(
           ctx,
-          bladeShape,
-          m.hubRadius * 0.65,
-          m.bladeRadius,
+          m,
           col,
           widthFactor,
           isHighlighted,
-          isCounted,
+          isOrderedCounted,
           needsTapPulse,
           now
         );
@@ -24859,25 +24087,27 @@ window.ToddlerLearningHub = {
       }
     }
 
-    // 5. Upright Blade Number Badges & Tap-to-Count Feedback (at 0.43 * R)
-    drawBladeCountingBadges(ctx, s, m, geo, bladeCount, bladeAngleAt, now);
+    // 6. Flying Blades snapping from tray onto hub
+    drawFlyingBlades(ctx, s, m);
 
-    // 6. Blade Stickers rendered AFTER blade number badges (at 0.75 * R) so stickers are never obscured
-    drawStickers(ctx, s, m, geo, now, 'blade');
+    // 7. Upright Blade Number Badges (at 0.45 * bladeRadius)
+    drawBladeCountingBadges(ctx, s, m, bladeCount, now);
 
-    // 7. Center Hub + Friendly Storybook Face (auto-hidden if hub sticker present) + Hub Stickers
-    drawHub(ctx, s, m, geo, now);
-    drawStickers(ctx, s, m, geo, now, 'hub');
+    // 8. Blade Stickers rendered AFTER blade number badges (at 0.75 * bladeRadius)
+    drawStickers(ctx, s, m, now, 'blade');
 
-    // 8. Optional Translucent Safety Cage
-    if (s.cageOn === true) {
-      drawSafetyCage(ctx, m, geo);
-    }
+    // 9. Center Motor Housing + Frosted Light Globe + Hub Stickers
+    drawMotorHousingAndGlobe(ctx, s, m, now);
+    drawStickers(ctx, s, m, now, 'hub');
 
-    // 9. Floating Dragging Sticker
+    // 10. Hanging Beaded Brass Pull-Chain (ON TOP of blades!)
+    drawPullChain(ctx, s, m, now);
+
+    // 11. Dragging Previews
+    drawDraggingBlade(ctx, s, m, now);
     drawDraggingSticker(ctx, s, m, now);
 
-    // 10. Burst Sparkles
+    // 12. Burst Sparkles
     updateAndDrawBurstSparkles(ctx, safeDt);
 
     ctx.restore();
@@ -24892,47 +24122,39 @@ window.ToddlerLearningHub = {
     return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
   }
 
+  // Hit testing in exact priority order: pullchain -> hub -> blade -> slot -> bg
   function hitTest(canvasX, canvasY, state) {
     var s = state || {};
     var m = metrics;
-    var geo = getStyleGeometry(s, m);
+    var now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     var result = {
       zone: 'bg',
       bladeIndex: -1,
-      speedLevel: -1,
+      slotIndex: -1,
       localX: 0,
       localY: 0,
       radiusRatio: 0,
       angleOffset: 0
     };
 
-    // 1. Speed Buttons (Desk / Pedestal - 3 big toddler-friendly buttons: 0, 1, 2)
-    for (var i = 0; i < geo.speedBtns.length; i++) {
-      var btn = geo.speedBtns[i];
-      if (Math.hypot(canvasX - btn.cx, canvasY - btn.cy) <= btn.hitR) {
-        result.zone = 'speedBtn';
-        result.speedLevel = btn.speedLevel;
-        return result;
-      }
+    // 1. Pull-chain (generous 28px+ hit pad along chain & wooden fob)
+    var pc = getPullChainGeometry(s, m, now);
+    var distChain = pointToSegmentDist(
+      canvasX, canvasY,
+      pc.anchorX, pc.anchorY,
+      pc.fobX, pc.fobY + pc.fobR * 0.65
+    );
+    var distFob = Math.hypot(canvasX - pc.fobX, canvasY - pc.fobY);
+    if (distChain <= pc.hitPad || distFob <= pc.hitPad) {
+      result.zone = 'pullchain';
+      result.localX = (canvasX - pc.fobX) / Math.max(1, pc.fobR);
+      result.localY = (canvasY - pc.fobY) / Math.max(1, pc.fobR);
+      return result;
     }
 
-    // 2. Pull chain (Ceiling fan)
-    if (geo.style === 'ceiling' && geo.pullChain) {
-      var pc = geo.pullChain;
-      var distChain = pointToSegmentDist(
-        canvasX, canvasY,
-        pc.x, pc.topY,
-        pc.x, pc.bottomY + pc.fobR
-      );
-      if (distChain <= pc.hitPad) {
-        result.zone = 'pullchain';
-        return result;
-      }
-    }
-
-    // 3. Center Hub
-    var hdx = (canvasX - geo.headCx) / geo.headScaleX;
-    var hdy = canvasY - geo.headCy;
+    // 2. Center Hub (dist <= hubRadius * 1.15)
+    var hdx = canvasX - m.cx;
+    var hdy = canvasY - m.cy;
     var hubDist = Math.hypot(hdx, hdy);
     if (hubDist <= m.hubRadius * 1.15) {
       var ang = -(s.angle || 0);
@@ -24947,16 +24169,16 @@ window.ToddlerLearningHub = {
       return result;
     }
 
-    // 4. Blades
-    var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 3);
-    if (bladeCount > 0 && hubDist > m.hubRadius * 0.85 && hubDist <= m.bladeRadius * 1.16) {
-      var tapAngle = Math.atan2(hdy, hdx);
-      var baseAngle = s.angle || 0;
+    // 3. Blades (using state.bladeAngles[i] so hit testing matches exact rendered blades)
+    var bladeCount = Math.max(0, s.bladeCount !== undefined ? s.bladeCount : 0);
+    var tapAngle = Math.atan2(hdy, hdx);
+
+    if (bladeCount > 0 && hubDist > m.hubRadius * 0.80 && hubDist <= m.bladeRadius * 1.16) {
       var bestIdx = -1;
       var bestOffset = Infinity;
 
       for (var b = 0; b < bladeCount; b++) {
-        var bAngle = baseAngle + (b * (Math.PI * 2)) / bladeCount;
+        var bAngle = getBladeWorldAngle(s, b, bladeCount);
         var diff = normalizeAngle(tapAngle - bAngle);
         if (Math.abs(diff) < Math.abs(bestOffset)) {
           bestOffset = diff;
@@ -24972,8 +24194,8 @@ window.ToddlerLearningHub = {
         var effR = m.bladeRadius * popS * hiS;
         var ratio = hubDist / effR;
         var wf = getBladeWidthFactor(bladeCount);
-        var maxSlotHalf = Math.PI / bladeCount;
-        var baseShapeHalf = ratio < 0.45 ? 0.56 : (ratio < 0.85 ? 0.48 : 0.38);
+        var maxSlotHalf = bladeCount > 1 ? (Math.PI / bladeCount) : 0.56;
+        var baseShapeHalf = ratio < 0.45 ? 0.52 : (ratio < 0.85 ? 0.44 : 0.36);
         var hitHalfAngle = Math.min(maxSlotHalf, baseShapeHalf * wf);
 
         if (ratio <= 1.14 && Math.abs(bestOffset) <= hitHalfAngle) {
@@ -24988,28 +24210,36 @@ window.ToddlerLearningHub = {
       }
     }
 
-    // 5. Fan Body / Stand / Mount
-    for (var r = 0; r < geo.bodyRects.length; r++) {
-      var br = geo.bodyRects[r];
-      var hitBody = false;
-      if (br.type === 'rect') {
-        hitBody = canvasX >= br.x && canvasX <= br.x + br.w &&
-                  canvasY >= br.y && canvasY <= br.y + br.h;
-      } else if (br.type === 'ellipse') {
-        var ex = (canvasX - br.cx) / br.rx;
-        var ey = (canvasY - br.cy) / br.ry;
-        hitBody = (ex * ex + ey * ey) <= 1.0;
-      } else if (br.type === 'ring') {
-        var rdx = (canvasX - br.cx) / (br.scaleX || 1);
-        var rdy = canvasY - br.cy;
-        var rd = Math.hypot(rdx, rdy);
-        hitBody = rd >= br.innerR && rd <= br.outerR;
+    // 4. Empty Dotted Slots (guided mode or build mode when bladeCount === 0)
+    var slots = getEmptySlots(s);
+    if (slots.length > 0 && hubDist > m.hubRadius * 0.78 && hubDist <= m.bladeRadius * 1.14) {
+      var bestSlot = null;
+      var bestSlotOffset = Infinity;
+
+      for (var k = 0; k < slots.length; k++) {
+        var sDiff = normalizeAngle(tapAngle - slots[k].angle);
+        if (Math.abs(sDiff) < Math.abs(bestSlotOffset)) {
+          bestSlotOffset = sDiff;
+          bestSlot = slots[k];
+        }
       }
-      if (hitBody) {
-        result.zone = 'body';
-        result.localX = (canvasX - m.cx) / m.bladeRadius;
-        result.localY = (canvasY - geo.baseY) / m.bladeRadius;
-        return result;
+
+      if (bestSlot) {
+        var sRatio = hubDist / m.bladeRadius;
+        var slotRefCount = (s.mode === 'guided' && s.targetBladeCount > 0) ? s.targetBladeCount : 1;
+        var maxSlotGap = slotRefCount > 1 ? (Math.PI / slotRefCount) : 0.56;
+        var slotShapeHalf = sRatio < 0.45 ? 0.50 : (sRatio < 0.85 ? 0.42 : 0.35);
+        var slotHitHalf = Math.min(maxSlotGap, slotShapeHalf * bestSlot.widthFactor);
+
+        if (Math.abs(bestSlotOffset) <= slotHitHalf) {
+          result.zone = 'slot';
+          result.slotIndex = bestSlot.slotIndex;
+          result.radiusRatio = sRatio;
+          result.angleOffset = bestSlotOffset;
+          result.localX = Math.cos(bestSlotOffset) * sRatio;
+          result.localY = Math.sin(bestSlotOffset) * sRatio;
+          return result;
+        }
       }
     }
 
@@ -25035,46 +24265,63 @@ window.ToddlerLearningHub = {
   // ===========================================================================
   // CONSTANTS & CONFIGURATION
   // ===========================================================================
-  const STORAGE_KEY = 'tlh_fan_workshop_v2';
-  const SPEED_RAD_PER_SEC = [0, 3.4, 12.5];
-  const MAX_SPEED_RAD = 12.5;
+  const STORAGE_KEY = 'tlh_fan_workshop_v3';
+  const SPEED_RAD_PER_SEC = [0, 3.2, 9.6];
+  const MAX_SPEED_RAD = 9.6;
   const MAX_STICKERS = 24;
-  const COUNT_STEP_MS = 720;
+  const FLY_DURATION_MS = 240;
+  const COUNT_STEP_MS = 700;
   const COUNT_RESET_DELAY_MS = 2400;
-  const ORDER_ADVANCE_MS = 2400;
+  const GUIDED_ADVANCE_MS = 2900;
 
-  const DEFAULT_DESIGN = {
-    bladeCount: 3,
-    bladeColors: ['blue', 'blue', 'blue'],
-    bladeShape: 'classic',
-    fanStyle: 'desk',
-    bodyColor: 'blue',
-    hubColor: 'yellow',
-    cageOn: false,
-    oscillateOn: false,
+  const TRAY_COLOR_IDS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+  const GUIDED_SEQUENCE = [2, 3, 1, 4, 5, 3, 6, 4, 7, 5, 8, 9, 10];
+
+  const DEFAULT_STATE = {
+    bladeCount: 0,
+    bladeColors: [],
+    lightOn: true,
     speedLevel: 0,
     stickers: [],
     stars: 0
   };
 
   // ===========================================================================
-  // MODULE ACCESSORS
+  // MODULE ACCESSORS & SETTINGS HELPERS
   // ===========================================================================
   function getData() {
     return FW.Data || {
-      COLORS: [{ id: 'blue', name: 'Blue', hex: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', stroke: '#1e40af' }],
-      BLADE_SHAPES: [{ id: 'classic', name: 'Classic', icon: '🌀' }],
-      FAN_STYLES: [{ id: 'desk', name: 'Desk Fan', icon: '🌀' }],
-      STICKERS: [{ id: 'star', name: 'Star', emoji: '⭐' }],
-      getColorById: (id) => ({ id: id || 'blue', name: 'Blue', hex: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', stroke: '#1e40af' }),
-      getBladeShapeById: (id) => ({ id: id || 'classic', name: 'Classic', icon: '🌀' }),
-      getFanStyleById: (id) => ({ id: id || 'desk', name: 'Desk Fan', icon: '🌀' }),
-      getStickerById: (id) => ({ id: id || 'star', name: 'Star', emoji: '⭐' }),
-      getNumberWord: (n) => {
+      COLORS: [
+        { id: 'red', name: 'Red', hex: '#ef4444', light: '#fca5a5', dark: '#b91c1c', stroke: '#991b1b', text: '#ffffff' },
+        { id: 'orange', name: 'Orange', hex: '#f97316', light: '#fdba74', dark: '#c2410c', stroke: '#9a3412', text: '#ffffff' },
+        { id: 'yellow', name: 'Yellow', hex: '#eab308', light: '#fde047', dark: '#a16207', stroke: '#854d0e', text: '#0f172a' },
+        { id: 'green', name: 'Green', hex: '#22c55e', light: '#86efac', dark: '#15803d', stroke: '#166534', text: '#ffffff' },
+        { id: 'blue', name: 'Blue', hex: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8', stroke: '#1e40af', text: '#ffffff' },
+        { id: 'purple', name: 'Purple', hex: '#a855f7', light: '#d8b4fe', dark: '#7e22ce', stroke: '#6b21a8', text: '#ffffff' }
+      ],
+      STICKERS: [
+        { id: 'star', name: 'Star', emoji: '⭐' },
+        { id: 'heart', name: 'Heart', emoji: '❤️' },
+        { id: 'rainbow', name: 'Rainbow', emoji: '🌈' },
+        { id: 'dino', name: 'Dino', emoji: '🦖' },
+        { id: 'rocket', name: 'Rocket', emoji: '🚀' },
+        { id: 'butterfly', name: 'Butterfly', emoji: '🦋' },
+        { id: 'flower', name: 'Flower', emoji: '🌸' },
+        { id: 'sun', name: 'Sun', emoji: '☀️' }
+      ],
+      getColorById: function (id) {
+        return this.COLORS.find((c) => c.id === id) || this.COLORS[4] || this.COLORS[0];
+      },
+      getStickerById: function (id) {
+        return this.STICKERS.find((s) => s.id === id) || this.STICKERS[0];
+      },
+      getNumberWord: function (n) {
+        if (window.tlhNumberToWords && typeof window.tlhNumberToWords === 'function') {
+          return window.tlhNumberToWords(n);
+        }
         const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
         return words[n] || String(n);
-      },
-      getOrder: () => ({ id: 'order_1', prompt: 'Build a fan with 4 blades!', checks: [{ type: 'blades', value: 4, label: '4 Blades' }] })
+      }
     };
   }
 
@@ -25084,6 +24331,24 @@ window.ToddlerLearningHub = {
 
   function getRenderer() {
     return FW.Renderer || null;
+  }
+
+  function getTrayColors() {
+    const Data = getData();
+    const all = Array.isArray(Data.COLORS) ? Data.COLORS : [];
+    const ordered = [];
+    TRAY_COLOR_IDS.forEach((id) => {
+      const found = all.find((c) => c.id === id);
+      if (found) ordered.push(found);
+    });
+    if (ordered.length > 0) return ordered.slice(0, 6);
+    return all.slice(0, 6);
+  }
+
+  function getTrayStickers() {
+    const Data = getData();
+    const all = Array.isArray(Data.STICKERS) ? Data.STICKERS : [];
+    return all.slice(0, 8);
   }
 
   function getAppSettings() {
@@ -25123,9 +24388,14 @@ window.ToddlerLearningHub = {
     return true;
   }
 
+  function normalizeModeName(mode) {
+    if (mode === 'guided' || mode === 'orders') return 'guided';
+    return 'build';
+  }
+
   function getDefaultMode() {
     const s = getAppSettings();
-    return s.fanDefaultMode === 'orders' ? 'orders' : 'build';
+    return normalizeModeName(s.fanDefaultMode);
   }
 
   function isFanActive() {
@@ -25140,33 +24410,32 @@ window.ToddlerLearningHub = {
   // STATE
   // ===========================================================================
   const state = {
-    // Persisted design fields
-    bladeCount: DEFAULT_DESIGN.bladeCount,
-    bladeColors: DEFAULT_DESIGN.bladeColors.slice(),
-    bladeShape: DEFAULT_DESIGN.bladeShape,
-    fanStyle: DEFAULT_DESIGN.fanStyle,
-    bodyColor: DEFAULT_DESIGN.bodyColor,
-    hubColor: DEFAULT_DESIGN.hubColor,
-    cageOn: DEFAULT_DESIGN.cageOn,
-    oscillateOn: DEFAULT_DESIGN.oscillateOn,
-    speedLevel: DEFAULT_DESIGN.speedLevel,
+    // Persisted fields
+    bladeCount: DEFAULT_STATE.bladeCount,
+    bladeColors: DEFAULT_STATE.bladeColors.slice(),
+    lightOn: DEFAULT_STATE.lightOn,
+    speedLevel: DEFAULT_STATE.speedLevel,
     stickers: [],
     stars: 0,
 
-    // Runtime animation & counting fields passed to Renderer.renderFrame
-    angle: 0,
+    // Runtime animation & interaction fields passed to Renderer.renderFrame
+    mode: 'build',
+    bladeAngles: [],
+    bladePopScales: [],
+    targetBladeCount: 0,
+    angle: -Math.PI / 2,
     angularVelocity: 0,
-    oscPhase: 0,
     pullChainStretch: 0,
-    bladePopScales: [1, 1, 1],
+    pulseChainUntil: 0,
     highlightedBlade: -1,
-    countedBlades: [false, false, false],
-    countedOrder: [0, 0, 0],
+    countedOrder: [],
     countingProgress: 0,
     showBladeNumbers: true,
     windEffects: true,
-    draggingSticker: null,
-    celebratingUntil: 0
+    celebratingUntil: 0,
+    flyingBlades: [],
+    draggingBlade: null,
+    draggingSticker: null
   };
 
   let initialized = false;
@@ -25174,14 +24443,14 @@ window.ToddlerLearningHub = {
   let rAFId = null;
   let lastFrameTime = 0;
 
-  let currentMode = 'build'; // 'build' | 'orders'
-  let activeTab = 'blades';  // 'blades' | 'colors' | 'style' | 'stickers'
-  let selectedColorId = 'blue';
+  let currentMode = 'build'; // 'build' | 'guided'
+  let activeTray = 'blades'; // 'blades' | 'stickers'
   let selectedStickerId = null;
 
-  let orderIndex = 0;
-  let currentOrder = null;
-  let orderCompletedLock = false;
+  let guidedIndex = 0;
+  let guidedCompletedLock = false;
+  let guidedPromptText = '';
+  let lastGuidedTarget = 0;
   let lastAppliedDefaultMode = null;
 
   let isCountingTour = false;
@@ -25192,8 +24461,8 @@ window.ToddlerLearningHub = {
 
   const activeTimers = new Set();
 
-  // Pointer interaction state
-  let fanDrag = {
+  // Pointer interaction states
+  const fanDrag = {
     active: false,
     pointerId: null,
     startX: 0,
@@ -25206,7 +24475,18 @@ window.ToddlerLearningHub = {
     initialHit: null
   };
 
-  let stickerDrag = {
+  const bladeDrag = {
+    active: false,
+    pointerId: null,
+    colorId: null,
+    cardEl: null,
+    startX: 0,
+    startY: 0,
+    isDragging: false,
+    ghostEl: null
+  };
+
+  const stickerDrag = {
     active: false,
     pointerId: null,
     stickerId: null,
@@ -25220,7 +24500,7 @@ window.ToddlerLearningHub = {
   const dom = {};
 
   // ===========================================================================
-  // TIMER & PERSISTENCE HELPERS
+  // TIMER, MATH & PERSISTENCE HELPERS
   // ===========================================================================
   function addTimer(fn, delayMs) {
     const id = setTimeout(() => {
@@ -25251,9 +24531,36 @@ window.ToddlerLearningHub = {
     }
   }
 
+  function normalizeAngle(a) {
+    let angle = a % (Math.PI * 2);
+    if (angle > Math.PI) angle -= Math.PI * 2;
+    if (angle < -Math.PI) angle += Math.PI * 2;
+    return angle;
+  }
+
+  function getTargetBladeAngle(index, count, mode, targetCount) {
+    const denom = mode === 'guided' && targetCount > 0 ? targetCount : Math.max(1, count);
+    return (index * Math.PI * 2) / denom;
+  }
+
+  function rebuildBladeAnglesImmediate() {
+    state.bladeAngles = [];
+    for (let i = 0; i < state.bladeCount; i++) {
+      state.bladeAngles.push(getTargetBladeAngle(i, state.bladeCount, state.mode, state.targetBladeCount));
+    }
+  }
+
   function loadState() {
     const Data = getData();
     const maxB = getMaxBlades();
+
+    state.bladeCount = DEFAULT_STATE.bladeCount;
+    state.bladeColors = [];
+    state.lightOn = DEFAULT_STATE.lightOn;
+    state.speedLevel = DEFAULT_STATE.speedLevel;
+    state.stickers = [];
+    state.stars = 0;
+
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -25261,10 +24568,10 @@ window.ToddlerLearningHub = {
         if (parsed && typeof parsed === 'object') {
           const count = parseInt(parsed.bladeCount, 10);
           if (!isNaN(count)) {
-            state.bladeCount = Math.max(1, Math.min(maxB, count));
+            state.bladeCount = Math.max(0, Math.min(maxB, count));
           }
 
-          if (Array.isArray(parsed.bladeColors) && parsed.bladeColors.length > 0) {
+          if (Array.isArray(parsed.bladeColors)) {
             const colors = [];
             for (let i = 0; i < state.bladeCount; i++) {
               const cid = parsed.bladeColors[i] || parsed.bladeColors[parsed.bladeColors.length - 1] || 'blue';
@@ -25275,24 +24582,13 @@ window.ToddlerLearningHub = {
             state.bladeColors = new Array(state.bladeCount).fill('blue');
           }
 
-          if (typeof parsed.bladeShape === 'string') {
-            state.bladeShape = Data.getBladeShapeById(parsed.bladeShape).id;
+          if (typeof parsed.lightOn === 'boolean') {
+            state.lightOn = parsed.lightOn;
           }
-          if (typeof parsed.fanStyle === 'string') {
-            state.fanStyle = Data.getFanStyleById(parsed.fanStyle).id;
-          }
-          if (typeof parsed.bodyColor === 'string') {
-            state.bodyColor = Data.getColorById(parsed.bodyColor).id;
-          }
-          if (typeof parsed.hubColor === 'string') {
-            state.hubColor = Data.getColorById(parsed.hubColor).id;
-          }
-          if (typeof parsed.cageOn === 'boolean') state.cageOn = parsed.cageOn;
-          if (typeof parsed.oscillateOn === 'boolean') state.oscillateOn = parsed.oscillateOn;
 
           const spd = parseInt(parsed.speedLevel, 10);
           if (!isNaN(spd)) {
-            state.speedLevel = Math.max(0, Math.min(2, spd));
+            state.speedLevel = state.bladeCount > 0 ? Math.max(0, Math.min(2, spd)) : 0;
           }
 
           if (Array.isArray(parsed.stickers)) {
@@ -25305,11 +24601,17 @@ window.ToddlerLearningHub = {
                   id: def.id,
                   emoji: st.emoji || def.emoji
                 });
-                if (clean.target === 'blade' && (typeof clean.bladeIndex !== 'number' || clean.bladeIndex >= state.bladeCount)) {
-                  clean.bladeIndex = 0;
+                if (clean.target === 'blade') {
+                  if (state.bladeCount <= 0) {
+                    return null;
+                  }
+                  if (typeof clean.bladeIndex !== 'number' || clean.bladeIndex < 0 || clean.bladeIndex >= state.bladeCount) {
+                    clean.bladeIndex = 0;
+                  }
                 }
                 return clean;
-              });
+              })
+              .filter(Boolean);
           }
 
           const stars = parseInt(parsed.stars, 10);
@@ -25319,33 +24621,35 @@ window.ToddlerLearningHub = {
         }
       }
     } catch (e) {
-      // Ignore corrupt storage and keep defaults
+      // Ignore corrupt storage and retain defaults
     }
 
     if (state.bladeCount > maxB) {
       state.bladeCount = maxB;
       state.bladeColors = state.bladeColors.slice(0, maxB);
     }
+    if (state.bladeCount === 0) {
+      state.speedLevel = 0;
+      state.angularVelocity = 0;
+      state.angle = -Math.PI / 2;
+    }
 
+    rebuildBladeAnglesImmediate();
     state.bladePopScales = new Array(state.bladeCount).fill(1);
-    state.countedBlades = new Array(state.bladeCount).fill(false);
     state.countedOrder = new Array(state.bladeCount).fill(0);
     state.countingProgress = 0;
     state.highlightedBlade = -1;
     state.celebratingUntil = 0;
+    state.pulseChainUntil = 0;
+    state.flyingBlades = [];
   }
 
   function serializeState() {
     return {
       bladeCount: state.bladeCount,
       bladeColors: state.bladeColors.slice(0, state.bladeCount),
-      bladeShape: state.bladeShape,
-      fanStyle: state.fanStyle,
-      bodyColor: state.bodyColor,
-      hubColor: state.hubColor,
-      cageOn: !!state.cageOn,
-      oscillateOn: !!state.oscillateOn,
-      speedLevel: state.speedLevel,
+      lightOn: !!state.lightOn,
+      speedLevel: state.bladeCount > 0 ? state.speedLevel : 0,
       stickers: state.stickers.slice(-MAX_STICKERS),
       stars: state.stars || 0
     };
@@ -25384,6 +24688,18 @@ window.ToddlerLearningHub = {
     } catch (e) {}
   }
 
+  function playAudioMethod(methodNames, ...args) {
+    const Audio = getAudio();
+    if (!Audio) return;
+    for (let i = 0; i < methodNames.length; i++) {
+      const fn = Audio[methodNames[i]];
+      if (typeof fn === 'function') {
+        fn.apply(Audio, args);
+        return;
+      }
+    }
+  }
+
   function speakText(text, onEnd) {
     if (!text || !isFanActive()) return;
     const Audio = getAudio();
@@ -25408,7 +24724,7 @@ window.ToddlerLearningHub = {
     const height = (m && m.height) || (rect && rect.height) || 360;
     const cx = (m && (m.cx ?? m.centerX ?? m.hubX)) || width * 0.5;
     const cy = (m && (m.cy ?? m.centerY ?? m.hubY)) || height * 0.45;
-    const radius = (m && (m.bladeRadius ?? m.fanRadius ?? m.radius)) || Math.min(width, height) * 0.28;
+    const radius = (m && (m.bladeRadius ?? m.fanRadius ?? m.radius)) || Math.min(width, height) * 0.3;
     return { width, height, cx, cy, radius };
   }
 
@@ -25421,11 +24737,13 @@ window.ToddlerLearningHub = {
       }
     }
     const geo = getFanGeometry();
-    const count = Math.max(1, state.bladeCount);
-    const theta = state.angle + (bladeIndex * Math.PI * 2) / count;
+    const relAngle = typeof state.bladeAngles[bladeIndex] === 'number'
+      ? state.bladeAngles[bladeIndex]
+      : getTargetBladeAngle(bladeIndex, state.bladeCount, state.mode, state.targetBladeCount);
+    const theta = state.angle + relAngle;
     return {
-      x: geo.cx + Math.cos(theta) * geo.radius * 0.82,
-      y: geo.cy + Math.sin(theta) * geo.radius * 0.82
+      x: geo.cx + Math.cos(theta) * geo.radius * 0.8,
+      y: geo.cy + Math.sin(theta) * geo.radius * 0.8
     };
   }
 
@@ -25455,7 +24773,7 @@ window.ToddlerLearningHub = {
       if (dom.canvas) {
         const rect = dom.canvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          window.app.burstConfetti(rect.left + rect.width * 0.5, rect.top + rect.height * 0.42);
+          window.app.burstConfetti(rect.left + rect.width * 0.5, rect.top + rect.height * 0.44);
           return;
         }
       }
@@ -25470,75 +24788,77 @@ window.ToddlerLearningHub = {
     }
   }
 
-  // ===========================================================================
-  // UI BUILDING & SYNCHRONIZATION
-  // ===========================================================================
-  function buildBladeShapes() {
-    if (!dom.bladeShapes) return;
-    const Data = getData();
-    dom.bladeShapes.innerHTML = '';
-    (Data.BLADE_SHAPES || []).forEach((shape) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'fan-shape-chip squish-btn';
-      btn.dataset.shape = shape.id;
-      btn.textContent = `${shape.icon} ${shape.name}`;
-      btn.setAttribute('aria-label', `${shape.name} blade shape`);
-      btn.addEventListener('click', () => {
-        unlockAudio();
-        setBladeShape(shape.id, true);
-      });
-      dom.bladeShapes.appendChild(btn);
-    });
+  function getCanvasCoords(clientX, clientY) {
+    if (!dom.canvas) return { x: 0, y: 0, inside: false };
+    const rect = dom.canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const inside = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom;
+    return { x, y, inside };
   }
 
-  function buildColorSwatches() {
-    if (!dom.colorSwatches) return;
-    const Data = getData();
-    dom.colorSwatches.innerHTML = '';
-    (Data.COLORS || []).forEach((color) => {
+  // ===========================================================================
+  // UI BUILDERS & SYNCHRONIZATION
+  // ===========================================================================
+  function createBladePreviewSvg(color) {
+    const fill = color.hex || '#3b82f6';
+    const light = color.light || fill;
+    const stroke = color.stroke || color.dark || '#1e40af';
+    return (
+      `<svg viewBox="0 0 64 44" width="52" height="36" aria-hidden="true" style="display:block;pointer-events:none;">` +
+      `<defs><linearGradient id="fb_${color.id}" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${light}"/><stop offset="100%" stop-color="${fill}"/>` +
+      `</linearGradient></defs>` +
+      `<path d="M8 22 C8 14, 22 6, 46 8 C56 9, 60 15, 58 22 C60 29, 56 35, 46 36 C22 38, 8 30, 8 22 Z" ` +
+      `fill="url(#fb_${color.id})" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>` +
+      `<circle cx="14" cy="22" r="3.4" fill="#ffffff" fill-opacity="0.85" stroke="${stroke}" stroke-width="1.6"/>` +
+      `<path d="M22 15 C32 13, 44 13, 51 16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round" fill="none"/>` +
+      `</svg>`
+    );
+  }
+
+  function buildBladeTray() {
+    if (!dom.bladeTray) return;
+    const colors = getTrayColors();
+    dom.bladeTray.innerHTML = '';
+
+    colors.forEach((color) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'fan-swatch squish-btn';
+      btn.className = 'fan-blade-card squish-btn';
       btn.dataset.color = color.id;
-      btn.setAttribute('aria-label', color.name);
-      btn.title = color.name;
-      btn.style.background = `radial-gradient(circle at 32% 30%, ${color.light || color.hex}, ${color.hex})`;
-      btn.addEventListener('click', () => {
-        unlockAudio();
-        paintAllBladesAndSelectColor(color.id);
-      });
-      dom.colorSwatches.appendChild(btn);
-    });
-  }
+      btn.setAttribute('aria-label', `Add ${color.name} blade`);
+      btn.title = `Add ${color.name} blade`;
 
-  function buildStyleGrid() {
-    if (!dom.styleGrid) return;
-    const Data = getData();
-    dom.styleGrid.innerHTML = '';
-    (Data.FAN_STYLES || []).forEach((style) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'fan-style-chip squish-btn';
-      btn.dataset.style = style.id;
-      btn.textContent = `${style.icon} ${style.name}`;
-      btn.setAttribute('aria-label', style.name);
-      btn.addEventListener('click', () => {
-        unlockAudio();
-        setFanStyle(style.id, true);
+      const sil = document.createElement('span');
+      sil.className = 'fan-blade-silhouette';
+      sil.setAttribute('aria-hidden', 'true');
+      sil.style.setProperty('--blade-color', `linear-gradient(160deg, ${color.light || color.hex}, ${color.hex})`);
+      sil.style.setProperty('--blade-border', color.stroke || color.dark || '#1e293b');
+      btn.appendChild(sil);
+
+      btn.addEventListener('pointerdown', (e) => onBladeCardPointerDown(e, color.id, btn));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          unlockAudio();
+          const rect = btn.getBoundingClientRect();
+          addBlade(color.id, rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+        }
       });
-      dom.styleGrid.appendChild(btn);
+
+      dom.bladeTray.appendChild(btn);
     });
   }
 
   function buildStickerTray() {
     if (!dom.stickerTray) return;
-    const Data = getData();
-    const stickers = Data.STICKERS || [];
+    const stickers = getTrayStickers();
     if (!selectedStickerId && stickers.length > 0) {
       selectedStickerId = stickers[0].id;
     }
     dom.stickerTray.innerHTML = '';
+
     stickers.forEach((st) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -25547,6 +24867,7 @@ window.ToddlerLearningHub = {
       btn.setAttribute('aria-label', `${st.name} sticker`);
       btn.title = st.name;
       btn.textContent = st.emoji;
+
       btn.addEventListener('pointerdown', (e) => onStickerTrayPointerDown(e, st.id));
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -25555,6 +24876,7 @@ window.ToddlerLearningHub = {
           autoPlaceSticker(st.id);
         }
       });
+
       dom.stickerTray.appendChild(btn);
     });
   }
@@ -25562,18 +24884,19 @@ window.ToddlerLearningHub = {
   function renderSubitizeDots() {
     if (!dom.subitizeDots) return;
     const Data = getData();
-    const count = Math.max(1, state.bladeCount);
+    const count = state.bladeCount;
     const isCounting = state.countingProgress > 0;
 
     dom.subitizeDots.innerHTML = '';
     dom.subitizeDots.classList.toggle('is-counting', isCounting);
+    dom.subitizeDots.classList.toggle('is-empty', count === 0);
 
     for (let i = 0; i < count; i++) {
       const dot = document.createElement('span');
       dot.className = 'fan-subitize-dot';
       dot.setAttribute('aria-hidden', 'true');
 
-      const colorId = state.bladeColors[i] || state.bladeColors[0] || 'blue';
+      const colorId = state.bladeColors[i] || 'blue';
       const cObj = Data.getColorById(colorId);
       dot.style.background = `radial-gradient(circle at 32% 30%, ${cObj.light || cObj.hex}, ${cObj.hex})`;
       dot.style.borderColor = cObj.stroke || cObj.dark || cObj.hex;
@@ -25594,86 +24917,86 @@ window.ToddlerLearningHub = {
     }
   }
 
-  function updateBladeUI() {
+  function renderGoalDots() {
+    if (!dom.goalDots) return;
     const Data = getData();
+    const target = Math.max(1, state.targetBladeCount || 1);
+    dom.goalDots.innerHTML = '';
+
+    for (let i = 0; i < target; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'fan-subitize-dot fan-goal-dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      if (i < state.bladeCount) {
+        const cObj = Data.getColorById(state.bladeColors[i] || 'blue');
+        dot.classList.add('is-filled', 'active');
+        dot.style.background = `radial-gradient(circle at 32% 30%, ${cObj.light || cObj.hex}, ${cObj.hex})`;
+        dot.style.borderColor = cObj.stroke || cObj.dark || cObj.hex;
+      } else {
+        dot.classList.add('is-empty-slot');
+        dot.style.background = 'rgba(255, 255, 255, 0.55)';
+        dot.style.borderColor = '#94a3b8';
+      }
+
+      dom.goalDots.appendChild(dot);
+    }
+  }
+
+  function updateStageActionsUI() {
+    const hasBlades = state.bladeCount > 0;
+    if (dom.stageActions) {
+      dom.stageActions.classList.toggle('hidden', !hasBlades);
+    }
+    if (dom.removeBtn) {
+      dom.removeBtn.disabled = !hasBlades;
+    }
+    if (dom.resetBtn) {
+      dom.resetBtn.disabled = !hasBlades;
+    }
+  }
+
+  function updateBladeUI() {
     const maxB = getMaxBlades();
-    const word = Data.getNumberWord(state.bladeCount);
-
-    if (dom.countNumber) dom.countNumber.textContent = String(state.bladeCount);
-    if (dom.bladeDisplay) dom.bladeDisplay.textContent = String(state.bladeCount);
-    if (dom.bladeWord) {
-      dom.bladeWord.textContent = state.bladeCount === 1 ? `${word} Blade` : `${word} Blades`;
+    if (dom.countNumber) {
+      dom.countNumber.textContent = String(state.bladeCount);
     }
-
-    if (dom.bladeMinus) {
-      dom.bladeMinus.disabled = state.bladeCount <= 1;
-      dom.bladeMinus.style.opacity = state.bladeCount <= 1 ? '0.42' : '1';
+    if (dom.countHud) {
+      dom.countHud.classList.toggle('is-empty', state.bladeCount === 0);
+      dom.countHud.classList.toggle('is-full', currentMode === 'build' && state.bladeCount >= maxB);
     }
-    if (dom.bladePlus) {
-      dom.bladePlus.disabled = state.bladeCount >= maxB;
-      dom.bladePlus.style.opacity = state.bladeCount >= maxB ? '0.42' : '1';
-    }
-
-    if (dom.bladeShapes) {
-      const chips = dom.bladeShapes.querySelectorAll('.fan-shape-chip');
-      chips.forEach((chip) => {
-        const active = chip.dataset.shape === state.bladeShape;
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
+    if (dom.countBtn) {
+      dom.countBtn.disabled = false;
+      dom.countBtn.style.opacity = state.bladeCount === 0 ? '0.65' : '1';
     }
 
     renderSubitizeDots();
-    setLiveStatus(`${state.bladeCount} ${state.bladeCount === 1 ? 'fan blade' : 'fan blades'}`);
+    updateStageActionsUI();
+
+    const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
+    setLiveStatus(
+      currentMode === 'guided' && state.targetBladeCount > 0
+        ? `${state.bladeCount} of ${state.targetBladeCount} ${state.targetBladeCount === 1 ? 'blade' : 'blades'}`
+        : `${state.bladeCount} ceiling fan ${bladeNoun}`
+    );
   }
 
-  function updateColorUI() {
-    if (dom.colorSwatches) {
-      const swatches = dom.colorSwatches.querySelectorAll('.fan-swatch');
-      swatches.forEach((sw) => {
-        const active = sw.dataset.color === selectedColorId;
-        sw.classList.toggle('active', active);
-        sw.setAttribute('aria-pressed', String(active));
-      });
-    }
-  }
+  function updateSpinUI() {
+    const labels = ['Pull to Spin', 'Slow', 'Fast'];
+    const labelText = labels[state.speedLevel] || 'Pull to Spin';
 
-  function updateStyleAndSpeedUI() {
-    if (dom.speedBtns) {
-      dom.speedBtns.forEach((btn) => {
-        const active = Number(btn.dataset.speed) === state.speedLevel;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
+    if (dom.spinLabel) {
+      dom.spinLabel.textContent = labelText;
     }
-
-    if (dom.styleGrid) {
-      const chips = dom.styleGrid.querySelectorAll('.fan-style-chip');
-      chips.forEach((chip) => {
-        const active = chip.dataset.style === state.fanStyle;
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
-    }
-
-    if (dom.bladeShapes) {
-      const chips = dom.bladeShapes.querySelectorAll('.fan-shape-chip');
-      chips.forEach((chip) => {
-        const active = chip.dataset.shape === state.bladeShape;
-        chip.classList.toggle('active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      });
-    }
-
-    if (dom.styleCageToggle) {
-      dom.styleCageToggle.textContent = `🕸️ Cage: ${state.cageOn ? 'On' : 'Off'}`;
-      dom.styleCageToggle.classList.toggle('active', !!state.cageOn);
-      dom.styleCageToggle.setAttribute('aria-pressed', String(!!state.cageOn));
-    }
-    if (dom.styleOscToggle) {
-      dom.styleOscToggle.textContent = `↔️ Sway: ${state.oscillateOn ? 'On' : 'Off'}`;
-      dom.styleOscToggle.classList.toggle('active', !!state.oscillateOn);
-      dom.styleOscToggle.setAttribute('aria-pressed', String(!!state.oscillateOn));
+    if (dom.spinBtn) {
+      const active = state.speedLevel > 0;
+      dom.spinBtn.dataset.speed = String(state.speedLevel);
+      dom.spinBtn.classList.toggle('active', active);
+      dom.spinBtn.classList.toggle('is-spinning', active);
+      dom.spinBtn.classList.toggle('is-slow', state.speedLevel === 1);
+      dom.spinBtn.classList.toggle('is-fast', state.speedLevel === 2);
+      dom.spinBtn.setAttribute('aria-pressed', String(active));
+      dom.spinBtn.setAttribute('aria-label', `Ceiling fan pull chain: ${labelText}`);
     }
   }
 
@@ -25699,90 +25022,92 @@ window.ToddlerLearningHub = {
     }
   }
 
-  function updateModeAndOrderUI() {
-    const isOrders = currentMode === 'orders';
+  function updateGuidedUI() {
+    const target = Math.max(1, state.targetBladeCount || 1);
+    if (dom.goalLabel) {
+      dom.goalLabel.textContent = guidedCompletedLock ? 'Yay!' : 'Put';
+    }
+    if (dom.goalNumber) {
+      dom.goalNumber.textContent = String(target);
+    }
+    if (dom.goalStars) {
+      dom.goalStars.textContent = `⭐ ${state.stars || 0}`;
+    }
+    renderGoalDots();
+  }
+
+  function updateModeUI() {
+    const isGuided = currentMode === 'guided';
+
     if (dom.modeBuild) {
-      dom.modeBuild.classList.toggle('active', !isOrders);
-      dom.modeBuild.setAttribute('aria-pressed', String(!isOrders));
+      dom.modeBuild.classList.toggle('active', !isGuided);
+      dom.modeBuild.setAttribute('aria-pressed', String(!isGuided));
     }
-    if (dom.modeOrders) {
-      dom.modeOrders.classList.toggle('active', isOrders);
-      dom.modeOrders.setAttribute('aria-pressed', String(isOrders));
+    if (dom.modeGuided) {
+      dom.modeGuided.classList.toggle('active', isGuided);
+      dom.modeGuided.setAttribute('aria-pressed', String(isGuided));
     }
 
-    // Mutually exclusive top HUD — never both visible at once!
+    // Mutually exclusive top-center HUD pills
     if (dom.countHud) {
-      dom.countHud.classList.toggle('hidden', isOrders);
+      dom.countHud.classList.toggle('hidden', isGuided);
     }
-    if (dom.orderBar) {
-      dom.orderBar.classList.toggle('hidden', !isOrders);
+    if (dom.goalHud) {
+      dom.goalHud.classList.toggle('hidden', !isGuided);
     }
 
-    if (dom.orderStars) {
-      dom.orderStars.textContent = `⭐ ${state.stars || 0}`;
-    }
+    updateGuidedUI();
   }
 
   function syncAllUI() {
+    updateModeUI();
     updateBladeUI();
-    updateColorUI();
-    updateStyleAndSpeedUI();
+    updateSpinUI();
     updateStickerUI();
-    updateModeAndOrderUI();
   }
 
-  function setTab(tabName) {
-    const valid = ['blades', 'colors', 'style', 'stickers'];
-    activeTab = valid.includes(tabName) ? tabName : 'blades';
+  function setTray(trayName) {
+    activeTray = trayName === 'stickers' ? 'stickers' : 'blades';
 
-    if (activeTab === 'stickers' && !selectedStickerId) {
-      const Data = getData();
-      if (Data.STICKERS && Data.STICKERS.length > 0) {
-        selectedStickerId = Data.STICKERS[0].id;
+    if (activeTray === 'stickers' && !selectedStickerId) {
+      const stickers = getTrayStickers();
+      if (stickers.length > 0) {
+        selectedStickerId = stickers[0].id;
         updateStickerUI();
       }
     }
 
-    if (dom.tabBtns) {
-      dom.tabBtns.forEach((btn) => {
-        const active = btn.dataset.tab === activeTab;
+    if (dom.trayTabs) {
+      dom.trayTabs.forEach((btn) => {
+        const active = btn.dataset.tray === activeTray;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', String(active));
       });
     }
 
-    const panelMap = {
-      blades: dom.panelBlades,
-      colors: dom.panelColors,
-      style: dom.panelStyle,
-      stickers: dom.panelStickers
-    };
-    Object.keys(panelMap).forEach((key) => {
-      const el = panelMap[key];
-      if (el) el.classList.toggle('hidden', key !== activeTab);
-    });
+    if (dom.panelBlades) {
+      dom.panelBlades.classList.toggle('hidden', activeTray !== 'blades');
+    }
+    if (dom.panelStickers) {
+      dom.panelStickers.classList.toggle('hidden', activeTray !== 'stickers');
+    }
   }
 
   // ===========================================================================
-  // BLADES & 1-TO-1 COUNTING CORE
+  // BUILDING THE CEILING FAN BLADE-BY-BLADE & 1-TO-1 COUNTING
   // ===========================================================================
   function resetTapCount() {
     clearTapCountResetTimer();
     state.countingProgress = 0;
     state.countedOrder = new Array(state.bladeCount).fill(0);
-    state.countedBlades = new Array(state.bladeCount).fill(false);
     state.highlightedBlade = -1;
     renderSubitizeDots();
   }
 
-  function setCountButtonsActive(active) {
+  function setCountButtonActive(active) {
     if (dom.countBtn) {
       dom.countBtn.classList.toggle('active', !!active);
       dom.countBtn.setAttribute('aria-pressed', String(!!active));
-    }
-    if (dom.dockCountBtn) {
-      dom.dockCountBtn.classList.toggle('active', !!active);
-      dom.dockCountBtn.setAttribute('aria-pressed', String(!!active));
     }
   }
 
@@ -25793,115 +25118,324 @@ window.ToddlerLearningHub = {
       state.highlightedBlade = -1;
       state.countingProgress = 0;
       state.countedOrder = new Array(state.bladeCount).fill(0);
-      state.countedBlades = new Array(state.bladeCount).fill(false);
       renderSubitizeDots();
     }
-    setCountButtonsActive(false);
+    setCountButtonActive(false);
   }
 
-  function setBladeCount(n, speakFeedback = true) {
+  function getGuidedPrompt(target) {
+    if (guidedPromptText && state.targetBladeCount === target) {
+      return guidedPromptText;
+    }
+    const word = getData().getNumberWord(target);
+    return target === 1
+      ? `Build a ceiling fan with ${word} blade!`
+      : `Build a ceiling fan with ${word} blades!`;
+  }
+
+  function computeGuidedTarget(index) {
+    const Data = getData();
+    const maxB = getMaxBlades();
+
+    if (typeof Data.getGuidedTarget === 'function') {
+      const g = Data.getGuidedTarget(index, maxB);
+      if (g && typeof g.targetBlades === 'number' && g.targetBlades >= 1) {
+        return {
+          targetBlades: Math.max(1, Math.min(maxB, Math.round(g.targetBlades))),
+          prompt: g.prompt || ''
+        };
+      }
+    }
+
+    const baseVal = GUIDED_SEQUENCE[index % GUIDED_SEQUENCE.length];
+    let target = Math.max(1, Math.min(maxB, baseVal));
+    if (maxB >= 2 && target === lastGuidedTarget) {
+      target = (target % maxB) + 1;
+    }
+    return {
+      targetBlades: target,
+      prompt: ''
+    };
+  }
+
+  function loadGuidedGoal(idx, speakPrompt = true) {
+    clearAllTimers();
+    isCountingTour = false;
+    setCountButtonActive(false);
+
+    guidedIndex = Math.max(0, Number(idx) || 0);
+    guidedCompletedLock = false;
+
+    const goal = computeGuidedTarget(guidedIndex);
+    const target = goal.targetBlades;
+    lastGuidedTarget = target;
+    state.targetBladeCount = target;
+    guidedPromptText = goal.prompt || '';
+
+    // Clear blades to 0 & stop fan so fresh dotted slots shine
+    state.bladeCount = 0;
+    state.bladeColors = [];
+    state.bladeAngles = [];
+    state.bladePopScales = [];
+    state.countedOrder = [];
+    state.countingProgress = 0;
+    state.highlightedBlade = -1;
+    state.speedLevel = 0;
+    state.angularVelocity = 0;
+    state.angle = -Math.PI / 2;
+    state.celebratingUntil = 0;
+    state.pulseChainUntil = 0;
+    state.flyingBlades = [];
+    state.stickers = state.stickers.filter((st) => st.target !== 'blade');
+
+    syncAllUI();
+    saveStateDebounced();
+
+    if (speakPrompt && currentMode === 'guided') {
+      speakText(getGuidedPrompt(target));
+    }
+  }
+
+  function triggerGuidedCompletion() {
+    if (guidedCompletedLock) return;
+    guidedCompletedLock = true;
+
+    const Data = getData();
+    const target = state.targetBladeCount;
+    const word = Data.getNumberWord(target);
+
+    state.stars = (state.stars || 0) + 1;
+    state.lightOn = true;
+    state.speedLevel = 1;
+    state.angularVelocity = 7.5;
+    state.celebratingUntil = performance.now() + 2800;
+    state.pulseChainUntil = 0;
+
+    updateGuidedUI();
+    updateSpinUI();
+    saveStateNow();
+
+    playAudioMethod(['playCountComplete', 'playOrderWin']);
+    burstStageConfetti();
+
+    const geo = getFanGeometry();
+    spawnSparkles(geo.cx, geo.cy, '#facc15', 22);
+
+    const bladeNoun = target === 1 ? 'blade' : 'blades';
+    speakText(`${word}! Yay! You built a fan with ${word} ${bladeNoun}!`);
+    setLiveStatus(`Goal complete! ${target} ${bladeNoun}!`);
+
+    addTimer(() => {
+      if (!isOpen || currentMode !== 'guided') return;
+      loadGuidedGoal(guidedIndex + 1, true);
+    }, GUIDED_ADVANCE_MS);
+  }
+
+  function addBlade(colorId, originClientX, originClientY) {
+    const Data = getData();
+    const color = Data.getColorById(colorId);
+    const now = performance.now();
+    const cap = currentMode === 'guided' && state.targetBladeCount > 0 ? state.targetBladeCount : getMaxBlades();
+
+    if (currentMode === 'guided' && guidedCompletedLock) {
+      return;
+    }
+
+    if (state.bladeCount >= cap) {
+      for (let i = 0; i < state.bladeCount; i++) {
+        state.bladePopScales[i] = 1.18;
+      }
+      state.pulseChainUntil = now + 2600;
+      playAudioMethod(['playSoftChime', 'playFullChime', 'playCountStep'], state.bladeCount);
+      const word = Data.getNumberWord(state.bladeCount);
+      const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
+      speakText(`All full! ${word} ${bladeNoun}! Pull the chain to spin!`);
+      return;
+    }
+
     stopCountTour(true);
     resetTapCount();
 
-    const Data = getData();
-    const Audio = getAudio();
-    const maxB = getMaxBlades();
-    const prev = state.bladeCount;
-    const target = Math.max(1, Math.min(maxB, Math.round(Number(n) || 1)));
-
-    const isMultiColored = new Set(state.bladeColors.slice(0, prev)).size > 1;
-    const fallbackColor = state.bladeColors[prev - 1] || 'blue';
-    const nextColors = [];
-
-    for (let i = 0; i < target; i++) {
-      if (i < prev && state.bladeColors[i]) {
-        nextColors.push(state.bladeColors[i]);
-      } else if (isMultiColored) {
-        const palette = Data.COLORS || [{ id: 'blue' }];
-        nextColors.push(palette[i % palette.length].id);
-      } else {
-        nextColors.push(fallbackColor);
-      }
+    // Gently slow fan if spinning fast so the toddler watches the blade snap cleanly
+    if (state.speedLevel !== 0 || Math.abs(state.angularVelocity) > 2.2) {
+      state.speedLevel = 0;
+      state.angularVelocity *= 0.25;
+      updateSpinUI();
     }
 
-    const nextPopScales = [];
-    for (let i = 0; i < target; i++) {
-      if (i >= prev) {
-        nextPopScales.push(0.2);
-      } else {
-        nextPopScales.push(target < prev ? 1.12 : (state.bladePopScales[i] || 1));
-      }
+    // Align first blade cleanly with the 12-o'clock empty dotted slot
+    if (state.bladeCount === 0) {
+      state.angle = -Math.PI / 2;
+      state.angularVelocity = 0;
     }
 
-    state.bladeCount = target;
-    state.bladeColors = nextColors;
-    state.bladePopScales = nextPopScales;
-    state.countedBlades = new Array(target).fill(false);
-    state.countedOrder = new Array(target).fill(0);
+    const idx = state.bladeCount;
+    const newCount = idx + 1;
+    const slotAngle = getTargetBladeAngle(idx, newCount, state.mode, state.targetBladeCount);
+
+    const geo = getFanGeometry();
+    let startX = geo.cx;
+    let startY = geo.height * 0.92;
+    if (typeof originClientX === 'number' && typeof originClientY === 'number') {
+      const originPt = getCanvasCoords(originClientX, originClientY);
+      startX = originPt.x;
+      startY = originPt.y;
+    }
+
+    state.flyingBlades.push({
+      colorId: color.id,
+      color: color,
+      bladeIndex: idx,
+      startX: startX,
+      startY: startY,
+      endX: geo.cx,
+      endY: geo.cy,
+      targetAngle: slotAngle,
+      startTime: now,
+      duration: FLY_DURATION_MS,
+      progress: 0
+    });
+
+    state.bladeColors.push(color.id);
+    state.bladeCount = newCount;
+    state.bladePopScales[idx] = 0.25;
+    state.bladeAngles[idx] = slotAngle;
+    state.countedOrder = new Array(newCount).fill(0);
     state.countingProgress = 0;
     state.highlightedBlade = -1;
 
-    // Filter out stickers attached to blades that no longer exist
-    state.stickers = state.stickers.filter((st) => st.target !== 'blade' || st.bladeIndex < target);
-
-    if (target > prev) {
-      if (Audio && typeof Audio.playBladeAdd === 'function') Audio.playBladeAdd(target);
-      const tip = getBladeTipCoords(target - 1);
-      spawnSparkles(tip.x, tip.y, Data.getColorById(nextColors[target - 1]).hex, 14);
-    } else if (target < prev) {
-      if (Audio && typeof Audio.playBladeRemove === 'function') Audio.playBladeRemove(target);
-      const geo = getFanGeometry();
-      spawnSparkles(geo.cx, geo.cy, Data.getColorById(nextColors[0]).hex, 10);
-    }
-
-    if (speakFeedback) {
-      const word = Data.getNumberWord(target);
-      speakText(target === 1 ? `${word} fan blade!` : `${word} fan blades!`);
-    }
+    playAudioMethod(['playBladeSnap', 'playBladeAdd'], newCount);
+    spawnSparkles(geo.cx, geo.cy, color.hex, 14);
 
     if (dom.countNumber && window.app && typeof window.app.animatePop === 'function') {
       window.app.animatePop(dom.countNumber);
     }
 
     updateBladeUI();
+    updateGuidedUI();
+    saveStateDebounced();
+
+    const word = Data.getNumberWord(newCount);
+
+    if (currentMode === 'guided') {
+      if (newCount < state.targetBladeCount) {
+        speakText(`${word}!`);
+      } else if (newCount === state.targetBladeCount) {
+        triggerGuidedCompletion();
+      }
+      return;
+    }
+
+    // Build mode warm counting speech
+    if (newCount === 1) {
+      speakText(`One! One ${color.name} blade!`);
+    } else if (newCount >= cap) {
+      state.pulseChainUntil = now + 3500;
+      speakText(`${word}! ${word} blades! Pull the chain to spin!`);
+    } else {
+      speakText(`${word}! ${color.name} blade! ${word} blades!`);
+    }
+  }
+
+  function removeLastBlade() {
+    if (state.bladeCount <= 0) return;
+
+    const Data = getData();
+    stopCountTour(true);
+    resetTapCount();
+
+    if (currentMode === 'guided' && guidedCompletedLock) {
+      guidedCompletedLock = false;
+      state.celebratingUntil = 0;
+    }
+
+    const nextCount = state.bladeCount - 1;
+    state.bladeCount = nextCount;
+    state.bladeColors = state.bladeColors.slice(0, nextCount);
+    state.bladeAngles = state.bladeAngles.slice(0, nextCount);
+    state.bladePopScales = state.bladePopScales.slice(0, nextCount);
+    state.countedOrder = new Array(nextCount).fill(0);
+    state.countingProgress = 0;
+    state.highlightedBlade = -1;
+    state.pulseChainUntil = 0;
+
+    state.stickers = state.stickers.filter((st) => st.target !== 'blade' || st.bladeIndex < nextCount);
+
+    if (nextCount === 0) {
+      state.speedLevel = 0;
+      state.angularVelocity = 0;
+      state.angle = -Math.PI / 2;
+    }
+
+    playAudioMethod(['playBladeRemove'], nextCount);
+    const geo = getFanGeometry();
+    const sparkleHex = nextCount > 0 ? Data.getColorById(state.bladeColors[0]).hex : '#94a3b8';
+    spawnSparkles(geo.cx, geo.cy, sparkleHex, 10);
+
+    updateBladeUI();
+    updateGuidedUI();
+    updateSpinUI();
     updateStickerUI();
     saveStateDebounced();
-    evaluateOrderProgress();
+
+    if (nextCount === 0) {
+      speakText('Empty fan! Add a blade!');
+    } else {
+      const word = Data.getNumberWord(nextCount);
+      speakText(`${word} ${nextCount === 1 ? 'blade' : 'blades'}!`);
+    }
+  }
+
+  function resetFan() {
+    stopCountTour(true);
+    resetTapCount();
+    clearAllTimers();
+
+    guidedCompletedLock = false;
+    state.speedLevel = 0;
+    state.angularVelocity = 0;
+    state.angle = -Math.PI / 2;
+    state.bladeCount = 0;
+    state.bladeColors = [];
+    state.bladeAngles = [];
+    state.bladePopScales = [];
+    state.countedOrder = [];
+    state.countingProgress = 0;
+    state.highlightedBlade = -1;
+    state.celebratingUntil = 0;
+    state.pulseChainUntil = 0;
+    state.flyingBlades = [];
+    state.stickers = state.stickers.filter((st) => st.target !== 'blade');
+
+    playAudioMethod(['playBladeRemove'], 0);
+    const geo = getFanGeometry();
+    spawnSparkles(geo.cx, geo.cy, '#38bdf8', 12);
+
+    syncAllUI();
+    saveStateDebounced();
+    speakText('Ready to build a new fan!');
   }
 
   function triggerCountFinale(spokeLeadInTour) {
     const Data = getData();
-    const Audio = getAudio();
     const total = state.bladeCount;
     const totalWord = Data.getNumberWord(total);
 
-    if (Audio && typeof Audio.playCountComplete === 'function') {
-      Audio.playCountComplete();
-    } else if (Audio && typeof Audio.playOrderWin === 'function') {
-      Audio.playOrderWin();
-    }
-
+    playAudioMethod(['playCountComplete', 'playOrderWin']);
     burstStageConfetti();
     state.celebratingUntil = performance.now() + 2600;
-    state.angularVelocity = 9.5;
+    state.angularVelocity = 8.5;
 
+    const bladeNoun = total === 1 ? 'blade' : 'blades';
     if (spokeLeadInTour) {
-      speakText(
-        total === 1
-          ? `${totalWord} fan blade! Yay!`
-          : `${totalWord} fan blades! Yay!`
-      );
-      setLiveStatus(`${total} fan ${total === 1 ? 'blade' : 'blades'} counted!`);
+      speakText(`${totalWord} ${bladeNoun}! Yay!`);
+      setLiveStatus(`${total} ${bladeNoun} counted!`);
     } else {
       addTimer(() => {
         if (!isOpen || state.countingProgress < state.bladeCount) return;
-        speakText(
-          total === 1
-            ? `Yay! ${totalWord} fan blade!`
-            : `Yay! ${totalWord} fan blades!`
-        );
-        setLiveStatus(`${total} fan ${total === 1 ? 'blade' : 'blades'} counted!`);
-      }, 450);
+        speakText(`Yay! ${totalWord} ${bladeNoun}!`);
+        setLiveStatus(`${total} ${bladeNoun} counted!`);
+      }, 420);
     }
 
     clearTapCountResetTimer();
@@ -25915,24 +25449,21 @@ window.ToddlerLearningHub = {
 
   function handleTapToCountBlade(idx, x, y) {
     const Data = getData();
-    const Audio = getAudio();
 
     if (isCountingTour) {
       stopCountTour(true);
     }
 
-    // If a previous full count is still lingering before auto-reset, start fresh right away
     if (state.countingProgress >= state.bladeCount) {
       resetTapCount();
     }
 
-    // Gently slow spinning fan so blades are easy for little fingers to tap
     if (state.speedLevel !== 0) {
       state.speedLevel = 0;
-      updateStyleAndSpeedUI();
+      updateSpinUI();
       saveStateDebounced();
     }
-    if (Math.abs(state.angularVelocity) > 2.5) {
+    if (Math.abs(state.angularVelocity) > 2.2) {
       state.angularVelocity *= 0.3;
     }
 
@@ -25941,7 +25472,6 @@ window.ToddlerLearningHub = {
       const nextNum = state.countingProgress;
 
       state.countedOrder[idx] = nextNum;
-      state.countedBlades[idx] = true;
       state.highlightedBlade = idx;
       state.bladePopScales[idx] = 1.28;
 
@@ -25949,10 +25479,7 @@ window.ToddlerLearningHub = {
 
       const cObj = Data.getColorById(state.bladeColors[idx] || 'blue');
       spawnSparkles(x, y, cObj.hex, 14);
-
-      if (Audio && typeof Audio.playCountStep === 'function') {
-        Audio.playCountStep(nextNum);
-      }
+      playAudioMethod(['playCountStep'], nextNum);
 
       const word = Data.getNumberWord(nextNum);
       speakText(`${word}!`);
@@ -25967,9 +25494,7 @@ window.ToddlerLearningHub = {
       state.bladePopScales[idx] = 1.22;
       state.highlightedBlade = idx;
 
-      if (Audio && typeof Audio.playCountStep === 'function') {
-        Audio.playCountStep(num);
-      }
+      playAudioMethod(['playCountStep'], num);
       const cObj = Data.getColorById(state.bladeColors[idx] || 'blue');
       spawnSparkles(x, y, cObj.hex, 8);
       speakText(`That's ${word}! Tap another blade!`);
@@ -25977,32 +25502,32 @@ window.ToddlerLearningHub = {
   }
 
   function startCountTour() {
+    if (state.bladeCount === 0) {
+      speakText('Tap a blade below to build your fan!');
+      return;
+    }
+
     stopCountTour(true);
     resetTapCount();
 
     const Data = getData();
-    const Audio = getAudio();
     const total = state.bladeCount;
-    if (total <= 0) return;
-
     isCountingTour = true;
 
-    // Pause fan smoothly so toddler can count along clearly
     if (state.speedLevel !== 0) {
       state.speedLevel = 0;
-      updateStyleAndSpeedUI();
+      updateSpinUI();
       saveStateDebounced();
     }
     state.angularVelocity = 0;
 
-    setCountButtonsActive(true);
+    setCountButtonActive(true);
 
     const initialDelay = 120;
     for (let i = 0; i < total; i++) {
       addTimer(() => {
         if (!isOpen || !isCountingTour) return;
         state.highlightedBlade = i;
-        state.countedBlades[i] = true;
         state.countedOrder[i] = i + 1;
         state.countingProgress = i + 1;
         state.bladePopScales[i] = 1.28;
@@ -26012,10 +25537,8 @@ window.ToddlerLearningHub = {
         const tip = getBladeTipCoords(i);
         const cObj = Data.getColorById(state.bladeColors[i] || 'blue');
         spawnSparkles(tip.x, tip.y, cObj.hex, 12);
+        playAudioMethod(['playCountStep'], i + 1);
 
-        if (Audio && typeof Audio.playCountStep === 'function') {
-          Audio.playCountStep(i + 1);
-        }
         const word = Data.getNumberWord(i + 1);
         speakText(`${word}!`);
         setLiveStatus(`Counting blade ${i + 1} of ${total}`);
@@ -26026,159 +25549,60 @@ window.ToddlerLearningHub = {
       if (!isOpen || !isCountingTour) return;
       state.highlightedBlade = -1;
       isCountingTour = false;
-      setCountButtonsActive(false);
+      setCountButtonActive(false);
       triggerCountFinale(true);
     }, initialDelay + total * COUNT_STEP_MS);
   }
 
   // ===========================================================================
-  // DIRECT-MANIPULATION COLORS & RAINBOW PAINTING
+  // PULL CHAIN, SPEED & CENTER LIGHT
   // ===========================================================================
-  function paintAllBladesAndSelectColor(colorId) {
-    const Data = getData();
-    const Audio = getAudio();
-    const color = Data.getColorById(colorId);
-    selectedColorId = color.id;
-    updateColorUI();
-
-    for (let i = 0; i < state.bladeCount; i++) {
-      state.bladeColors[i] = color.id;
-      state.bladePopScales[i] = 1.18;
-    }
-
-    if (Audio && typeof Audio.playColorSplash === 'function') {
-      Audio.playColorSplash();
-    }
-    const geo = getFanGeometry();
-    spawnSparkles(geo.cx, geo.cy, color.hex, 16);
-
-    renderSubitizeDots();
-
-    const countWord = Data.getNumberWord(state.bladeCount);
-    speakText(`${countWord} ${color.name} ${state.bladeCount === 1 ? 'blade' : 'blades'}!`);
-
-    saveStateDebounced();
-    evaluateOrderProgress();
-  }
-
-  function applyRainbowBlades() {
-    const Data = getData();
-    const Audio = getAudio();
-    const palette = Data.COLORS || [{ id: 'red', hex: '#ef4444' }];
-
-    for (let i = 0; i < state.bladeCount; i++) {
-      state.bladeColors[i] = palette[i % palette.length].id;
-      state.bladePopScales[i] = 1.22;
-    }
-
-    if (Audio && typeof Audio.playColorSplash === 'function') {
-      Audio.playColorSplash();
-    }
-    const geo = getFanGeometry();
-    spawnSparkles(geo.cx, geo.cy, '#f43f5e', 18);
-
-    renderSubitizeDots();
-    speakText('Rainbow fan!');
-
-    saveStateDebounced();
-    evaluateOrderProgress();
-  }
-
-  // ===========================================================================
-  // FAN STYLE, BLADE SHAPE, SPEED & TOGGLES
-  // ===========================================================================
-  function setBladeShape(shapeId, speakFeedback = true) {
-    const Data = getData();
-    const Audio = getAudio();
-    const shape = Data.getBladeShapeById(shapeId);
-    state.bladeShape = shape.id;
-
-    for (let i = 0; i < state.bladeCount; i++) {
-      state.bladePopScales[i] = 1.18;
-    }
-
-    if (Audio && typeof Audio.playBladeAdd === 'function') {
-      Audio.playBladeAdd(state.bladeCount);
-    }
-    const geo = getFanGeometry();
-    spawnSparkles(geo.cx, geo.cy, Data.getColorById(state.bladeColors[0]).hex, 12);
-
-    if (speakFeedback) {
-      speakText(`${shape.name} blades!`);
-    }
-
-    updateBladeUI();
-    saveStateDebounced();
-    evaluateOrderProgress();
-  }
-
-  function setFanStyle(styleId, speakFeedback = true) {
-    const Data = getData();
-    const Audio = getAudio();
-    const style = Data.getFanStyleById(styleId);
-    state.fanStyle = style.id;
-
-    for (let i = 0; i < state.bladeCount; i++) {
-      state.bladePopScales[i] = 1.14;
-    }
-
-    if (Audio && typeof Audio.playColorSplash === 'function') {
-      Audio.playColorSplash();
-    }
-    const geo = getFanGeometry();
-    spawnSparkles(geo.cx, geo.cy, Data.getColorById(state.bodyColor).hex, 14);
-
-    if (speakFeedback) {
-      speakText(`${style.name}!`);
-    }
-
-    updateStyleAndSpeedUI();
-    saveStateDebounced();
-    evaluateOrderProgress();
-  }
-
   function setSpeed(level, speakFeedback = true) {
-    const Audio = getAudio();
     const clamped = Math.max(0, Math.min(2, Math.round(Number(level) || 0)));
     if (clamped > 0) {
       if (isCountingTour) stopCountTour(true);
       if (state.countingProgress > 0) resetTapCount();
     }
     state.speedLevel = clamped;
-
-    if (Audio && typeof Audio.playSpeedClick === 'function') {
-      Audio.playSpeedClick(clamped);
-    }
+    playAudioMethod(['playChainPull', 'playSpeedClick'], clamped);
 
     if (speakFeedback) {
-      const phrases = ['Fan stopped!', 'Slow breeze!', 'Fast spin!'];
+      const phrases = ['Stop!', 'Slow!', 'Fast! Whoosh!'];
       speakText(phrases[clamped]);
     }
 
-    updateStyleAndSpeedUI();
-    saveStateDebounced();
-    evaluateOrderProgress();
-  }
-
-  function toggleOscillate() {
-    const Audio = getAudio();
-    state.oscillateOn = !state.oscillateOn;
-    if (Audio && typeof Audio.playSpeedClick === 'function') {
-      Audio.playSpeedClick(state.oscillateOn ? 2 : 0);
-    }
-    speakText(state.oscillateOn ? 'Sway on!' : 'Sway off!');
-    updateStyleAndSpeedUI();
+    updateSpinUI();
     saveStateDebounced();
   }
 
-  function toggleCage() {
-    const Audio = getAudio();
-    state.cageOn = !state.cageOn;
-    if (Audio && typeof Audio.playSpeedClick === 'function') {
-      Audio.playSpeedClick(state.cageOn ? 1 : 0);
+  function handlePullChain() {
+    state.pullChainStretch = 1.0;
+    state.pulseChainUntil = 0;
+
+    if (state.bladeCount === 0) {
+      playAudioMethod(['playChainPull', 'playLightClick', 'playSpeedClick'], 0);
+      state.angularVelocity = 0.9;
+      speakText('Add a blade first!');
+      return;
     }
-    speakText(state.cageOn ? 'Safety cage on!' : 'Safety cage off!');
-    updateStyleAndSpeedUI();
+
+    const nextSpeed = (state.speedLevel + 1) % 3;
+    setSpeed(nextSpeed, true);
+  }
+
+  function toggleCenterLight(x, y) {
+    state.lightOn = !state.lightOn;
+    playAudioMethod(['playLightClick', 'playSpeedClick'], state.lightOn ? 1 : 0);
+
+    const geo = getFanGeometry();
+    spawnSparkles(
+      typeof x === 'number' ? x : geo.cx,
+      typeof y === 'number' ? y : geo.cy,
+      state.lightOn ? '#fde047' : '#94a3b8',
+      14
+    );
+
+    speakText(state.lightOn ? 'Light on!' : 'Light off!');
     saveStateDebounced();
   }
 
@@ -26187,7 +25611,6 @@ window.ToddlerLearningHub = {
   // ===========================================================================
   function addStickerToState(stickerObj, sparkleX, sparkleY) {
     const Data = getData();
-    const Audio = getAudio();
     const stDef = Data.getStickerById(stickerObj.id);
 
     const record = Object.assign({}, stickerObj, {
@@ -26202,9 +25625,7 @@ window.ToddlerLearningHub = {
     state.stickers.push(record);
     selectedStickerId = stDef.id;
 
-    if (Audio && typeof Audio.playStickerPop === 'function') {
-      Audio.playStickerPop();
-    }
+    playAudioMethod(['playStickerPop']);
     spawnSparkles(sparkleX, sparkleY, '#facc15', 14);
 
     const count = state.stickers.length;
@@ -26213,50 +25634,53 @@ window.ToddlerLearningHub = {
 
     updateStickerUI();
     saveStateDebounced();
-    evaluateOrderProgress();
   }
 
   function autoPlaceSticker(stickerId) {
-    const count = state.stickers.length;
-    const hasHubSticker = state.stickers.some((st) => st.target === 'hub');
     const geo = getFanGeometry();
 
-    if (count === 0 || !hasHubSticker) {
-      addStickerToState({ id: stickerId, target: 'hub', localX: 0, localY: 0 }, geo.cx, geo.cy);
-      return;
+    if (state.bladeCount > 0) {
+      const bladeStickers = state.stickers.filter((st) => st.target === 'blade');
+      const hasHubSticker = state.stickers.some((st) => st.target === 'hub');
+
+      // Outer blades first before hub, then cycle outer blades & hub
+      if (bladeStickers.length < state.bladeCount || hasHubSticker) {
+        let targetBlade = bladeStickers.length % state.bladeCount;
+        // Prefer an unstickered outer blade first
+        for (let i = 0; i < state.bladeCount; i++) {
+          if (!state.stickers.some((st) => st.target === 'blade' && st.bladeIndex === i)) {
+            targetBlade = i;
+            break;
+          }
+        }
+        const existingOnBlade = state.stickers.filter(
+          (st) => st.target === 'blade' && st.bladeIndex === targetBlade
+        ).length;
+        const radiusChoices = [0.74, 0.62, 0.84];
+        const angleOffsets = [0, 0.14, -0.14];
+        const tip = getBladeTipCoords(targetBlade);
+
+        addStickerToState(
+          {
+            id: stickerId,
+            target: 'blade',
+            bladeIndex: targetBlade,
+            radiusRatio: radiusChoices[existingOnBlade % radiusChoices.length],
+            angleOffset: angleOffsets[existingOnBlade % angleOffsets.length]
+          },
+          tip.x,
+          tip.y
+        );
+        return;
+      }
     }
 
-    const bladeCount = Math.max(1, state.bladeCount);
-    const slot = (count - 1) % (bladeCount + 1);
-    if (slot < bladeCount) {
-      const existingOnBlade = state.stickers.filter((st) => st.target === 'blade' && st.bladeIndex === slot).length;
-      const radiusChoices = [0.76, 0.66, 0.84];
-      const angleOffsets = [0, 0.14, -0.14];
-      const tip = getBladeTipCoords(slot);
-      addStickerToState(
-        {
-          id: stickerId,
-          target: 'blade',
-          bladeIndex: slot,
-          radiusRatio: radiusChoices[existingOnBlade % radiusChoices.length],
-          angleOffset: angleOffsets[existingOnBlade % angleOffsets.length]
-        },
-        tip.x,
-        tip.y
-      );
-    } else {
-      const bodyCount = state.stickers.filter((st) => st.target === 'body').length;
-      const xOff = ((bodyCount % 3) - 1) * 0.22;
-      addStickerToState(
-        { id: stickerId, target: 'body', localX: xOff, localY: 0 },
-        geo.cx,
-        geo.cy + geo.radius * 0.85
-      );
-    }
+    // Hub fallback (when bladeCount === 0, or after outer blades are decorated)
+    addStickerToState({ id: stickerId, target: 'hub', localX: 0, localY: 0 }, geo.cx, geo.cy);
   }
 
   function stampStickerFromHit(stickerId, hit, canvasX, canvasY) {
-    if (hit && hit.zone === 'blade') {
+    if (hit && hit.zone === 'blade' && state.bladeCount > 0) {
       const bIdx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
       addStickerToState(
         {
@@ -26271,236 +25695,89 @@ window.ToddlerLearningHub = {
         canvasX,
         canvasY
       );
-    } else if (hit && hit.zone === 'body') {
-      addStickerToState(
-        {
-          id: stickerId,
-          target: 'body',
-          localX: typeof hit.localX === 'number' ? hit.localX : (typeof hit.xOffset === 'number' ? hit.xOffset : 0),
-          localY: typeof hit.localY === 'number' ? hit.localY : (typeof hit.yOffset === 'number' ? hit.yOffset : 0)
-        },
-        canvasX,
-        canvasY
-      );
-    } else {
-      addStickerToState(
-        {
-          id: stickerId,
-          target: 'hub',
-          localX: hit && typeof hit.localX === 'number' ? hit.localX : (hit && typeof hit.xOffset === 'number' ? hit.xOffset : 0),
-          localY: hit && typeof hit.localY === 'number' ? hit.localY : (hit && typeof hit.yOffset === 'number' ? hit.yOffset : 0)
-        },
-        canvasX,
-        canvasY
-      );
+      return;
     }
+
+    addStickerToState(
+      {
+        id: stickerId,
+        target: 'hub',
+        localX: hit && typeof hit.localX === 'number' ? hit.localX : 0,
+        localY: hit && typeof hit.localY === 'number' ? hit.localY : 0
+      },
+      canvasX,
+      canvasY
+    );
   }
 
   function clearStickers() {
     if (state.stickers.length === 0) return;
-    const Audio = getAudio();
     state.stickers = [];
-    if (Audio && typeof Audio.playBladeRemove === 'function') {
-      Audio.playBladeRemove(0);
-    }
+    playAudioMethod(['playBladeRemove'], 0);
     speakText('Stickers cleared!');
     updateStickerUI();
     saveStateDebounced();
-    evaluateOrderProgress();
   }
 
   // ===========================================================================
-  // PICTURE-FIRST COUNT & MAKE MODE ('orders')
+  // MODE SWITCHING
   // ===========================================================================
-  function checkOrderCondition(chk) {
-    if (!chk) return false;
-    const activeColors = state.bladeColors.slice(0, state.bladeCount);
-    switch (chk.type) {
-      case 'blades':
-        return state.bladeCount === chk.value;
-      case 'color':
-        return activeColors.length > 0 && activeColors.every((c) => c === chk.value);
-      case 'rainbow':
-        return state.bladeCount >= 3 && new Set(activeColors).size >= Math.min(3, state.bladeCount);
-      case 'stickers':
-        return state.stickers.length >= chk.value;
-      case 'speed':
-        return state.speedLevel >= Math.min(2, chk.value || 1);
-      case 'style':
-        return state.fanStyle === chk.value;
-      case 'shape':
-        return state.bladeShape === chk.value;
-      default:
-        return false;
-    }
-  }
-
-  function renderOrderChecks() {
-    if (!dom.orderChecks || !currentOrder) return false;
-    const Data = getData();
-    const checks = currentOrder.checks || [];
-    dom.orderChecks.innerHTML = '';
-
-    let allPassed = checks.length > 0;
-    checks.forEach((chk) => {
-      const passed = checkOrderCondition(chk);
-      if (!passed) allPassed = false;
-
-      const pill = document.createElement('span');
-      pill.className = 'fan-order-check fan-order-check-pill';
-      if (passed) pill.classList.add('done', 'is-done');
-
-      const statusSpan = document.createElement('span');
-      statusSpan.className = 'fan-check-status';
-      statusSpan.textContent = passed ? '✅' : '⬜';
-      pill.appendChild(statusSpan);
-
-      if (chk.type === 'blades') {
-        const iconSpan = document.createElement('span');
-        iconSpan.textContent = `🌀 ${chk.value}`;
-        pill.appendChild(iconSpan);
-
-        if (chk.value <= 5) {
-          const dotsWrap = document.createElement('span');
-          dotsWrap.className = 'fan-check-dots';
-          dotsWrap.style.display = 'inline-flex';
-          dotsWrap.style.gap = '2px';
-          dotsWrap.style.alignItems = 'center';
-          for (let d = 0; d < chk.value; d++) {
-            const dot = document.createElement('span');
-            dot.style.width = '7px';
-            dot.style.height = '7px';
-            dot.style.borderRadius = '9999px';
-            dot.style.background = passed ? '#16a34a' : '#64748b';
-            dotsWrap.appendChild(dot);
-          }
-          pill.appendChild(dotsWrap);
-        }
-      } else if (chk.type === 'color') {
-        const cObj = Data.getColorById(chk.value);
-        const swatch = document.createElement('span');
-        swatch.className = 'fan-check-color-dot';
-        swatch.style.display = 'inline-block';
-        swatch.style.width = '14px';
-        swatch.style.height = '14px';
-        swatch.style.borderRadius = '9999px';
-        swatch.style.background = cObj.hex;
-        swatch.style.border = `2px solid ${cObj.stroke || cObj.dark || '#475569'}`;
-        pill.appendChild(swatch);
-
-        const lbl = document.createElement('span');
-        lbl.textContent = chk.label || cObj.name;
-        pill.appendChild(lbl);
-      } else if (chk.type === 'rainbow') {
-        const lbl = document.createElement('span');
-        lbl.textContent = `🌈 ${chk.label || 'Rainbow'}`;
-        pill.appendChild(lbl);
-      } else if (chk.type === 'stickers') {
-        const lbl = document.createElement('span');
-        lbl.textContent = `⭐ ${chk.value}`;
-        pill.appendChild(lbl);
-      } else if (chk.type === 'speed') {
-        const lbl = document.createElement('span');
-        lbl.textContent = `💨 ${chk.label || 'Spin!'}`;
-        pill.appendChild(lbl);
-      } else if (chk.type === 'style') {
-        const stObj = Data.getFanStyleById(chk.value);
-        const lbl = document.createElement('span');
-        lbl.textContent = `${stObj.icon || '🌀'} ${chk.label || stObj.name}`;
-        pill.appendChild(lbl);
-      } else if (chk.type === 'shape') {
-        const shObj = Data.getBladeShapeById(chk.value);
-        const lbl = document.createElement('span');
-        lbl.textContent = `${shObj.icon || '🌀'} ${chk.label || shObj.name}`;
-        pill.appendChild(lbl);
-      } else {
-        const lbl = document.createElement('span');
-        lbl.textContent = chk.label || '';
-        pill.appendChild(lbl);
-      }
-
-      dom.orderChecks.appendChild(pill);
-    });
-    return allPassed;
-  }
-
-  function loadOrder(idx, speakPrompt = true) {
-    const Data = getData();
-    orderIndex = Math.max(0, Number(idx) || 0);
-    orderCompletedLock = false;
-    currentOrder = Data.getOrder(orderIndex, getMaxBlades());
-
-    if (dom.orderText && currentOrder) {
-      dom.orderText.textContent = currentOrder.prompt;
-    }
-    updateModeAndOrderUI();
-    renderOrderChecks();
-
-    if (speakPrompt && currentOrder && currentMode === 'orders') {
-      speakText(currentOrder.prompt);
-    }
-  }
-
-  function evaluateOrderProgress() {
-    if (currentMode !== 'orders' || !currentOrder) return;
-    const allPassed = renderOrderChecks();
-    if (allPassed && !orderCompletedLock) {
-      orderCompletedLock = true;
-      state.stars = (state.stars || 0) + 1;
-      updateModeAndOrderUI();
-      saveStateNow();
-
-      const Audio = getAudio();
-      if (Audio && typeof Audio.playOrderWin === 'function') {
-        Audio.playOrderWin();
-      }
-      burstStageConfetti();
-      state.celebratingUntil = performance.now() + 2600;
-
-      // Spin fan happily in celebration if off
-      if (state.speedLevel === 0) {
-        setSpeed(1, false);
-      }
-
-      speakText('Yay! You did it!');
-      setLiveStatus('Order complete! Great job!');
-
-      addTimer(() => {
-        if (!isOpen || currentMode !== 'orders') return;
-        loadOrder(orderIndex + 1, true);
-      }, ORDER_ADVANCE_MS);
-    }
-  }
-
   function setMode(mode, options) {
     const opts = options || {};
-    const targetMode = mode === 'orders' ? 'orders' : 'build';
+    const targetMode = normalizeModeName(mode);
+
     currentMode = targetMode;
+    state.mode = targetMode;
+
     clearAllTimers();
     isCountingTour = false;
-    setCountButtonsActive(false);
+    setCountButtonActive(false);
     resetTapCount();
 
-    updateModeAndOrderUI();
-    if (currentMode === 'orders') {
-      loadOrder(orderIndex, !opts.silent);
-    } else if (!opts.silent) {
+    if (currentMode === 'guided') {
+      loadGuidedGoal(guidedIndex, !opts.silent);
+      return;
+    }
+
+    state.targetBladeCount = 0;
+    guidedCompletedLock = false;
+    rebuildBladeAnglesImmediate();
+    syncAllUI();
+
+    if (!opts.silent) {
       const Data = getData();
-      const word = Data.getNumberWord(state.bladeCount);
-      speakText(`Build mode! ${word} ${state.bladeCount === 1 ? 'fan blade' : 'fan blades'}!`);
+      if (state.bladeCount === 0) {
+        speakText('Build mode! Tap a blade below to add it!');
+      } else {
+        const word = Data.getNumberWord(state.bladeCount);
+        speakText(`Build mode! ${word} ${state.bladeCount === 1 ? 'blade' : 'blades'}!`);
+      }
     }
   }
 
   // ===========================================================================
-  // CANVAS & STICKER POINTER INTERACTIONS
+  // POINTER DRAG & TAP HANDLERS (BLADES, STICKERS & CANVAS)
   // ===========================================================================
-  function getCanvasCoords(clientX, clientY) {
-    if (!dom.canvas) return { x: 0, y: 0, inside: false };
-    const rect = dom.canvas.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    const inside = clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom;
-    return { x, y, inside };
+  function createBladeGhost(color, clientX, clientY) {
+    removeBladeGhost();
+    const el = document.createElement('div');
+    el.innerHTML = createBladePreviewSvg(color);
+    el.style.position = 'fixed';
+    el.style.left = `${clientX}px`;
+    el.style.top = `${clientY}px`;
+    el.style.transform = 'translate(-50%, -50%) scale(1.25) rotate(-12deg)';
+    el.style.pointerEvents = 'none';
+    el.style.zIndex = '9999';
+    el.style.filter = 'drop-shadow(0 8px 16px rgba(15,23,42,0.22))';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function removeBladeGhost() {
+    if (bladeDrag.ghostEl) {
+      try { bladeDrag.ghostEl.remove(); } catch (e) {}
+      bladeDrag.ghostEl = null;
+    }
   }
 
   function createStickerGhost(emoji, clientX, clientY) {
@@ -26525,6 +25802,45 @@ window.ToddlerLearningHub = {
       try { stickerDrag.ghostEl.remove(); } catch (e) {}
       stickerDrag.ghostEl = null;
     }
+  }
+
+  function cleanupAllDrags() {
+    if (bladeDrag.cardEl) {
+      bladeDrag.cardEl.classList.remove('is-dragging');
+      bladeDrag.cardEl = null;
+    }
+    bladeDrag.active = false;
+    bladeDrag.pointerId = null;
+    bladeDrag.colorId = null;
+    bladeDrag.isDragging = false;
+    state.draggingBlade = null;
+    removeBladeGhost();
+
+    stickerDrag.active = false;
+    stickerDrag.pointerId = null;
+    stickerDrag.stickerId = null;
+    stickerDrag.isDragging = false;
+    state.draggingSticker = null;
+    removeStickerGhost();
+
+    fanDrag.active = false;
+    fanDrag.pointerId = null;
+    fanDrag.initialHit = null;
+    fanDrag.moved = false;
+  }
+
+  function onBladeCardPointerDown(e, colorId, cardEl) {
+    if (e.button !== undefined && e.button !== 0) return;
+    unlockAudio();
+    if (e.cancelable) e.preventDefault();
+
+    bladeDrag.active = true;
+    bladeDrag.pointerId = e.pointerId;
+    bladeDrag.colorId = colorId;
+    bladeDrag.cardEl = cardEl || null;
+    bladeDrag.startX = e.clientX;
+    bladeDrag.startY = e.clientY;
+    bladeDrag.isDragging = false;
   }
 
   function onStickerTrayPointerDown(e, stickerId) {
@@ -26564,6 +25880,44 @@ window.ToddlerLearningHub = {
   }
 
   function onWindowPointerMove(e) {
+    if (bladeDrag.active && e.pointerId === bladeDrag.pointerId) {
+      const dx = e.clientX - bladeDrag.startX;
+      const dy = e.clientY - bladeDrag.startY;
+      const color = getData().getColorById(bladeDrag.colorId);
+
+      if (!bladeDrag.isDragging && Math.hypot(dx, dy) > 6) {
+        bladeDrag.isDragging = true;
+        if (bladeDrag.cardEl) bladeDrag.cardEl.classList.add('is-dragging');
+        bladeDrag.ghostEl = createBladeGhost(color, e.clientX, e.clientY);
+      }
+
+      if (bladeDrag.isDragging) {
+        if (e.cancelable) e.preventDefault();
+        const pt = getCanvasCoords(e.clientX, e.clientY);
+        if (pt.inside) {
+          state.draggingBlade = {
+            colorId: color.id,
+            color: color,
+            x: pt.x,
+            y: pt.y,
+            clientX: e.clientX,
+            clientY: e.clientY,
+            validTarget: true,
+            targetSlotIndex: state.bladeCount
+          };
+          if (bladeDrag.ghostEl) bladeDrag.ghostEl.style.opacity = '0';
+        } else {
+          state.draggingBlade = null;
+          if (bladeDrag.ghostEl) {
+            bladeDrag.ghostEl.style.opacity = '1';
+            bladeDrag.ghostEl.style.left = `${e.clientX}px`;
+            bladeDrag.ghostEl.style.top = `${e.clientY}px`;
+          }
+        }
+      }
+      return;
+    }
+
     if (stickerDrag.active && e.pointerId === stickerDrag.pointerId) {
       const dx = e.clientX - stickerDrag.startX;
       const dy = e.clientY - stickerDrag.startY;
@@ -26586,7 +25940,7 @@ window.ToddlerLearningHub = {
             x: pt.x,
             y: pt.y,
             targetZone: zone,
-            validTarget: zone !== 'bg'
+            validTarget: zone === 'blade' || zone === 'hub'
           };
           if (stickerDrag.ghostEl) stickerDrag.ghostEl.style.opacity = '0';
         } else {
@@ -26604,10 +25958,15 @@ window.ToddlerLearningHub = {
     if (fanDrag.active && e.pointerId === fanDrag.pointerId) {
       const pt = getCanvasCoords(e.clientX, e.clientY);
       const dist = Math.hypot(pt.x - fanDrag.startX, pt.y - fanDrag.startY);
-      if (dist > 8) {
+      const initZone = fanDrag.initialHit && fanDrag.initialHit.zone;
+      const canFingerSpin = state.speedLevel === 0 && state.bladeCount > 0 && initZone !== 'pullchain';
+      const moveThreshold = initZone === 'hub' || initZone === 'slot' ? 14 : 8;
+
+      if (dist > moveThreshold && canFingerSpin) {
         fanDrag.moved = true;
       }
-      if (fanDrag.moved) {
+
+      if (fanDrag.moved && canFingerSpin) {
         if (e.cancelable) e.preventDefault();
         if (isCountingTour) stopCountTour(true);
 
@@ -26619,7 +25978,7 @@ window.ToddlerLearningHub = {
 
         const now = performance.now();
         const dt = Math.max(0.004, (now - fanDrag.prevTime) / 1000);
-        const instVel = Math.max(-24, Math.min(24, dAngle / dt));
+        const instVel = Math.max(-22, Math.min(22, dAngle / dt));
 
         state.angle += dAngle;
         state.angularVelocity = state.angularVelocity * 0.4 + instVel * 0.6;
@@ -26632,100 +25991,70 @@ window.ToddlerLearningHub = {
     }
   }
 
-  function handleCanvasTap(hit, x, y) {
-    const Data = getData();
-    const Audio = getAudio();
+  function handleCanvasTap(hit, x, y, clientX, clientY) {
     if (!hit || !hit.zone) return;
 
-    // 1. Physical Speed Buttons on Desk / Pedestal fan base
-    if (hit.zone === 'speedBtn') {
-      const nextSpeed =
-        typeof hit.speedLevel === 'number' && hit.speedLevel >= 0
-          ? hit.speedLevel
-          : typeof hit.speed === 'number'
-            ? hit.speed
-            : typeof hit.level === 'number'
-              ? hit.level
-              : typeof hit.value === 'number'
-                ? hit.value
-                : (state.speedLevel + 1) % 3;
-      setSpeed(nextSpeed, true);
-      return;
-    }
-
-    // 2. Pull chain on Ceiling fan
+    // 1. Pull-chain toggles ceiling fan speed (0 -> Slow -> Fast -> Stop)
     if (hit.zone === 'pullchain') {
-      state.pullChainStretch = 1.0;
-      setSpeed((state.speedLevel + 1) % 3, true);
+      handlePullChain();
       return;
     }
 
-    // 3. Stickers tab: tapping hub / blade / body stamps active sticker right there
-    if (activeTab === 'stickers' && (hit.zone === 'blade' || hit.zone === 'hub' || hit.zone === 'body')) {
-      const stId = selectedStickerId || (Data.STICKERS && Data.STICKERS[0] && Data.STICKERS[0].id) || 'star';
+    // 2. Empty dotted blade slot in Guided mode or when fan has 0 blades
+    if (hit.zone === 'slot' && (currentMode === 'guided' || state.bladeCount === 0)) {
+      const palette = getTrayColors();
+      const nextColor = palette[state.bladeCount % palette.length];
+      addBlade(nextColor.id, clientX, clientY);
+      return;
+    }
+
+    // 3. Stickers tray active: tapping blade or hub stamps active sticker there
+    if (activeTray === 'stickers' && (hit.zone === 'blade' || hit.zone === 'hub')) {
+      const stickers = getTrayStickers();
+      const stId = selectedStickerId || (stickers[0] && stickers[0].id) || 'star';
       stampStickerFromHit(stId, hit, x, y);
       return;
     }
 
-    // 4. Colors tab: direct-manipulation paint on whatever part is tapped
-    if (activeTab === 'colors') {
-      const color = Data.getColorById(selectedColorId);
-      if (hit.zone === 'blade') {
-        const idx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
-        state.bladeColors[idx] = color.id;
-        state.bladePopScales[idx] = 1.25;
-        if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
-        spawnSparkles(x, y, color.hex, 14);
-        renderSubitizeDots();
-        speakText(`${color.name} blade!`);
-        saveStateDebounced();
-        evaluateOrderProgress();
-        return;
-      }
-      if (hit.zone === 'hub') {
-        state.hubColor = color.id;
-        if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
-        spawnSparkles(x, y, color.hex, 14);
-        speakText(`${color.name} center!`);
-        saveStateDebounced();
-        evaluateOrderProgress();
-        return;
-      }
-      if (hit.zone === 'body') {
-        state.bodyColor = color.id;
-        if (Audio && typeof Audio.playColorSplash === 'function') Audio.playColorSplash();
-        spawnSparkles(x, y, color.hex, 14);
-        speakText(`${color.name} fan!`);
-        saveStateDebounced();
-        evaluateOrderProgress();
-        return;
-      }
+    // 4. Center hub light toggle
+    if (hit.zone === 'hub') {
+      toggleCenterLight(x, y);
+      return;
     }
 
-    // 5. Default (Blades / Style tabs): 1-to-1 Interactive Tap-to-Count on blades!
-    if (hit.zone === 'blade') {
+    // 5. Blades tray active: 1-to-1 tap-to-count on attached blades
+    if (hit.zone === 'blade' && activeTray === 'blades' && state.bladeCount > 0) {
       const idx = Math.max(0, Math.min(state.bladeCount - 1, Number(hit.bladeIndex) || 0));
       handleTapToCountBlade(idx, x, y);
-      return;
-    }
-
-    if (hit.zone === 'hub') {
-      for (let i = 0; i < state.bladeCount; i++) {
-        state.bladePopScales[i] = 1.12;
-      }
-      state.celebratingUntil = Math.max(state.celebratingUntil || 0, performance.now() + 900);
-      if (Audio && typeof Audio.playBladeAdd === 'function') Audio.playBladeAdd(state.bladeCount);
-      spawnSparkles(x, y, Data.getColorById(state.hubColor).hex, 12);
-      return;
-    }
-
-    if (hit.zone === 'body') {
-      if (Audio && typeof Audio.playSpeedClick === 'function') Audio.playSpeedClick(1);
-      spawnSparkles(x, y, Data.getColorById(state.bodyColor).hex, 10);
     }
   }
 
   function onWindowPointerUp(e) {
+    if (bladeDrag.active && e.pointerId === bladeDrag.pointerId) {
+      const wasDragging = bladeDrag.isDragging;
+      const colorId = bladeDrag.colorId;
+      if (bladeDrag.cardEl) {
+        bladeDrag.cardEl.classList.remove('is-dragging');
+        bladeDrag.cardEl = null;
+      }
+      bladeDrag.active = false;
+      bladeDrag.pointerId = null;
+      bladeDrag.colorId = null;
+      bladeDrag.isDragging = false;
+      state.draggingBlade = null;
+      removeBladeGhost();
+
+      if (!wasDragging) {
+        addBlade(colorId, e.clientX, e.clientY);
+      } else {
+        const pt = getCanvasCoords(e.clientX, e.clientY);
+        if (pt.inside) {
+          addBlade(colorId, e.clientX, e.clientY);
+        }
+      }
+      return;
+    }
+
     if (stickerDrag.active && e.pointerId === stickerDrag.pointerId) {
       const wasDragging = stickerDrag.isDragging;
       const stId = stickerDrag.stickerId;
@@ -26756,16 +26085,29 @@ window.ToddlerLearningHub = {
       fanDrag.active = false;
       fanDrag.pointerId = null;
       fanDrag.initialHit = null;
+      fanDrag.moved = false;
 
       if (!wasMoved) {
         const Renderer = getRenderer();
         const freshHit = Renderer && typeof Renderer.hitTest === 'function' ? Renderer.hitTest(pt.x, pt.y, state) : hit;
-        handleCanvasTap(freshHit, pt.x, pt.y);
+        handleCanvasTap(freshHit || hit, pt.x, pt.y, e.clientX, e.clientY);
       }
     }
   }
 
   function onWindowPointerCancel(e) {
+    if (bladeDrag.active && e.pointerId === bladeDrag.pointerId) {
+      if (bladeDrag.cardEl) {
+        bladeDrag.cardEl.classList.remove('is-dragging');
+        bladeDrag.cardEl = null;
+      }
+      bladeDrag.active = false;
+      bladeDrag.pointerId = null;
+      bladeDrag.colorId = null;
+      bladeDrag.isDragging = false;
+      state.draggingBlade = null;
+      removeBladeGhost();
+    }
     if (stickerDrag.active && e.pointerId === stickerDrag.pointerId) {
       stickerDrag.active = false;
       stickerDrag.pointerId = null;
@@ -26778,6 +26120,7 @@ window.ToddlerLearningHub = {
       fanDrag.active = false;
       fanDrag.pointerId = null;
       fanDrag.initialHit = null;
+      fanDrag.moved = false;
     }
   }
 
@@ -26786,10 +26129,15 @@ window.ToddlerLearningHub = {
   // ===========================================================================
   function stepPhysics(dt, nowMs) {
     const Audio = getAudio();
-    const targetVel = SPEED_RAD_PER_SEC[state.speedLevel] || 0;
+
+    if (state.bladeCount === 0 && state.speedLevel > 0) {
+      state.speedLevel = 0;
+    }
+
+    const targetVel = state.bladeCount > 0 ? (SPEED_RAD_PER_SEC[state.speedLevel] || 0) : 0;
 
     if (!fanDrag.active || !fanDrag.moved) {
-      if (state.speedLevel > 0) {
+      if (state.speedLevel > 0 && state.bladeCount > 0) {
         const accelRate = isCountingTour ? 10 : 4.2;
         state.angularVelocity += (targetVel - state.angularVelocity) * Math.min(1, dt * accelRate);
       } else {
@@ -26804,13 +26152,17 @@ window.ToddlerLearningHub = {
     const prevAngle = state.angle;
     state.angle += state.angularVelocity * dt;
 
-    // Normalize angle softly to avoid precision drift over long sessions
     if (state.angle > Math.PI * 200 || state.angle < -Math.PI * 200) {
       state.angle = state.angle % (Math.PI * 2);
     }
 
-    // Subtle blade-pass tick when hand-spinning slowly with motor off
-    if (state.speedLevel === 0 && Math.abs(state.angularVelocity) > 0.25 && Math.abs(state.angularVelocity) < 10) {
+    // Gentle blade-pass tick while hand-spinning with motor off
+    if (
+      state.speedLevel === 0 &&
+      state.bladeCount > 0 &&
+      Math.abs(state.angularVelocity) > 0.25 &&
+      Math.abs(state.angularVelocity) < 10
+    ) {
       const sector = (Math.PI * 2) / Math.max(1, state.bladeCount);
       const secIdx = Math.floor(state.angle / sector);
       if (secIdx !== lastSectorIndex && nowMs - lastTickAt > 48) {
@@ -26827,11 +26179,6 @@ window.ToddlerLearningHub = {
       lastSectorIndex = Math.floor(prevAngle / sector);
     }
 
-    // Oscillation phase
-    if (state.oscillateOn && (state.speedLevel > 0 || Math.abs(state.angularVelocity) > 0.35)) {
-      state.oscPhase += dt * 1.5;
-    }
-
     // Pull-chain spring decay
     if (state.pullChainStretch > 0.001) {
       state.pullChainStretch = Math.max(0, state.pullChainStretch - dt * 3.8);
@@ -26839,19 +26186,44 @@ window.ToddlerLearningHub = {
       state.pullChainStretch = 0;
     }
 
-    // Blade pop scale springs
+    // Smooth radial symmetry glide for bladeAngles & spring pop scales
+    const angleLerp = 1 - Math.exp(-12 * dt);
     for (let i = 0; i < state.bladeCount; i++) {
-      const cur = typeof state.bladePopScales[i] === 'number' ? state.bladePopScales[i] : 1;
-      if (Math.abs(1 - cur) > 0.002) {
-        state.bladePopScales[i] = cur + (1 - cur) * Math.min(1, dt * 11);
+      const targetA = getTargetBladeAngle(i, state.bladeCount, state.mode, state.targetBladeCount);
+      const curA = typeof state.bladeAngles[i] === 'number' ? state.bladeAngles[i] : targetA;
+      const diff = normalizeAngle(targetA - curA);
+      if (Math.abs(diff) > 0.001) {
+        state.bladeAngles[i] = curA + diff * angleLerp;
+      } else {
+        state.bladeAngles[i] = targetA;
+      }
+
+      const curPop = typeof state.bladePopScales[i] === 'number' ? state.bladePopScales[i] : 1;
+      if (Math.abs(1 - curPop) > 0.002) {
+        state.bladePopScales[i] = curPop + (1 - curPop) * Math.min(1, dt * 11);
       } else {
         state.bladePopScales[i] = 1;
       }
     }
 
-    // Continuous gentle fan hum audio
+    // Update active 240ms flying blade arcs
+    if (state.flyingBlades.length > 0) {
+      const remaining = [];
+      for (let i = 0; i < state.flyingBlades.length; i++) {
+        const fb = state.flyingBlades[i];
+        const elapsed = Math.max(0, nowMs - fb.startTime);
+        const progress = Math.min(1, elapsed / (fb.duration || FLY_DURATION_MS));
+        fb.progress = progress;
+        if (progress < 1) {
+          remaining.push(fb);
+        }
+      }
+      state.flyingBlades = remaining;
+    }
+
+    // Continuous gentle ceiling fan hum audio
     if (Audio && typeof Audio.updateHum === 'function') {
-      const rpmNorm = Math.min(1, Math.abs(state.angularVelocity) / MAX_SPEED_RAD);
+      const rpmNorm = state.bladeCount > 0 ? Math.min(1, Math.abs(state.angularVelocity) / MAX_SPEED_RAD) : 0;
       Audio.updateHum(rpmNorm, state.bladeCount, isFanActive() && !document.hidden);
     }
   }
@@ -26886,48 +26258,40 @@ window.ToddlerLearningHub = {
   function cacheDom() {
     dom.view = document.getElementById('view-fan');
     dom.modeBuild = document.getElementById('fan-mode-build');
-    dom.modeOrders = document.getElementById('fan-mode-orders');
+    dom.modeGuided = document.getElementById('fan-mode-guided');
 
     dom.stageWrap = document.getElementById('fan-stage-wrap');
     dom.canvas = document.getElementById('fan-stage-canvas');
     dom.liveStatus = document.getElementById('fan-live-status');
+
+    dom.stageActions = document.getElementById('fan-stage-actions');
+    dom.removeBtn = document.getElementById('fan-remove-btn');
+    dom.resetBtn = document.getElementById('fan-reset-btn');
 
     dom.countHud = document.getElementById('fan-count-hud');
     dom.countNumber = document.getElementById('fan-count-number');
     dom.subitizeDots = document.getElementById('fan-subitize-dots');
     dom.countBtn = document.getElementById('fan-count-btn');
 
-    dom.orderBar = document.getElementById('fan-order-bar');
-    dom.orderSpeakBtn = document.getElementById('fan-order-speak-btn');
-    dom.orderText = document.getElementById('fan-order-text');
-    dom.orderChecks = document.getElementById('fan-order-checks');
-    dom.orderStars = document.getElementById('fan-order-stars');
-    dom.orderNextBtn = document.getElementById('fan-order-next-btn');
+    dom.goalHud = document.getElementById('fan-goal-hud');
+    dom.goalSpeakBtn = document.getElementById('fan-goal-speak-btn');
+    dom.goalLabel = document.getElementById('fan-goal-label');
+    dom.goalNumber = document.getElementById('fan-goal-number');
+    dom.goalDots = document.getElementById('fan-goal-dots');
+    dom.goalStars = document.getElementById('fan-goal-stars');
+    dom.goalNextBtn = document.getElementById('fan-goal-next-btn');
 
-    dom.speedBtns = Array.from(document.querySelectorAll('#view-fan .fan-speed-btn[data-speed]'));
+    dom.spinBtn = document.getElementById('fan-spin-btn');
+    dom.spinLabel = document.getElementById('fan-spin-label');
 
-    dom.tabBtns = Array.from(document.querySelectorAll('#view-fan .fan-tab-btn[data-tab]'));
-    dom.panelBlades = document.getElementById('fan-panel-blades');
-    dom.panelColors = document.getElementById('fan-panel-colors');
-    dom.panelStyle = document.getElementById('fan-panel-style');
-    dom.panelStickers = document.getElementById('fan-panel-stickers');
-
-    dom.bladeMinus = document.getElementById('fan-blade-minus');
-    dom.bladeDisplay = document.getElementById('fan-blade-display');
-    dom.bladeWord = document.getElementById('fan-blade-word');
-    dom.bladePlus = document.getElementById('fan-blade-plus');
-    dom.dockCountBtn = document.getElementById('fan-dock-count-btn');
-
-    dom.colorSwatches = document.getElementById('fan-color-swatches');
-    dom.rainbowBtn = document.getElementById('fan-rainbow-btn');
-
-    dom.styleGrid = document.getElementById('fan-style-grid');
-    dom.bladeShapes = document.getElementById('fan-blade-shapes');
-    dom.styleCageToggle = document.getElementById('fan-style-cage-toggle');
-    dom.styleOscToggle = document.getElementById('fan-style-osc-toggle');
-
-    dom.stickerTray = document.getElementById('fan-sticker-tray');
+    dom.trayTabs = Array.from(document.querySelectorAll('#view-fan .fan-tray-tab[data-tray]'));
     dom.stickerCountBadge = document.getElementById('fan-sticker-count-badge');
+
+    dom.panelBlades = document.getElementById('fan-panel-blades');
+    dom.bladeTray = document.getElementById('fan-blade-tray');
+
+    dom.panelStickers = document.getElementById('fan-panel-stickers');
+    dom.stickerTray = document.getElementById('fan-sticker-tray');
     dom.stickerClearBtn = document.getElementById('fan-sticker-clear-btn');
   }
 
@@ -26938,25 +26302,23 @@ window.ToddlerLearningHub = {
         setMode('build');
       });
     }
-    if (dom.modeOrders) {
-      dom.modeOrders.addEventListener('click', () => {
+    if (dom.modeGuided) {
+      dom.modeGuided.addEventListener('click', () => {
         unlockAudio();
-        setMode('orders');
+        setMode('guided');
       });
     }
 
-    if (dom.orderSpeakBtn) {
-      dom.orderSpeakBtn.addEventListener('click', () => {
+    if (dom.removeBtn) {
+      dom.removeBtn.addEventListener('click', () => {
         unlockAudio();
-        if (currentOrder && currentOrder.prompt) {
-          speakText(currentOrder.prompt);
-        }
+        removeLastBlade();
       });
     }
-    if (dom.orderNextBtn) {
-      dom.orderNextBtn.addEventListener('click', () => {
+    if (dom.resetBtn) {
+      dom.resetBtn.addEventListener('click', () => {
         unlockAudio();
-        loadOrder(orderIndex + 1, true);
+        resetFan();
       });
     }
 
@@ -26974,61 +26336,35 @@ window.ToddlerLearningHub = {
         startCountTour();
       });
     }
-    if (dom.dockCountBtn) {
-      dom.dockCountBtn.addEventListener('click', () => {
+
+    if (dom.goalSpeakBtn) {
+      dom.goalSpeakBtn.addEventListener('click', () => {
         unlockAudio();
-        startCountTour();
+        if (state.targetBladeCount > 0) {
+          speakText(getGuidedPrompt(state.targetBladeCount));
+        }
+      });
+    }
+    if (dom.goalNextBtn) {
+      dom.goalNextBtn.addEventListener('click', () => {
+        unlockAudio();
+        loadGuidedGoal(guidedIndex + 1, true);
       });
     }
 
-    if (dom.speedBtns) {
-      dom.speedBtns.forEach((btn) => {
+    if (dom.spinBtn) {
+      dom.spinBtn.addEventListener('click', () => {
+        unlockAudio();
+        handlePullChain();
+      });
+    }
+
+    if (dom.trayTabs) {
+      dom.trayTabs.forEach((btn) => {
         btn.addEventListener('click', () => {
           unlockAudio();
-          setSpeed(Number(btn.dataset.speed), true);
+          setTray(btn.dataset.tray);
         });
-      });
-    }
-
-    if (dom.tabBtns) {
-      dom.tabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          unlockAudio();
-          setTab(btn.dataset.tab);
-        });
-      });
-    }
-
-    if (dom.bladeMinus) {
-      dom.bladeMinus.addEventListener('click', () => {
-        unlockAudio();
-        setBladeCount(state.bladeCount - 1, true);
-      });
-    }
-    if (dom.bladePlus) {
-      dom.bladePlus.addEventListener('click', () => {
-        unlockAudio();
-        setBladeCount(state.bladeCount + 1, true);
-      });
-    }
-
-    if (dom.rainbowBtn) {
-      dom.rainbowBtn.addEventListener('click', () => {
-        unlockAudio();
-        applyRainbowBlades();
-      });
-    }
-
-    if (dom.styleCageToggle) {
-      dom.styleCageToggle.addEventListener('click', () => {
-        unlockAudio();
-        toggleCage();
-      });
-    }
-    if (dom.styleOscToggle) {
-      dom.styleOscToggle.addEventListener('click', () => {
-        unlockAudio();
-        toggleOscillate();
       });
     }
 
@@ -27089,13 +26425,11 @@ window.ToddlerLearningHub = {
       Renderer.init(dom.canvas);
     }
 
-    buildBladeShapes();
-    buildColorSwatches();
-    buildStyleGrid();
+    buildBladeTray();
     buildStickerTray();
 
     bindEvents();
-    setTab('blades');
+    setTray('blades');
     syncAllUI();
   }
 
@@ -27105,7 +26439,16 @@ window.ToddlerLearningHub = {
     const Audio = getAudio();
 
     if (state.bladeCount > maxB) {
-      setBladeCount(maxB, false);
+      state.bladeCount = maxB;
+      state.bladeColors = state.bladeColors.slice(0, maxB);
+      state.bladeAngles = state.bladeAngles.slice(0, maxB);
+      state.bladePopScales = state.bladePopScales.slice(0, maxB);
+      state.countedOrder = new Array(maxB).fill(0);
+      state.countingProgress = 0;
+      state.highlightedBlade = -1;
+      state.stickers = state.stickers.filter((st) => st.target !== 'blade' || st.bladeIndex < maxB);
+      rebuildBladeAnglesImmediate();
+      saveStateDebounced();
     }
 
     state.showBladeNumbers = getShowBladeNumbers();
@@ -27126,8 +26469,8 @@ window.ToddlerLearningHub = {
     }
     lastAppliedDefaultMode = desiredMode;
 
-    if (currentMode === 'orders') {
-      loadOrder(orderIndex, false);
+    if (currentMode === 'guided' && state.targetBladeCount > maxB) {
+      loadGuidedGoal(guidedIndex, false);
     }
 
     syncAllUI();
@@ -27160,16 +26503,18 @@ window.ToddlerLearningHub = {
     }
 
     // Synchronously invoke Audio.speak so switchView prepends GAME_OPEN_TITLES.fan cleanly
-    if (currentMode === 'orders' && currentOrder && currentOrder.prompt) {
-      speakText(currentOrder.prompt);
+    if (currentMode === 'guided') {
+      if (state.targetBladeCount <= 0) {
+        loadGuidedGoal(guidedIndex, false);
+      }
+      speakText(getGuidedPrompt(state.targetBladeCount));
+    } else if (state.bladeCount === 0) {
+      speakText('Tap a blade below to build your ceiling fan!');
     } else {
       const Data = getData();
       const word = Data.getNumberWord(state.bladeCount);
-      speakText(
-        state.bladeCount === 1
-          ? `Let's count and build! ${word} fan blade!`
-          : `Let's count and build! ${word} fan blades!`
-      );
+      const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
+      speakText(`Let's count and build! ${word} ${bladeNoun}!`);
     }
   }
 
@@ -27183,20 +26528,12 @@ window.ToddlerLearningHub = {
     stopCountTour(true);
     resetTapCount();
     clearAllTimers();
+    cleanupAllDrags();
 
-    fanDrag.active = false;
-    fanDrag.pointerId = null;
-    fanDrag.initialHit = null;
-
-    stickerDrag.active = false;
-    stickerDrag.pointerId = null;
-    stickerDrag.stickerId = null;
-    stickerDrag.isDragging = false;
-    removeStickerGhost();
-
-    state.draggingSticker = null;
     state.highlightedBlade = -1;
     state.celebratingUntil = 0;
+    state.pulseChainUntil = 0;
+    state.flyingBlades = [];
 
     const Audio = getAudio();
     if (Audio && typeof Audio.stopHum === 'function') {
@@ -27212,38 +26549,35 @@ window.ToddlerLearningHub = {
       isOpen,
       rAFActive: !!rAFId,
       currentMode,
-      activeTab,
-      selectedColorId,
+      activeTray,
       selectedStickerId,
       isCountingTour,
-      orderIndex,
-      orderCompletedLock,
-      currentOrder: currentOrder ? JSON.parse(JSON.stringify(currentOrder)) : null,
+      guidedIndex,
+      guidedCompletedLock,
       state: {
+        mode: state.mode,
         bladeCount: state.bladeCount,
         bladeColors: state.bladeColors.slice(0, state.bladeCount),
-        bladeShape: state.bladeShape,
-        fanStyle: state.fanStyle,
-        bodyColor: state.bodyColor,
-        hubColor: state.hubColor,
-        cageOn: state.cageOn,
-        oscillateOn: state.oscillateOn,
+        bladeAngles: state.bladeAngles.slice(0, state.bladeCount),
+        bladePopScales: state.bladePopScales.slice(0, state.bladeCount),
+        targetBladeCount: state.targetBladeCount,
+        lightOn: !!state.lightOn,
         speedLevel: state.speedLevel,
-        stickers: state.stickers.map((s) => Object.assign({}, s)),
-        stars: state.stars,
         angle: state.angle,
         angularVelocity: state.angularVelocity,
-        oscPhase: state.oscPhase,
         pullChainStretch: state.pullChainStretch,
-        bladePopScales: state.bladePopScales.slice(0, state.bladeCount),
+        pulseChainUntil: state.pulseChainUntil,
         highlightedBlade: state.highlightedBlade,
-        countedBlades: state.countedBlades.slice(0, state.bladeCount),
         countedOrder: state.countedOrder.slice(0, state.bladeCount),
         countingProgress: state.countingProgress,
         showBladeNumbers: state.showBladeNumbers,
         windEffects: state.windEffects,
+        celebratingUntil: state.celebratingUntil,
+        flyingBlades: state.flyingBlades.map((fb) => Object.assign({}, fb)),
+        draggingBlade: state.draggingBlade ? Object.assign({}, state.draggingBlade) : null,
+        stickers: state.stickers.map((s) => Object.assign({}, s)),
         draggingSticker: state.draggingSticker ? Object.assign({}, state.draggingSticker) : null,
-        celebratingUntil: state.celebratingUntil
+        stars: state.stars
       }
     };
   }
