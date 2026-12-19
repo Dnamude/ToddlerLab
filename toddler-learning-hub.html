@@ -2880,18 +2880,51 @@
   box-shadow: 0 2px 0 #fde68a;
 }
 
+#view-fan .fan-repair-done-btn {
+  min-height: 48px;
+  padding: 0.45rem 1.05rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border: 2px solid #0369a1;
+  color: #ffffff;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 3px 0 #075985, 0 6px 14px rgba(14, 165, 233, 0.25);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#view-fan .fan-repair-done-btn:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+}
+
 /* ==========================================================================
    3. Right-Answer Hold-for-Next Panel (#fan-next-bar)
    ========================================================================== */
 #view-fan #fan-next-bar {
-  gap: 0.5rem 0.75rem;
-  padding: 0.22rem 0.35rem;
+  background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+  border: 3px solid #22c55e;
+  border-radius: 1.25rem;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.14);
 }
 
 #view-fan .fan-next-praise {
   font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
   font-weight: 900;
-  font-size: clamp(1.02rem, 3vw, 1.28rem);
+  font-size: clamp(1.05rem, 3.1vw, 1.32rem);
   line-height: 1.15;
   color: #065f46;
   text-align: center;
@@ -2924,34 +2957,64 @@
   box-shadow: 0 4px 0 #9f1239, 0 0 0 4px rgba(251, 113, 133, 0.34);
 }
 
-#view-fan .fan-next-btn {
-  min-height: 54px;
-  min-width: 148px;
-  padding: 0.6rem 1.5rem;
+#view-fan .fan-edit-more-btn {
+  min-height: 48px;
+  padding: 0.45rem 0.9rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #34d399 0%, #10b981 55%, #059669 100%);
-  border: 3px solid #047857;
-  color: #ffffff;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #334155;
   font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
-  font-size: 1.15rem;
-  font-weight: 900;
+  font-size: 0.96rem;
+  font-weight: 800;
   line-height: 1.1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
-  box-shadow: 0 4px 0 #065f46, 0 0 0 3px rgba(253, 224, 71, 0.42), 0 8px 18px rgba(16, 185, 129, 0.28);
+  box-shadow: 0 2px 0 #cbd5e1;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#view-fan .fan-edit-more-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+#view-fan .fan-next-btn {
+  min-height: 60px;
+  min-width: 190px;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  border: 3px solid #166534;
+  color: #ffffff;
+  font-family: 'Fredoka', 'Nunito', cursive, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 0 5px 0 #14532d, 0 10px 24px rgba(22, 163, 74, 0.36);
   transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 #view-fan .fan-next-btn:hover {
-  background: linear-gradient(135deg, #6ee7b7 0%, #10b981 55%, #059669 100%);
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 60%, #15803d 100%);
 }
 
 /* ==========================================================================
@@ -2983,16 +3046,18 @@
 
   @keyframes fanNextGlow {
     0%, 100% {
-      box-shadow: 0 4px 0 #065f46, 0 0 0 3px rgba(253, 224, 71, 0.42), 0 8px 18px rgba(16, 185, 129, 0.26);
+      box-shadow: 0 5px 0 #14532d, 0 0 0 3px rgba(253, 224, 71, 0.45), 0 10px 24px rgba(22, 163, 74, 0.36);
     }
     50% {
-      box-shadow: 0 4px 0 #065f46, 0 0 0 7px rgba(253, 224, 71, 0.26), 0 10px 24px rgba(16, 185, 129, 0.4);
+      box-shadow: 0 5px 0 #14532d, 0 0 0 8px rgba(253, 224, 71, 0.28), 0 12px 28px rgba(22, 163, 74, 0.48);
     }
   }
 
   #view-fan .fan-choice-btn,
   #view-fan .fan-voice-btn,
   #view-fan .fan-voice-mini-btn,
+  #view-fan .fan-repair-done-btn,
+  #view-fan .fan-edit-more-btn,
   #view-fan .fan-next-btn {
     transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
@@ -3000,6 +3065,8 @@
   #view-fan .fan-choice-btn:hover:not(:disabled):not([aria-disabled="true"]),
   #view-fan .fan-voice-btn:hover:not(:disabled):not([aria-disabled="true"]),
   #view-fan .fan-voice-mini-btn:hover:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-repair-done-btn:hover,
+  #view-fan .fan-edit-more-btn:hover,
   #view-fan .fan-next-btn:hover {
     transform: translateY(-2px);
   }
@@ -3007,6 +3074,8 @@
   #view-fan .fan-choice-btn:active:not(:disabled):not([aria-disabled="true"]),
   #view-fan .fan-voice-btn:active:not(:disabled):not([aria-disabled="true"]),
   #view-fan .fan-voice-mini-btn:active:not(:disabled):not([aria-disabled="true"]),
+  #view-fan .fan-repair-done-btn:active,
+  #view-fan .fan-edit-more-btn:active,
   #view-fan .fan-next-btn:active {
     transform: translateY(3px) scale(0.96);
   }
@@ -3032,6 +3101,22 @@
 /* ==========================================================================
    Responsive Refinements (320px Phones -> 1440px Desktops)
    ========================================================================== */
+@media (max-width: 480px) {
+  #view-fan #fan-next-bar {
+    padding: 0.55rem 0.7rem;
+    gap: 0.55rem;
+  }
+
+  #view-fan .fan-next-btn {
+    flex: 1 1 180px;
+    width: auto;
+    min-width: 180px;
+    min-height: 58px;
+    padding: 0.7rem 1.35rem;
+    font-size: 1.18rem;
+  }
+}
+
 @media (max-width: 420px) {
   #view-fan .fan-quiz-panel {
     gap: 0.35rem 0.45rem;
@@ -3046,12 +3131,6 @@
     padding: 0.42rem 0.85rem;
     font-size: 0.94rem;
   }
-
-  #view-fan .fan-next-btn {
-    padding: 0.55rem 1.2rem;
-    font-size: 1.06rem;
-    min-width: 132px;
-  }
 }
 
 @media (min-width: 720px) {
@@ -3064,6 +3143,8 @@
   #view-fan .fan-choice-btn,
   #view-fan .fan-voice-btn,
   #view-fan .fan-voice-mini-btn,
+  #view-fan .fan-repair-done-btn,
+  #view-fan .fan-edit-more-btn,
   #view-fan .fan-next-btn,
   #view-fan .fan-choice-btn.is-wrong,
   #view-fan .fan-choice-btn.is-correct,
@@ -3881,12 +3962,14 @@
                 <span id="fan-repair-text" class="fan-repair-text">Tap each blade to count!</span>
                 <div id="fan-repair-dots" class="fan-subitize-dots" aria-hidden="true"></div>
                 <span id="fan-repair-progress" class="fan-repair-progress">0 / 3</span>
+                <button id="fan-repair-done-btn" type="button" class="fan-repair-done-btn squish-btn hidden">Answer Now! 🎯</button>
             </div>
 
             <!-- 3. Right-Answer Hold-for-Next Panel: holds while ceiling fan spins joyfully -->
             <div id="fan-next-bar" class="fan-quiz-panel hidden" role="region" aria-label="Fan spinning celebration">
                 <span id="fan-next-praise" class="fan-next-praise">🎉 Yay! 3 blades!</span>
                 <button id="fan-next-voice-btn" type="button" class="fan-voice-mini-btn squish-btn hidden" aria-label="Say Next for a new fan" title="Say Next">🎤</button>
+                <button id="fan-edit-more-btn" type="button" class="fan-edit-more-btn squish-btn hidden">✏️ Edit Fan</button>
                 <button id="fan-next-btn" type="button" class="fan-next-btn squish-btn"><span>Next Fan</span><span aria-hidden="true">➡️</span></button>
             </div>
         </div>
@@ -25787,6 +25870,8 @@ window.ToddlerLearningHub = {
   let answeredForCurrentCount = false;
   let quizChoicesVisible = true;
   let quizToken = 0;
+  let repairCompleting = false;
+  let activeFinishRepair = null;
 
   let isCountingTour = false;
   let countTourToken = 0;
@@ -26549,6 +26634,11 @@ window.ToddlerLearningHub = {
     if (state.bladeCount <= 0) return;
 
     const curToken = ++quizToken;
+    repairCompleting = false;
+    activeFinishRepair = null;
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.classList.add('hidden');
+    }
     if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
       FW.Voice.stopListening();
     }
@@ -26738,28 +26828,15 @@ window.ToddlerLearningHub = {
         guidedCompletedLock = true;
         saveStateNow();
 
-        quizPhase = 'holding';
-        if (dom.nextPraise) {
-          dom.nextPraise.textContent = `🎉 Yay! ${total} ${bladeNoun}!`;
-        }
-        if (dom.nextVoiceBtn) {
-          const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
-          dom.nextVoiceBtn.classList.toggle('hidden', !voiceSupported);
-          dom.nextVoiceBtn.classList.remove('is-listening');
-          dom.nextVoiceBtn.setAttribute('aria-pressed', 'false');
-        }
-        syncQuizUI();
+        enterHoldingPhase(total);
         speakText(`Yes! ${word} ${bladeNoun}! Look at it spin!`);
         setLiveStatus(`Yes! ${total} ${bladeNoun}! Tap Next Fan when ready.`);
       } else {
         saveStateDebounced();
+
+        enterHoldingPhase(total);
         speakText(`Yes! ${word} ${bladeNoun}! Let's spin!`);
-        setLiveStatus(`Yes! ${total} ${bladeNoun}! Fan spinning!`);
-        addTimer(() => {
-          if (curToken !== quizToken || quizPhase !== 'asking') return;
-          quizPhase = 'none';
-          syncQuizUI();
-        }, 900);
+        setLiveStatus(`Yes! ${total} ${bladeNoun}! Fan spinning! Tap Next Fan when ready.`);
       }
       return;
     }
@@ -26774,7 +26851,32 @@ window.ToddlerLearningHub = {
     }, 420);
   }
 
+  function enterHoldingPhase(total) {
+    const count = typeof total === 'number' ? total : state.bladeCount;
+    const bladeNoun = count === 1 ? 'blade' : 'blades';
+    quizPhase = 'holding';
+    if (dom.nextPraise) {
+      dom.nextPraise.textContent = `🎉 Yay! ${count} ${bladeNoun}!`;
+    }
+    if (dom.editMoreBtn) {
+      dom.editMoreBtn.classList.toggle('hidden', currentMode === 'guided');
+    }
+    if (dom.nextVoiceBtn) {
+      const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
+      dom.nextVoiceBtn.classList.toggle('hidden', !voiceSupported);
+      dom.nextVoiceBtn.classList.remove('is-listening');
+      dom.nextVoiceBtn.setAttribute('aria-pressed', 'false');
+    }
+    syncQuizUI();
+  }
+
   function enterRepairCountPhase() {
+    repairCompleting = false;
+    activeFinishRepair = null;
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.classList.add('hidden');
+    }
+
     if (state.bladeCount <= 0) {
       quizPhase = 'none';
       syncQuizUI();
@@ -26811,10 +26913,43 @@ window.ToddlerLearningHub = {
     if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
       FW.Voice.stopListening();
     }
+    clearAllTimers();
+    countTourToken++;
+    isCountingTour = false;
+    setCountButtonActive(false);
     quizToken++;
     quizPhase = 'none';
     answeredForCurrentCount = false;
-    loadGuidedGoal(guidedIndex + 1, true);
+    repairCompleting = false;
+    activeFinishRepair = null;
+
+    if (currentMode === 'guided') {
+      loadGuidedGoal(guidedIndex + 1, true);
+      return;
+    }
+
+    state.bladeCount = 0;
+    state.bladeColors = [];
+    state.bladeAngles = [];
+    state.bladePopScales = [];
+    state.countedOrder = [];
+    state.countingProgress = 0;
+    state.highlightedBlade = -1;
+    state.stickers = [];
+    state.speedLevel = 0;
+    state.angularVelocity = 0;
+    state.angle = -Math.PI / 2;
+    state.celebratingUntil = 0;
+    state.pulseChainUntil = 0;
+    state.flyingBlades = [];
+
+    const geo = getFanGeometry();
+    spawnSparkles(geo.cx, geo.cy, '#38bdf8', 12);
+
+    setTray('blades');
+    syncAllUI();
+    saveStateDebounced();
+    speakText("Let's build a new fan!");
   }
 
   function startNextVoiceListening() {
@@ -26948,6 +27083,11 @@ window.ToddlerLearningHub = {
     quizToken++;
     quizPhase = 'none';
     answeredForCurrentCount = false;
+    repairCompleting = false;
+    activeFinishRepair = null;
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.classList.add('hidden');
+    }
     isCountingTour = false;
     setCountButtonActive(false);
 
@@ -27204,6 +27344,11 @@ window.ToddlerLearningHub = {
     quizToken++;
     quizPhase = 'none';
     answeredForCurrentCount = false;
+    repairCompleting = false;
+    activeFinishRepair = null;
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.classList.add('hidden');
+    }
 
     stopCountTour(true);
     resetTapCount();
@@ -27256,6 +27401,17 @@ window.ToddlerLearningHub = {
       }, 420);
     }
 
+    if (currentMode === 'build' && total > 0) {
+      if (isAnswerToSpinEnabled() && !answeredForCurrentCount) {
+        answeredForCurrentCount = true;
+      }
+      state.lightOn = true;
+      state.speedLevel = 1;
+      updateSpinUI();
+      saveStateDebounced();
+      enterHoldingPhase(total);
+    }
+
     clearTapCountResetTimer();
     tapResetTimer = addTimer(() => {
       tapResetTimer = null;
@@ -27269,6 +27425,8 @@ window.ToddlerLearningHub = {
     const Data = getData();
 
     if (quizPhase === 'repair') {
+      if (repairCompleting) return;
+
       if (state.countedOrder[idx] === 0) {
         state.countingProgress += 1;
         const nextNum = state.countingProgress;
@@ -27289,13 +27447,24 @@ window.ToddlerLearningHub = {
         if (state.countingProgress < state.bladeCount) {
           speakText(`${word}!`);
         } else {
+          repairCompleting = true;
+          if (dom.repairDoneBtn) {
+            dom.repairDoneBtn.classList.remove('hidden');
+          }
           const curToken = quizToken;
           const bladeNoun = state.bladeCount === 1 ? 'blade' : 'blades';
+          let repairDoneFired = false;
+          const finishRepair = () => {
+            if (repairDoneFired) return;
+            repairDoneFired = true;
+            activeFinishRepair = null;
+            if (curToken !== quizToken || quizPhase !== 'repair') return;
+            enterQuizAsking({ afterRepair: true });
+          };
+          activeFinishRepair = finishRepair;
+          addTimer(finishRepair, 2200);
           speakText(`${word}! ${word} ${bladeNoun}!`, () => {
-            addTimer(() => {
-              if (curToken !== quizToken || quizPhase !== 'repair') return;
-              enterQuizAsking({ afterRepair: true });
-            }, 450);
+            addTimer(finishRepair, 400);
           });
         }
       } else {
@@ -27639,6 +27808,11 @@ window.ToddlerLearningHub = {
     quizToken++;
     quizPhase = 'none';
     answeredForCurrentCount = false;
+    repairCompleting = false;
+    activeFinishRepair = null;
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.classList.add('hidden');
+    }
 
     clearAllTimers();
     countTourToken++;
@@ -28248,10 +28422,12 @@ window.ToddlerLearningHub = {
     dom.repairText = document.getElementById('fan-repair-text');
     dom.repairDots = document.getElementById('fan-repair-dots');
     dom.repairProgress = document.getElementById('fan-repair-progress');
+    dom.repairDoneBtn = document.getElementById('fan-repair-done-btn');
 
     dom.nextBar = document.getElementById('fan-next-bar');
     dom.nextPraise = document.getElementById('fan-next-praise');
     dom.nextVoiceBtn = document.getElementById('fan-next-voice-btn');
+    dom.editMoreBtn = document.getElementById('fan-edit-more-btn');
     dom.nextBtn = document.getElementById('fan-next-btn');
   }
 
@@ -28368,6 +28544,8 @@ window.ToddlerLearningHub = {
         }
         quizToken++;
         quizPhase = 'none';
+        repairCompleting = false;
+        activeFinishRepair = null;
         clearAllTimers();
         syncQuizUI();
       });
@@ -28404,6 +28582,31 @@ window.ToddlerLearningHub = {
         unlockAudio();
         quizChoicesVisible = true;
         applyQuizAnswerModeUI();
+      });
+    }
+
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (quizPhase !== 'repair') return;
+        if (typeof activeFinishRepair === 'function') {
+          activeFinishRepair();
+        } else if (state.countingProgress >= state.bladeCount) {
+          enterQuizAsking({ afterRepair: true });
+        }
+      });
+    }
+
+    if (dom.editMoreBtn) {
+      dom.editMoreBtn.addEventListener('click', () => {
+        unlockAudio();
+        if (quizPhase !== 'holding') return;
+        if (FW.Voice && typeof FW.Voice.stopListening === 'function') {
+          FW.Voice.stopListening();
+        }
+        quizToken++;
+        quizPhase = 'none';
+        syncQuizUI();
       });
     }
 
@@ -28506,6 +28709,9 @@ window.ToddlerLearningHub = {
         if (FW.Voice && typeof FW.Voice.stopListening === 'function') FW.Voice.stopListening();
         quizToken++;
         quizPhase = 'none';
+        repairCompleting = false;
+        activeFinishRepair = null;
+        if (dom.repairDoneBtn) dom.repairDoneBtn.classList.add('hidden');
       }
       rebuildBladeAnglesImmediate();
       saveStateDebounced();
@@ -28518,6 +28724,9 @@ window.ToddlerLearningHub = {
       if (FW.Voice && typeof FW.Voice.stopListening === 'function') FW.Voice.stopListening();
       quizToken++;
       quizPhase = 'none';
+      repairCompleting = false;
+      activeFinishRepair = null;
+      if (dom.repairDoneBtn) dom.repairDoneBtn.classList.add('hidden');
     } else if (quizPhase === 'asking') {
       const mode = getAnswerMode();
       const voiceSupported = Boolean(FW.Voice && FW.Voice.isSupported());
@@ -28601,6 +28810,11 @@ window.ToddlerLearningHub = {
     }
     quizToken++;
     quizPhase = 'none';
+    repairCompleting = false;
+    activeFinishRepair = null;
+    if (dom.repairDoneBtn) {
+      dom.repairDoneBtn.classList.add('hidden');
+    }
     state.hideBladeNumbers = false;
     state.repairCountActive = false;
 
