@@ -5923,8 +5923,11 @@ const geminiTTS = {
                 GAMES.solar.slice(0, 4).forEach(s => phrases.push(s.speech));
             } else if (viewName === 'blocks' && window.NumberBlocks && window.NumberBlocks.Data && window.NumberBlocks.Data.getWarmupPhrases) {
                 (window.NumberBlocks.Data.getWarmupPhrases() || []).slice(0, 6).forEach(p => phrases.push(p));
-            } else if (viewName === 'fan' && window.FanWorkshop && window.FanWorkshop.Data && Array.isArray(window.FanWorkshop.Data.WARMUP_PHRASES)) {
-                window.FanWorkshop.Data.WARMUP_PHRASES.slice(0, 6).forEach(p => phrases.push(p));
+            } else if (viewName === 'fan' && window.FanWorkshop && window.FanWorkshop.Data) {
+                const fanPhrases = typeof window.FanWorkshop.Data.getWarmupPhrases === 'function'
+                    ? (window.FanWorkshop.Data.getWarmupPhrases() || []).slice(0, 8)
+                    : (Array.isArray(window.FanWorkshop.Data.WARMUP_PHRASES) ? window.FanWorkshop.Data.WARMUP_PHRASES : []);
+                fanPhrases.forEach(p => phrases.push(p));
             } else if (viewName === 'quiz' && typeof quizGame !== 'undefined' && quizGame.getPool) {
                 quizGame.getPool().slice(0, 8).forEach(q => phrases.push(q.prompt));
             }
@@ -6162,6 +6165,11 @@ const precacheManager = {
         // 12. Number Blocks
         if (window.NumberBlocks && window.NumberBlocks.Data && window.NumberBlocks.Data.getWarmupPhrases) {
             (window.NumberBlocks.Data.getWarmupPhrases() || []).forEach(p => add(p));
+        }
+
+        // 13. Fan Factory
+        if (window.FanWorkshop && window.FanWorkshop.Data && typeof window.FanWorkshop.Data.getWarmupPhrases === 'function') {
+            (window.FanWorkshop.Data.getWarmupPhrases() || []).forEach(p => add(p));
         }
 
         // Priority 3: Quiz Prompts, General Praises & UI Phrases
@@ -13958,7 +13966,9 @@ window.ToddlerLearningHub = {
     showMainSettings: () => app.showMainSettings && app.showMainSettings(),
     getActiveSettingsSubmenu: () => (app.getActiveSettingsSubmenu ? app.getActiveSettingsSubmenu() : null),
     get numberBlocks() { return window.NumberBlocks; },
-    get blocksGame() { return window.NumberBlocks && window.NumberBlocks.Game; }
+    get blocksGame() { return window.NumberBlocks && window.NumberBlocks.Game; },
+    get fanWorkshop() { return window.FanWorkshop; },
+    get fanGame() { return window.FanWorkshop && window.FanWorkshop.Game; }
 };
 })();
 
@@ -22104,6 +22114,65 @@ window.ToddlerLearningHub = {
     };
   }
 
+  function getWarmupPhrases() {
+    const out = [];
+    const seen = new Set();
+    const add = (p) => {
+      if (typeof p === 'string' && p.trim() && !seen.has(p)) {
+        seen.add(p);
+        out.push(p);
+      }
+    };
+
+    add('Fan Factory!');
+    add('Fan Factory! Tap a blade below to build your ceiling fan!');
+    add('Tap a blade below to build your ceiling fan!');
+    add('Tap a blade below to build your fan!');
+
+    for (let n = 1; n <= 10; n++) {
+      add(`${getNumberWord(n)}!`);
+    }
+
+    for (let n = 1; n <= 5; n++) {
+      add(`Build a ceiling fan with ${n} blade${n === 1 ? '' : 's'}!`);
+    }
+
+    COLORS.forEach((c) => {
+      add(`One! One ${c.name} blade!`);
+      add(`${c.name} blade!`);
+    });
+
+    [
+      'Slow!',
+      'Fast! Whoosh!',
+      'Stop!',
+      'Light on!',
+      'Light off!',
+      'Add a blade first!',
+      'Ready to build a new fan!',
+      'Empty fan! Add a blade!',
+      'Stickers cleared!',
+      'Build mode! Tap a blade below to add it!'
+    ].forEach(add);
+
+    for (let n = 1; n <= 5; n++) {
+      const w = getNumberWord(n);
+      const noun = n === 1 ? 'blade' : 'blades';
+      add(`Yay! ${w} ${noun}!`);
+      add(`${w} ${noun}! Yay!`);
+    }
+    add('Five! Five blades! Pull the chain to spin!');
+    for (let n = 2; n <= 5; n++) {
+      add(`Yay! You built a fan with ${getNumberWord(n)} blades!`);
+    }
+
+    STICKERS.forEach((st) => {
+      add(`${st.name}! One sticker!`);
+    });
+
+    return out;
+  }
+
   window.FanWorkshop.Data = {
     COLORS,
     STICKERS,
@@ -22112,15 +22181,21 @@ window.ToddlerLearningHub = {
     getColorById,
     getStickerById,
     getNumberWord,
-    getGuidedTarget
+    getGuidedTarget,
+    getWarmupPhrases
   };
 
 
   // ==========================================
   // AUDIO MODULE (Calm Ceiling-Fan Sound Design)
   // ==========================================
+  function getTLH() { return window.ToddlerLearningHub || null; }
+  function getApp() { const t = getTLH(); return (t && t.app) || (typeof window.app !== 'undefined' ? window.app : null); }
+  function getSoundFX() { const t = getTLH(); return (t && t.soundFX) || (typeof window.soundFX !== 'undefined' ? window.soundFX : null); }
+
   let audioCtx = null;
   let masterGainNode = null;
+  let masterGainCtx = null;
   let noiseNode = null;
   let noiseFilter = null;
   let noiseGain = null;
@@ -22130,6 +22205,7 @@ window.ToddlerLearningHub = {
   let lfoGain = null;
   let isHumActive = false;
   let currentDuckFactor = 1.0;
+  let duckSafetyTimer = null;
 
   // 1-based C-major ascending scale (C4..E5)
   const COUNT_SCALE_HZ = [
@@ -22146,6 +22222,23 @@ window.ToddlerLearningHub = {
   ];
 
   function getAudioContext() {
+    const sfx = getSoundFX();
+    if (sfx) {
+      if (typeof sfx.ensureRunning === 'function') {
+        try { sfx.ensureRunning(); } catch (e) {}
+      } else if (typeof sfx.init === 'function') {
+        try { sfx.init(); } catch (e) {}
+      }
+      if (sfx.ctx) {
+        if (audioCtx && audioCtx !== sfx.ctx) {
+          stopHum();
+          masterGainNode = null;
+          masterGainCtx = null;
+        }
+        audioCtx = sfx.ctx;
+        return audioCtx;
+      }
+    }
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (AudioContextClass) {
@@ -22157,9 +22250,22 @@ window.ToddlerLearningHub = {
 
   function unlock() {
     try {
+      const sfx = getSoundFX();
+      if (sfx) {
+        if (typeof sfx.init === 'function') {
+          try { sfx.init(); } catch (e) {}
+        }
+        if (typeof sfx.ensureRunning === 'function') {
+          try { sfx.ensureRunning(); } catch (e) {}
+        }
+        if (typeof sfx.unlockSilentMode === 'function') {
+          try { sfx.unlockSilentMode(); } catch (e) {}
+        }
+      }
       const ctx = getAudioContext();
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume();
+      if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        const p = ctx.resume();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     } catch (e) {
       // ignore
@@ -22168,11 +22274,12 @@ window.ToddlerLearningHub = {
 
   function getSettings() {
     try {
-      if (window.app && window.app.settings) {
-        return window.app.settings;
+      const appRef = getApp();
+      if (appRef && appRef.settings) {
+        return appRef.settings;
       }
     } catch (e) {}
-    return { sfxEnabled: true, sfxVolume: 0.85, fanSoundHum: true };
+    return { sfxEnabled: true, sfxVolume: 0.85, fanSoundHum: true, voiceEnabled: true };
   }
 
   function computeTargetMasterGain() {
@@ -22185,11 +22292,14 @@ window.ToddlerLearningHub = {
   }
 
   function ensureMasterGain(ctx) {
-    if (!masterGainNode && ctx) {
-      masterGainNode = ctx.createGain();
-      masterGainNode.gain.setValueAtTime(computeTargetMasterGain(), ctx.currentTime);
-      masterGainNode.connect(ctx.destination);
+    if (!ctx) return null;
+    if (masterGainNode && masterGainCtx === ctx) {
+      return masterGainNode;
     }
+    masterGainNode = ctx.createGain();
+    masterGainNode.gain.setValueAtTime(computeTargetMasterGain(), ctx.currentTime);
+    masterGainNode.connect(ctx.destination);
+    masterGainCtx = ctx;
     return masterGainNode;
   }
 
@@ -22204,7 +22314,21 @@ window.ToddlerLearningHub = {
   }
 
   function setSpeechDucking(isDucking) {
-    currentDuckFactor = isDucking ? 0.28 : 1.0;
+    const next = !!isDucking;
+    if (duckSafetyTimer) {
+      clearTimeout(duckSafetyTimer);
+      duckSafetyTimer = null;
+    }
+    if (next) {
+      duckSafetyTimer = setTimeout(() => {
+        duckSafetyTimer = null;
+        if (currentDuckFactor !== 1.0) {
+          currentDuckFactor = 1.0;
+          syncMasterGain();
+        }
+      }, 6000);
+    }
+    currentDuckFactor = next ? 0.28 : 1.0;
     syncMasterGain();
   }
 
@@ -22520,6 +22644,19 @@ window.ToddlerLearningHub = {
     });
   }
 
+  function playCheer() {
+    const settings = getSettings();
+    if (settings.sfxEnabled === false) return;
+    const sfx = getSoundFX();
+    if (sfx && typeof sfx.playCheer === 'function') {
+      try {
+        sfx.playCheer();
+        return;
+      } catch (e) {}
+    }
+    playCountComplete();
+  }
+
   function playStickerPop() {
     try {
       const ctx = getAudioContext();
@@ -22560,8 +22697,9 @@ window.ToddlerLearningHub = {
 
   function speak(text, onEnd) {
     try {
-      if (window.app && typeof window.app.speak === 'function') {
-        window.app.speak(text, null, onEnd);
+      const appRef = getApp();
+      if (appRef && typeof appRef.speak === 'function') {
+        appRef.speak(text, null, onEnd);
         return;
       }
     } catch (e) {}
@@ -22582,6 +22720,7 @@ window.ToddlerLearningHub = {
     playLightClick,
     playCountStep,
     playCountComplete,
+    playCheer,
     playStickerPop,
     playBladeTick,
     speak
@@ -24325,6 +24464,20 @@ window.ToddlerLearningHub = {
     };
   }
 
+  function getTLH() {
+    return window.ToddlerLearningHub || null;
+  }
+
+  function getApp() {
+    const t = getTLH();
+    return (t && t.app) || (typeof window.app !== 'undefined' ? window.app : null);
+  }
+
+  function getSoundFX() {
+    const t = getTLH();
+    return (t && t.soundFX) || (typeof window.soundFX !== 'undefined' ? window.soundFX : null);
+  }
+
   function getAudio() {
     return FW.Audio || null;
   }
@@ -24353,8 +24506,9 @@ window.ToddlerLearningHub = {
 
   function getAppSettings() {
     try {
-      if (window.app && window.app.settings) {
-        return window.app.settings;
+      const appRef = getApp();
+      if (appRef && appRef.settings) {
+        return appRef.settings;
       }
     } catch (e) {}
     return {};
@@ -24400,8 +24554,9 @@ window.ToddlerLearningHub = {
 
   function isFanActive() {
     if (!isOpen) return false;
-    if (window.app && window.app.currentView && window.app.currentView !== 'fan') {
-      return false;
+    const appRef = getApp();
+    if (appRef) {
+      return appRef.currentView === 'fan';
     }
     return true;
   }
@@ -24454,6 +24609,7 @@ window.ToddlerLearningHub = {
   let lastAppliedDefaultMode = null;
 
   let isCountingTour = false;
+  let countTourToken = 0;
   let saveTimer = null;
   let tapResetTimer = null;
   let lastTickAt = 0;
@@ -24682,8 +24838,9 @@ window.ToddlerLearningHub = {
       Audio.unlock();
     }
     try {
-      if (window.soundFX && typeof window.soundFX.unlockSilentMode === 'function') {
-        window.soundFX.unlockSilentMode();
+      const sfx = getSoundFX();
+      if (sfx && typeof sfx.unlockSilentMode === 'function') {
+        sfx.unlockSilentMode();
       }
     } catch (e) {}
   }
@@ -24705,8 +24862,13 @@ window.ToddlerLearningHub = {
     const Audio = getAudio();
     if (Audio && typeof Audio.speak === 'function') {
       Audio.speak(text, onEnd);
-    } else if (window.app && typeof window.app.speak === 'function') {
-      window.app.speak(text, null, onEnd);
+      return;
+    }
+    const appRef = getApp();
+    if (appRef && typeof appRef.speak === 'function') {
+      appRef.speak(text, null, onEnd);
+    } else if (typeof onEnd === 'function') {
+      setTimeout(onEnd, 520);
     }
   }
 
@@ -24769,15 +24931,16 @@ window.ToddlerLearningHub = {
 
   function burstStageConfetti() {
     try {
-      if (!window.app || typeof window.app.burstConfetti !== 'function') return;
+      const appRef = getApp();
+      if (!appRef || typeof appRef.burstConfetti !== 'function') return;
       if (dom.canvas) {
         const rect = dom.canvas.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          window.app.burstConfetti(rect.left + rect.width * 0.5, rect.top + rect.height * 0.44);
+          appRef.burstConfetti(rect.left + rect.width * 0.5, rect.top + rect.height * 0.44);
           return;
         }
       }
-      window.app.burstConfetti();
+      appRef.burstConfetti();
     } catch (e) {}
   }
 
@@ -25112,6 +25275,7 @@ window.ToddlerLearningHub = {
   }
 
   function stopCountTour(resetHighlight = true) {
+    countTourToken++;
     isCountingTour = false;
     clearAllTimers();
     if (resetHighlight) {
@@ -25160,6 +25324,7 @@ window.ToddlerLearningHub = {
 
   function loadGuidedGoal(idx, speakPrompt = true) {
     clearAllTimers();
+    countTourToken++;
     isCountingTour = false;
     setCountButtonActive(false);
 
@@ -25307,8 +25472,9 @@ window.ToddlerLearningHub = {
     playAudioMethod(['playBladeSnap', 'playBladeAdd'], newCount);
     spawnSparkles(geo.cx, geo.cy, color.hex, 14);
 
-    if (dom.countNumber && window.app && typeof window.app.animatePop === 'function') {
-      window.app.animatePop(dom.countNumber);
+    const appRef = getApp();
+    if (dom.countNumber && appRef && typeof appRef.animatePop === 'function') {
+      appRef.animatePop(dom.countNumber);
     }
 
     updateBladeUI();
@@ -25421,7 +25587,7 @@ window.ToddlerLearningHub = {
     const total = state.bladeCount;
     const totalWord = Data.getNumberWord(total);
 
-    playAudioMethod(['playCountComplete', 'playOrderWin']);
+    playAudioMethod(['playCheer', 'playCountComplete', 'playOrderWin']);
     burstStageConfetti();
     state.celebratingUntil = performance.now() + 2600;
     state.angularVelocity = 8.5;
@@ -25512,6 +25678,7 @@ window.ToddlerLearningHub = {
 
     const Data = getData();
     const total = state.bladeCount;
+    const tourToken = ++countTourToken;
     isCountingTour = true;
 
     if (state.speedLevel !== 0) {
@@ -25523,35 +25690,51 @@ window.ToddlerLearningHub = {
 
     setCountButtonActive(true);
 
-    const initialDelay = 120;
-    for (let i = 0; i < total; i++) {
-      addTimer(() => {
-        if (!isOpen || !isCountingTour) return;
-        state.highlightedBlade = i;
-        state.countedOrder[i] = i + 1;
-        state.countingProgress = i + 1;
-        state.bladePopScales[i] = 1.28;
+    let currentStep = 0;
+    const MIN_STEP_MS = 520;
 
-        renderSubitizeDots();
+    const step = () => {
+      if (tourToken !== countTourToken || !isCountingTour || !isFanActive()) return;
 
-        const tip = getBladeTipCoords(i);
-        const cObj = Data.getColorById(state.bladeColors[i] || 'blue');
-        spawnSparkles(tip.x, tip.y, cObj.hex, 12);
-        playAudioMethod(['playCountStep'], i + 1);
+      if (currentStep >= total) {
+        state.highlightedBlade = -1;
+        isCountingTour = false;
+        setCountButtonActive(false);
+        triggerCountFinale(true);
+        return;
+      }
 
-        const word = Data.getNumberWord(i + 1);
-        speakText(`${word}!`);
-        setLiveStatus(`Counting blade ${i + 1} of ${total}`);
-      }, initialDelay + i * COUNT_STEP_MS);
-    }
+      const i = currentStep;
+      const stepNum = i + 1;
+      currentStep++;
 
-    addTimer(() => {
-      if (!isOpen || !isCountingTour) return;
-      state.highlightedBlade = -1;
-      isCountingTour = false;
-      setCountButtonActive(false);
-      triggerCountFinale(true);
-    }, initialDelay + total * COUNT_STEP_MS);
+      state.highlightedBlade = i;
+      state.countedOrder[i] = stepNum;
+      state.countingProgress = stepNum;
+      state.bladePopScales[i] = 1.28;
+
+      renderSubitizeDots();
+
+      const tip = getBladeTipCoords(i);
+      const cObj = Data.getColorById(state.bladeColors[i] || 'blue');
+      spawnSparkles(tip.x, tip.y, cObj.hex, 12);
+      playAudioMethod(['playCountStep'], stepNum);
+
+      const word = Data.getNumberWord(stepNum);
+      setLiveStatus(`Counting blade ${stepNum} of ${total}`);
+
+      const stepStartedAt = Date.now();
+      const next = () => {
+        if (tourToken !== countTourToken || !isCountingTour || !isFanActive()) return;
+        const elapsed = Date.now() - stepStartedAt;
+        const waitMs = Math.max(80, MIN_STEP_MS - elapsed);
+        addTimer(step, waitMs);
+      };
+
+      speakText(`${word}!`, next);
+    };
+
+    addTimer(step, 120);
   }
 
   // ===========================================================================
@@ -25730,6 +25913,7 @@ window.ToddlerLearningHub = {
     state.mode = targetMode;
 
     clearAllTimers();
+    countTourToken++;
     isCountingTour = false;
     setCountButtonActive(false);
     resetTapCount();
