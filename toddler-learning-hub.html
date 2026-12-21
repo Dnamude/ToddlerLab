@@ -4634,6 +4634,394 @@
   100% { opacity: 0.2; transform: translateY(-22px) scale(1.25); }
 }
 
+/* ==================== TOP-BAR HOW TO PLAY BUTTON ==================== */
+#view-alphaland .al-howto-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.32rem 0.78rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 2px solid #CBD5E1;
+  box-shadow: 0 2px 0 #CBD5E1;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+}
+
+#view-alphaland .al-howto-top-btn:hover {
+  background: #F8FAFC;
+}
+
+#view-alphaland .al-howto-top-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #CBD5E1;
+}
+
+/* ==================== HOME QUICK-START GUIDE BAR ==================== */
+#view-alphaland .al-home-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+#view-alphaland .al-home-guide-bar__tip {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.4;
+}
+
+#view-alphaland .al-home-guide-bar__tip strong {
+  color: #0F172A;
+  font-weight: 900;
+}
+
+#view-alphaland .al-howto-inline-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  #view-alphaland .al-home-guide-bar {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ==================== LIVE COACHING GUIDE STRIPS ==================== */
+#view-alphaland .al-guide-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px 7px 16px;
+  border-radius: 999px;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1.5px solid #E2E8F0;
+}
+
+#view-alphaland .al-guide-strip--standalone {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+#view-alphaland .al-guide-strip__text {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #334155;
+  line-height: 1.35;
+}
+
+#view-alphaland .al-guide-speak-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #CBD5E1;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+#view-alphaland .al-guide-speak-btn:hover {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+}
+
+#view-alphaland .al-guide-speak-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==================== HOW TO PLAY MODAL OVERLAY ==================== */
+#view-alphaland #al-howto-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top, 14px)) 14px max(14px, env(safe-area-inset-bottom, 14px));
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+#view-alphaland .al-howto-sheet {
+  width: 100%;
+  max-width: 820px;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #FFFFFF;
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  color: var(--ink);
+}
+
+#view-alphaland .al-howto-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+  border-bottom: 2px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#view-alphaland .al-howto-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+#view-alphaland .al-howto-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#view-alphaland .al-howto-read-btn,
+#view-alphaland .al-howto-close-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.94rem;
+}
+
+#view-alphaland .al-howto-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#view-alphaland .al-howto-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #FFE4E6 0%, #FEF9C3 50%, #DCFCE7 100%);
+  border: 2px solid #FDE047;
+}
+
+#view-alphaland .al-howto-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+#view-alphaland .al-howto-arrow {
+  font-weight: 900;
+  color: #64748B;
+}
+
+#view-alphaland .al-howto-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  #view-alphaland .al-howto-modes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#view-alphaland .al-howto-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #F8FAFC;
+  border: 2.5px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-card--meet { background: #FFF1F2; border-color: #FDA4AF; }
+#view-alphaland .al-howto-card--spell { background: #FFF7ED; border-color: #FDBA74; }
+#view-alphaland .al-howto-card--read { background: #FEFCE8; border-color: #FDE047; }
+#view-alphaland .al-howto-card--sandbox { background: #F0FDF4; border-color: #86EFAC; }
+
+#view-alphaland .al-howto-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#view-alphaland .al-howto-card__icon {
+  font-size: 1.4rem;
+}
+
+#view-alphaland .al-howto-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.42;
+  flex: 1;
+}
+
+#view-alphaland .al-howto-try-btn {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+}
+
+#view-alphaland .al-howto-section-heading {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-bands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  #view-alphaland .al-howto-bands-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#view-alphaland .al-howto-band-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-band-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+#view-alphaland .al-howto-band-item--red .al-howto-band-badge { background: var(--band-red-soft); color: #9F1239; }
+#view-alphaland .al-howto-band-item--orange .al-howto-band-badge { background: var(--band-orange-soft); color: #9A3412; }
+#view-alphaland .al-howto-band-item--yellow .al-howto-band-badge { background: var(--band-yellow-soft); color: #854D0E; }
+#view-alphaland .al-howto-band-item--green .al-howto-band-badge { background: var(--band-green-soft); color: #166534; }
+
+#view-alphaland .al-howto-band-desc {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+#view-alphaland .al-howto-tips {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.45;
+}
+
+#view-alphaland #al-howto-modal code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+
 </style>
 </head>
 <body>
@@ -4679,39 +5067,46 @@
                 <div data-view="alphaland" class="menu-card border-b-8 border-lime-400 squish-btn">
                     <span class="absolute top-2.5 right-3 bg-lime-100 text-lime-700 text-xs font-black px-2 py-0.5 rounded-full">Blend!</span>
                     <div class="menu-icon">
-                        <svg width="64" height="56" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <svg width="68" height="58" viewBox="0 0 68 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <!-- Soft meadow shadow -->
-                            <ellipse cx="32" cy="48" rx="28" ry="5" fill="#bbf7d0"/>
-                            <!-- Block 's' -->
-                            <g transform="translate(3, 14)">
-                                <path d="M5 6 C5 2.5 17 2.5 17 6" fill="#fef08a" stroke="#eab308" stroke-width="1.3"/>
-                                <rect x="2" y="6" width="18" height="27" rx="5" fill="#22c55e" stroke="#15803d" stroke-width="1.6"/>
-                                <rect x="4.5" y="8" width="13" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.28"/>
-                                <circle cx="8.2" cy="14.5" r="2" fill="#ffffff"/><circle cx="13.8" cy="14.5" r="2" fill="#ffffff"/>
-                                <circle cx="8.5" cy="14.7" r="1" fill="#0f172a"/><circle cx="13.5" cy="14.7" r="1" fill="#0f172a"/>
-                                <text x="11" y="28.5" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="13">s</text>
+                            <ellipse cx="34" cy="52" rx="30" ry="4.5" fill="#bbf7d0"/>
+                            <!-- Block 's' (5-color patchwork + tall glass dome) -->
+                            <g transform="translate(2, 13)">
+                                <rect x="2" y="2" width="18" height="16" rx="6" fill="#e0f2fe" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1.3"/>
+                                <text x="11" y="13.5" text-anchor="middle" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="11.5">s</text>
+                                <rect x="2" y="17" width="18" height="18" rx="4" fill="#e62e25" stroke="#1e293b" stroke-width="1.4"/>
+                                <path d="M11 17 H18 Q20 17 20 19 V26 H11 Z" fill="#38b54a"/>
+                                <path d="M2 26 H11 V35 H4 Q2 35 2 33 Z" fill="#facc15"/>
+                                <path d="M11 26 H20 V33 Q20 35 18 35 H11 Z" fill="#f97316"/>
+                                <polygon points="11,27 7,35 15,35" fill="#2563eb"/>
+                                <rect x="2" y="17" width="18" height="18" rx="4" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+                                <circle cx="8" cy="24" r="2" fill="#ffffff"/><circle cx="14" cy="24" r="2" fill="#ffffff"/>
+                                <circle cx="8.3" cy="24.2" r="1" fill="#0f172a"/><circle cx="13.7" cy="24.2" r="1" fill="#0f172a"/>
+                                <path d="M8.5 29 Q11 31.5 13.5 29" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
                             </g>
-                            <!-- Block 'a' -->
-                            <g transform="translate(21, 7)">
-                                <path d="M5 6 C5 2 17 2 17 6" fill="#fde047" stroke="#ca8a04" stroke-width="1.4"/>
-                                <circle cx="11" cy="2" r="1.4" fill="#fef9c3"/>
-                                <rect x="2" y="6" width="18" height="34" rx="5.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.7"/>
-                                <rect x="4.5" y="8.5" width="13" height="5.5" rx="2.5" fill="#ffffff" fill-opacity="0.3"/>
-                                <circle cx="8.2" cy="16" r="2.1" fill="#ffffff"/><circle cx="13.8" cy="16" r="2.1" fill="#ffffff"/>
-                                <circle cx="8.5" cy="16.2" r="1.05" fill="#0f172a"/><circle cx="13.5" cy="16.2" r="1.05" fill="#0f172a"/>
-                                <text x="11" y="32" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="14">a</text>
+                            <!-- Block 'a' (lime green + stripes + band-aid + tall glass dome) -->
+                            <g transform="translate(23, 8)">
+                                <rect x="2" y="2" width="18" height="17" rx="6" fill="#e0f2fe" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.3"/>
+                                <path d="M13.5 8.5 A3.3 3.4 0 1 0 13.5 13.2 M13.7 7.4 L13.7 14.3" fill="none" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="2" y="18" width="18" height="20" rx="4.5" fill="#65d61b" stroke="#1e293b" stroke-width="1.5"/>
+                                <circle cx="8" cy="25.5" r="2.1" fill="#ffffff"/><circle cx="14" cy="25.5" r="2.1" fill="#ffffff"/>
+                                <circle cx="8.3" cy="25.7" r="1.05" fill="#0f172a"/><circle cx="13.7" cy="25.7" r="1.05" fill="#0f172a"/>
+                                <path d="M8.2 30.8 Q11 34 13.8 30.8 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1"/>
+                                <rect x="14" y="30" width="4.2" height="2.2" rx="1" transform="rotate(-20 16 31)" fill="#fdba74" stroke="#9a3412" stroke-width="0.6"/>
                             </g>
-                            <!-- Block 't' -->
-                            <g transform="translate(39, 13)">
-                                <path d="M5 6 C5 2.5 17 2.5 17 6" fill="#fef08a" stroke="#eab308" stroke-width="1.3"/>
-                                <rect x="2" y="6" width="18" height="28" rx="5" fill="#38bdf8" stroke="#0284c7" stroke-width="1.6"/>
-                                <rect x="4.5" y="8" width="13" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.3"/>
-                                <circle cx="8.2" cy="14.5" r="2" fill="#ffffff"/><circle cx="13.8" cy="14.5" r="2" fill="#ffffff"/>
-                                <circle cx="8.5" cy="14.7" r="1" fill="#0f172a"/><circle cx="13.5" cy="14.7" r="1" fill="#0f172a"/>
-                                <text x="11" y="29" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="13.5">t</text>
+                            <!-- Block 't' (slate navy + bowler hat + white mustache + tall glass dome) -->
+                            <g transform="translate(44, 11)">
+                                <ellipse cx="11" cy="4.2" rx="6.5" ry="1.6" fill="#33475e" stroke="#1e293b" stroke-width="1"/>
+                                <path d="M6.8 4.2 C6.8 0.5 15.2 0.5 15.2 4.2 Z" fill="#4b6482" stroke="#1e293b" stroke-width="1"/>
+                                <rect x="2" y="5" width="18" height="15" rx="6" fill="#e0f2fe" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1.3"/>
+                                <text x="11" y="16" text-anchor="middle" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="11.5">t</text>
+                                <rect x="2" y="19" width="18" height="18" rx="4" fill="#4b6482" stroke="#1e293b" stroke-width="1.4"/>
+                                <circle cx="8" cy="25.5" r="2" fill="#ffffff"/><circle cx="14" cy="25.5" r="2" fill="#ffffff"/>
+                                <circle cx="8.2" cy="25.7" r="1" fill="#0f172a"/><circle cx="13.8" cy="25.7" r="1" fill="#0f172a"/>
+                                <path d="M5.5 31.2 Q8.2 28.5 11 30.5 Q13.8 28.5 16.5 31.2 Q13.5 33 11 31.8 Q8.5 33 5.5 31.2 Z" fill="#ffffff" stroke="#1e293b" stroke-width="0.8"/>
                             </g>
                             <!-- Sparkle -->
-                            <path d="M32 1.5 L33.1 4.2 L35.8 5.3 L33.1 6.4 L32 9.1 L30.9 6.4 L28.2 5.3 L30.9 4.2 Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.6" stroke-linejoin="round"/>
+                            <path d="M34 1 L35 3.3 L37.3 4.3 L35 5.3 L34 7.6 L33 5.3 L30.7 4.3 L33 3.3 Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.6" stroke-linejoin="round"/>
                         </svg>
                     </div>
                     <span class="menu-title">Alphaland</span>
@@ -5510,12 +5905,13 @@
                     <span class="star-counter__icon" aria-hidden="true">★</span>
                     <span id="total-stars-count">0</span>
                 </div>
+                <button type="button" id="btn-al-howto" class="al-howto-top-btn bg-white hover:bg-amber-50 text-slate-700 font-black px-2.5 py-1.5 rounded-full shadow-sm border-2 border-amber-300 squish-btn text-xs sm:text-sm flex items-center gap-1" title="How to Play Alphaland" aria-label="How to Play Alphaland"><span aria-hidden="true">❓</span><span class="hidden sm:inline">How to Play</span></button>
                 <button type="button" class="options-quick-btn bg-white hover:bg-slate-100 text-slate-700 font-black px-2.5 py-1.5 rounded-full shadow-sm border-2 border-slate-200 squish-btn text-sm" title="Options &amp; Settings" aria-label="Options and Settings">⚙️</button>
                 <div class="audio-vis-pill" title="Audio Activity" aria-hidden="true"><span class="vis-bar bar-1"></span><span class="vis-bar bar-2"></span><span class="vis-bar bar-3"></span><span class="vis-bar bar-4"></span></div>
             </div>
         </div>
         <div id="al-stage-scroll" class="al-stage-scroll">
-              <!-- Decorative Alphaland Meadow Backdrop -->
+  <!-- Decorative Alphaland Meadow Backdrop -->
   <div class="meadow-backdrop" aria-hidden="true">
     <div class="alphaland-sun"></div>
 
@@ -5579,6 +5975,14 @@
           <span class="mode-card__desc">Make your own words!</span>
         </button>
       </nav>
+
+      <div class="al-home-guide-bar">
+        <span class="al-home-guide-bar__tip">💡 New here? Start on <strong>Red → Meet the Blocks</strong>, then try <strong>Hold Hands &amp; Spell</strong>!</span>
+        <button type="button" id="btn-home-howto" class="pill-btn pill-btn--soft al-howto-inline-btn">
+          <span aria-hidden="true">❓</span>
+          <span>How to Play</span>
+        </button>
+      </div>
     </section>
 
     <!-- ==================== SCREEN 1: MEET THE BLOCKS ==================== -->
@@ -5595,6 +5999,11 @@
           <button type="button" id="btn-meet-explore" class="seg-btn" aria-pressed="true">Explore</button>
           <button type="button" id="btn-meet-find" class="seg-btn" aria-pressed="false">Find It!</button>
         </div>
+      </div>
+
+      <div class="al-guide-strip al-guide-strip--standalone">
+        <span id="meet-guide-text" class="al-guide-strip__text">Tap the Alphablock to hear its sound, then tap Next or try Find It!</span>
+        <button type="button" class="al-guide-speak-btn" data-guide-target="meet-guide-text" aria-label="Read this tip aloud">🔊</button>
       </div>
 
       <!-- Explore Sub-mode -->
@@ -5675,6 +6084,10 @@
       </div>
 
       <div class="meadow-card meadow-card--spell">
+        <div class="al-guide-strip">
+          <span id="spell-guide-text" class="al-guide-strip__text">Tap a block for the glowing yellow stepping stone — or tap Sound By Sound for a hint!</span>
+          <button type="button" class="al-guide-speak-btn" data-guide-target="spell-guide-text" aria-label="Read this tip aloud">🔊</button>
+        </div>
         <!-- Sky target picture + audio helpers -->
         <div class="sky-target">
           <div id="spell-sky-art" class="sky-target__art"></div>
@@ -5730,6 +6143,10 @@
       </div>
 
       <div class="meadow-card meadow-card--read">
+        <div class="al-guide-strip">
+          <span id="read-guide-text" class="al-guide-strip__text">Step 1: Tap each block from left to right to light up its gold dot.</span>
+          <button type="button" class="al-guide-speak-btn" data-guide-target="read-guide-text" aria-label="Read this tip aloud">🔊</button>
+        </div>
         <p id="read-instruction" class="prompt-banner__text">Tap each block from left to right to sound out the word!</p>
 
         <div class="read-stage">
@@ -5785,6 +6202,10 @@
       </div>
 
       <div class="meadow-card meadow-card--sandbox">
+        <div class="al-guide-strip">
+          <span id="sandbox-guide-text" class="al-guide-strip__text">Tap 2 to 6 blocks below to put them on the meadow, then tap Word Magic!</span>
+          <button type="button" class="al-guide-speak-btn" data-guide-target="sandbox-guide-text" aria-label="Read this tip aloud">🔊</button>
+        </div>
         <!-- Sky result area (curated art / bonus bubble / fizzle puffs) -->
         <div id="sandbox-sky" class="sandbox-sky">
           <div id="sandbox-sky-curated" class="sandbox-sky__curated" hidden>
@@ -5847,6 +6268,120 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- ==================== HOW TO PLAY MODAL ==================== -->
+  <div id="al-howto-modal" class="al-howto-overlay" role="dialog" aria-modal="true" aria-labelledby="al-howto-title" hidden>
+    <div class="al-howto-sheet">
+      <div class="al-howto-header">
+        <div class="al-howto-title-wrap">
+          <h2 id="al-howto-title" class="al-howto-title">📖 How to Play Alphaland</h2>
+          <p class="al-howto-subtitle">Calm, step-by-step synthetic phonics — pure sounds first, then word magic!</p>
+        </div>
+        <div class="al-howto-header-actions">
+          <button type="button" id="btn-al-howto-read" class="pill-btn pill-btn--soft al-howto-read-btn">
+            <span aria-hidden="true">🔊</span>
+            <span>Read Aloud</span>
+          </button>
+          <button type="button" id="btn-al-howto-close" class="pill-btn chunky-btn--primary al-howto-close-btn">Done</button>
+        </div>
+      </div>
+
+      <div class="al-howto-body">
+        <div class="al-howto-banner" aria-label="Three big steps to reading">
+          <div class="al-howto-step-pill"><span class="al-howto-step-num">1</span><span>Tap for Sounds</span></div>
+          <span class="al-howto-arrow" aria-hidden="true">→</span>
+          <div class="al-howto-step-pill"><span class="al-howto-step-num">2</span><span>Hold Hands &amp; Blend</span></div>
+          <span class="al-howto-arrow" aria-hidden="true">→</span>
+          <div class="al-howto-step-pill"><span class="al-howto-step-num">3</span><span>Make Word Magic!</span></div>
+        </div>
+
+        <div class="al-howto-modes-grid">
+          <article class="al-howto-card al-howto-card--meet">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">🔤</span>
+              <h3 class="al-howto-card__title">Meet the Blocks</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Tap the featured Alphablock to hear its sound and practice the fun action cue.</li>
+              <li>Tap <strong>Listen Again</strong> for a friendly sound &amp; example word.</li>
+              <li>Switch to <strong>Find It!</strong> to listen and pick the matching block from 3 friends.</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="meet">Try It →</button>
+          </article>
+
+          <article class="al-howto-card al-howto-card--spell">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">🤝</span>
+              <h3 class="al-howto-card__title">Hold Hands &amp; Spell</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Look at the picture and tap <strong>Hear Word</strong> or <strong>Sound By Sound</strong>.</li>
+              <li>Tap tray blocks from left to right onto the glowing yellow stepping stones.</li>
+              <li>Watch the blocks clasp hands and burst into <strong>Word Magic</strong>!</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="spell">Try It →</button>
+          </article>
+
+          <article class="al-howto-card al-howto-card--read">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">✨</span>
+              <h3 class="al-howto-card__title">Read &amp; Match</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Tap each block <strong>left to right</strong> to light up the gold dots under their feet.</li>
+              <li>Tap <strong>Blend!</strong> (or swipe across the blocks) to wake the sleeping picture cards.</li>
+              <li>Pick the picture that matches the word you read!</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="read">Try It →</button>
+          </article>
+
+          <article class="al-howto-card al-howto-card--sandbox">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">🌈</span>
+              <h3 class="al-howto-card__title">Word Magic Meadow</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Pick 2–6 blocks from the <strong>Red, Orange, Yellow, or Green</strong> tabs (or type on a keyboard).</li>
+              <li>Tap <strong>✨ Word Magic!</strong> to blend them together.</li>
+              <li>Real words burst to life; silly words fizzle gently so your child can swap one block (<code>cat → bat → hat</code>).</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="sandbox">Try It →</button>
+          </article>
+        </div>
+
+        <section class="al-howto-bands" aria-label="Four Colour Bands">
+          <h3 class="al-howto-section-heading">4 Colour Bands</h3>
+          <div class="al-howto-bands-grid">
+            <div class="al-howto-band-item al-howto-band-item--red">
+              <span class="al-howto-band-badge">Red</span>
+              <span class="al-howto-band-desc">First sounds (<code>s a t p i n</code> → CVC words)</span>
+            </div>
+            <div class="al-howto-band-item al-howto-band-item--orange">
+              <span class="al-howto-band-badge">Orange</span>
+              <span class="al-howto-band-desc">Full alphabet (<code>j v w x y z qu</code>)</span>
+            </div>
+            <div class="al-howto-band-item al-howto-band-item--yellow">
+              <span class="al-howto-band-badge">Yellow</span>
+              <span class="al-howto-band-desc">Letter Teams (<code>sh, ch, th, ck, ng, ee, oo</code>)</span>
+            </div>
+            <div class="al-howto-band-item al-howto-band-item--green">
+              <span class="al-howto-band-badge">Green</span>
+              <span class="al-howto-band-desc">Blend Friends (<code>st, tr, fl, cr…</code>)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="al-howto-tips" aria-label="Expressive Voice and Grown-Up Tips">
+          <h3 class="al-howto-section-heading">Expressive Voice &amp; Grown-Up Tips</h3>
+          <ul class="al-howto-tips-list">
+            <li><strong>Expressive Voice:</strong> Alphaland automatically uses ToddlerLab's Expressive Voice (Gemini / Natural Voice) to speak warm, playful letter sounds and cheering prompts.</li>
+            <li><strong>Audio &amp; Band Options:</strong> Open <strong>⚙️ Options</strong> in the top bar anytime to switch colour bands, groups, or audio modes (Expressive Voice, Hybrid Synth, or Pure Synth).</li>
+            <li><strong>Why Decode-First?</strong> In <em>Read &amp; Match</em>, picture cards stay asleep until your child sounds out every block left-to-right — building real decoding confidence instead of guessing from pictures!</li>
+          </ul>
+        </section>
+      </div>
+    </div>
   </div>
 
         </div>
@@ -6017,7 +6552,7 @@
                                 <span class="text-xl leading-none flex-shrink-0">🌱</span>
                                 <div class="min-w-0">
                                     <div class="text-xs font-black text-slate-800 truncate">Alphaland</div>
-                                    <div id="submenu-summary-alphaland" class="text-[10px] font-bold text-slate-500 truncate">Red • Group 1 • Hybrid</div>
+                                    <div id="submenu-summary-alphaland" class="text-[10px] font-bold text-slate-500 truncate">Red • Group 1 • Expressive</div>
                                 </div>
                             </div>
                             <span class="text-indigo-500 font-black text-base leading-none flex-shrink-0">›</span>
@@ -7061,10 +7596,17 @@
                             <div class="text-[11px] font-bold text-slate-500 leading-tight">How pure letter sounds are synthesized and spoken</div>
                         </div>
                         <select id="opt-al-audio-mode" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[168px] sm:max-w-none truncate">
-                            <option value="hybrid">Hybrid (Synth + Voice)</option>
-                            <option value="synth">Synth Only (Pure Sounds)</option>
-                            <option value="tts">Speech Voice Only</option>
+                            <option value="expressive">Expressive Voice (Gemini / Natural)</option>
+                            <option value="hybrid">Hybrid (Pure Synth + Expressive Words)</option>
+                            <option value="synth">Pure Synth Only (No Voice on Sounds)</option>
                         </select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 bg-indigo-50/80 px-3 py-2 rounded-2xl border border-indigo-200/80 flex-wrap">
+                        <div class="flex flex-col min-w-0">
+                            <div class="text-xs font-black text-indigo-900 flex items-center gap-1.5"><span>🎙️</span><span>ToddlerLab Expressive Voice</span></div>
+                            <div id="al-voice-status-badge" class="text-[11px] font-bold text-indigo-700 leading-tight mt-0.5">Uses the same Gemini / Natural Voice as the rest of ToddlerLab</div>
+                        </div>
+                        <button id="btn-al-voice-setup" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-300 font-black text-xs squish-btn flex-shrink-0">🎙️ Voice Setup</button>
                     </div>
                     <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
                         <div class="flex flex-col pr-2 min-w-0">
@@ -10365,11 +10907,11 @@ const DEFAULT_SETTINGS = {
     // 14. Alphaland ('alphaland')
     alBand: 'red',
     alSubstage: 'red-1',
-    alPhonemeMode: 'hybrid',
+    alPhonemeMode: 'expressive',
     alShowUpperHints: false,
     alGentleSpellHints: true,
     alDecodeFirstStrict: true,
-    alAutoSpeakBlendWord: false,
+    alAutoSpeakBlendWord: true,
 
     _nbV2Upgraded: true,
     _submenusV1Upgraded: true
@@ -15624,8 +16166,8 @@ window.addEventListener('DOMContentLoaded', () => {
         const alBandLbl = alBandMap[s.alBand] || 'Red';
         const alSubMatch = String(s.alSubstage || 'red-1').match(/(\d+)$/);
         const alGroupLbl = alSubMatch ? `Group ${alSubMatch[1]}` : 'Group 1';
-        const alAudioMap = { hybrid: 'Hybrid', synth: 'Synth', tts: 'Voice' };
-        const alAudioLbl = alAudioMap[s.alPhonemeMode] || 'Hybrid';
+        const alAudioMap = { expressive: 'Expressive', hybrid: 'Hybrid', synth: 'Pure Synth', tts: 'Expressive' };
+        const alAudioLbl = alAudioMap[s.alPhonemeMode] || 'Expressive';
         setTxt('submenu-summary-alphaland', `${alBandLbl} • ${alGroupLbl} • ${alAudioLbl}`);
 
         document.querySelectorAll('.game-submenu-trigger').forEach(btn => {
@@ -15650,6 +16192,18 @@ window.addEventListener('DOMContentLoaded', () => {
         if (scrollBody) scrollBody.scrollTop = 0;
         const card = document.getElementById('voice-settings-card');
         if (card) card.scrollTop = 0;
+    };
+
+    const updateAlVoiceStatusBadge = () => {
+        const alVoiceBadge = document.getElementById('al-voice-status-badge');
+        if (!alVoiceBadge) return;
+        const hasGeminiKey = Boolean(typeof getApiKey === 'function' && getApiKey());
+        if (hasGeminiKey) {
+            const voiceName = (typeof getTtsVoice === 'function' && getTtsVoice()) || 'Aoede';
+            alVoiceBadge.textContent = `✨ Gemini Expressive Voice active (${voiceName})`;
+        } else {
+            alVoiceBadge.textContent = '🔊 Natural Device Voice active — tap Voice Setup to add a Gemini key for expressive storytelling';
+        }
     };
 
     const openSettingsSubmenu = (gameKey) => {
@@ -15678,6 +16232,9 @@ window.addEventListener('DOMContentLoaded', () => {
         if (iconEl) iconEl.textContent = meta.icon;
         if (titleEl) titleEl.textContent = meta.title;
         if (subEl) subEl.textContent = meta.subtitle;
+        if (gameKey === 'alphaland') {
+            updateAlVoiceStatusBadge();
+        }
         const scrollBody = document.getElementById('settings-scroll-body');
         if (scrollBody) scrollBody.scrollTop = 0;
         const card = document.getElementById('voice-settings-card');
@@ -15827,7 +16384,11 @@ window.addEventListener('DOMContentLoaded', () => {
             }
             alSubstageSel.value = s.alSubstage || `${alBand}-1`;
         }
-        setVal('opt-al-audio-mode', s.alPhonemeMode || 'hybrid');
+        const alMode = s.alPhonemeMode === 'tts'
+            ? 'expressive'
+            : (['expressive', 'hybrid', 'synth'].includes(s.alPhonemeMode) ? s.alPhonemeMode : 'expressive');
+        setVal('opt-al-audio-mode', alMode);
+        updateAlVoiceStatusBadge();
         setChk('opt-al-upper-hints', !!s.alShowUpperHints);
         setChk('opt-al-spell-hints', s.alGentleSpellHints !== false);
         setChk('opt-al-decode-strict', s.alDecodeFirstStrict !== false);
@@ -16151,6 +16712,19 @@ window.addEventListener('DOMContentLoaded', () => {
         soundFX.ensureRunning();
         if (window.Alphaland && window.Alphaland.Game && typeof window.Alphaland.Game.testPhonemes === 'function') {
             window.Alphaland.Game.testPhonemes();
+        }
+    });
+    document.getElementById('btn-al-voice-setup')?.addEventListener('click', () => {
+        soundFX.playPop();
+        showMainSettings();
+        const geminiInput = document.getElementById('gemini-api-key-input');
+        const geminiDetails = geminiInput?.closest('details') || document.getElementById('settings-sec-gemini');
+        if (geminiDetails) geminiDetails.open = true;
+        if (geminiInput) {
+            requestAnimationFrame(() => {
+                geminiInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                geminiInput.focus({ preventScroll: true });
+            });
         }
     });
     document.getElementById('btn-al-reset-progress')?.addEventListener('click', () => {
@@ -32356,11 +32930,26 @@ function getWarmupPhrases() {
       out.push(s);
     }
   };
+  const coreExpressivePhonemes = [
+    'sss!', 'aah!', 'tuh!', 'puh!', 'ih!', 'nnn!', 'mmm!', 'duh!', 'guh!', 'oh!',
+    'kuh!', 'eh!', 'uh!', 'rrr!', 'hhh!', 'buh!', 'fff!', 'lll!', 'juh!', 'vvv!',
+    'wuh!', 'ks!', 'yuh!', 'zzz!', 'kwuh!', 'shhh!', 'chuh!', 'thhh!', 'nggg!',
+    'eee!', 'ooo!', 'uuh!'
+  ];
+  for (const script of coreExpressivePhonemes) {
+    add(script);
+  }
+  for (const phrase of [
+    'Alphaland!',
+    'Word magic!',
+    'Hold hands!',
+    'Great reading!',
+    'Hmm, silly word! Swap a block and try again!'
+  ]) {
+    add(phrase);
+  }
   for (const entry of WORD_BANK) {
     if (entry && entry.word) add(entry.word);
-  }
-  for (const phrase of ['Alphaland!', 'Word magic!', 'Hold hands!', 'Great reading!']) {
-    add(phrase);
   }
   return out;
 }
@@ -32390,14 +32979,15 @@ return {
   const Characters = (function () {
 /**
  * Alphaland — Module B1: Alphablocks Character Renderer & Row Controller
- * Zero-dependency ES module rendering authentic 3D-beveled Alphablocks SVG characters,
+ * Zero-dependency ES module rendering authentic Alphablocks SVG characters
+ * matching the official cast design, tall glossy glass capsule domes,
  * single-story primary-school 'a' and 'g' letterforms, digraph buddy pairs,
  * holding-hands mechanics, and expressive state transitions.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const OUTLINE = '#2D3748';
-const DOME_TEXT_COLOR = '#1E293B';
+const DOME_TEXT_COLOR = '#0F172A';
 
 let uidCounter = 0;
 let baseStylesInjected = false;
@@ -32407,314 +32997,359 @@ let baseStylesInjected = false;
  */
 const CHARACTER_PALETTE = {
   a: {
-    body: '#22C55E',
-    bodyLight: '#86EFAC',
-    bodyDark: '#15803D',
-    accent: '#BBF7D0',
-    domeTint: '#DCFCE7',
-    pattern: 'stripes',
-    flair: 'rosy-cheeks',
+    body: '#65D61B',
+    bodyLight: '#9BF054',
+    bodyDark: '#3E9E0E',
+    accent: '#3E9E0E',
+    domeTint: '#E0F2FE',
+    pattern: 'diag-stripes',
+    flair: 'bandaid',
     eyeStyle: 'bright',
     mouthStyle: 'big-grin',
     cheeks: '#FB7185',
   },
   b: {
-    body: '#2563EB',
-    bodyLight: '#60A5FA',
-    bodyDark: '#1E40AF',
-    accent: '#DBEAFE',
-    domeTint: '#DBEAFE',
-    pattern: 'bass-stripe',
-    flair: 'none',
+    body: '#5AB4E8',
+    bodyLight: '#93D2F6',
+    bodyDark: '#2B82BA',
+    accent: '#F97316',
+    domeTint: '#E0F2FE',
+    pattern: 'star-eye',
+    flair: 'bass-guitar',
     eyeStyle: 'friendly',
     mouthStyle: 'smile',
     cheeks: '#F472B6',
   },
   c: {
-    body: '#84CC16',
-    bodyLight: '#BEF264',
-    bodyDark: '#4D7C0F',
-    accent: '#ECFCCB',
-    domeTint: '#ECFCCB',
-    pattern: 'freckles',
-    flair: 'freckles',
+    body: '#E91E79',
+    bodyLight: '#F462A4',
+    bodyDark: '#B01059',
+    accent: '#38BDF8',
+    domeTint: '#E0F2FE',
+    domeStyle: 'cracked',
+    pattern: 'c-dots',
+    flair: 'c-mask',
     eyeStyle: 'bright',
     mouthStyle: 'smile',
-    cheeks: '#FCA5A5',
+    cheeks: '#FDA4AF',
   },
   d: {
-    body: '#14B8A6',
-    bodyLight: '#5EEAD4',
-    bodyDark: '#0F766E',
-    accent: '#FEF08A',
-    domeTint: '#CCFBF1',
-    pattern: 'drum',
-    flair: 'drum-trim',
-    eyeStyle: 'upbeat',
-    mouthStyle: 'smile',
-    cheeks: '#FDA4AF',
-  },
-  e: {
-    body: '#F97316',
-    bodyLight: '#FDBA74',
-    bodyDark: '#C2410C',
-    accent: '#FFEDD5',
-    domeTint: '#FFEDD5',
-    pattern: 'warm-glow',
-    flair: 'arched-brows',
-    eyeStyle: 'bright',
-    mouthStyle: 'big-grin',
-    cheeks: '#FB7185',
-  },
-  f: {
-    body: '#60A5FA',
-    bodyLight: '#BFDBFE',
-    bodyDark: '#2563EB',
-    accent: '#FFFFFF',
-    domeTint: '#EFF6FF',
-    pattern: 'cloud-trim',
-    flair: 'breezy',
-    eyeStyle: 'friendly',
-    mouthStyle: 'smile',
-    cheeks: '#FDA4AF',
-  },
-  g: {
-    body: '#16A34A',
-    bodyLight: '#4ADE80',
-    bodyDark: '#166534',
-    accent: '#FEF08A',
-    domeTint: '#DCFCE7',
-    pattern: 'meadow',
-    flair: 'grass-daisy',
-    eyeStyle: 'friendly',
-    mouthStyle: 'smile',
-    cheeks: '#FBBF24',
-  },
-  h: {
-    body: '#EC4899',
-    bodyLight: '#F9A8D4',
-    bodyDark: '#BE185D',
-    accent: '#FCE7F3',
-    domeTint: '#FCE7F3',
-    pattern: 'cozy-stripe',
-    flair: 'puffed-cheeks',
-    eyeStyle: 'friendly',
-    mouthStyle: 'smile',
-    cheeks: '#F43F5E',
-  },
-  i: {
-    body: '#E11D84',
-    bodyLight: '#F472B6',
-    bodyDark: '#9D174D',
-    accent: '#FDF2F8',
-    domeTint: '#FCE7F3',
-    pattern: 'sparkle-band',
-    flair: 'hair-bow',
-    eyeStyle: 'bright',
-    mouthStyle: 'sing',
-    cheeks: '#FDA4AF',
-  },
-  j: {
-    body: '#6366F1',
-    bodyLight: '#A5B4FC',
-    bodyDark: '#4338CA',
-    accent: '#FDE047',
-    domeTint: '#E0E7FF',
-    pattern: 'zigzag',
-    flair: 'bouncy',
-    eyeStyle: 'upbeat',
+    body: '#7C2EA8',
+    bodyLight: '#A855F7',
+    bodyDark: '#581C87',
+    accent: '#84CC16',
+    domeTint: '#E0F2FE',
+    pattern: 'd-star',
+    flair: 'rockstar-brows',
+    eyeStyle: 'confident',
     mouthStyle: 'big-grin',
     cheeks: '#F472B6',
   },
-  k: {
-    body: '#F59E0B',
-    bodyLight: '#FCD34D',
-    bodyDark: '#B45309',
+  e: {
+    body: '#EE3B24',
+    bodyLight: '#F87171',
+    bodyDark: '#B91C1C',
+    accent: '#B91C1C',
+    domeTint: '#E0F2FE',
+    pattern: 'h-lines',
+    flair: 'megaphone',
+    eyeStyle: 'bright',
+    mouthStyle: 'big-grin',
+    cheeks: '#FDA4AF',
+  },
+  f: {
+    body: '#F1F5F9',
+    bodyLight: '#FFFFFF',
+    bodyDark: '#CBD5E1',
+    accent: '#7E57C2',
+    domeTint: '#7DD3FC',
+    domeStyle: 'sky-blue',
+    pattern: 'astronaut-suit',
+    flair: 'astronaut-visor',
+    eyeStyle: 'friendly',
+    mouthStyle: 'smile',
+    cheeks: '#F472B6',
+    leftArmColor: '#F1F5F9',
+    rightArmColor: '#F1F5F9',
+    handColor: '#FFFFFF',
+    legColor: '#F1F5F9',
+    shoeColor: '#FFFFFF',
+  },
+  g: {
+    body: '#62C81E',
+    bodyLight: '#8CE84A',
+    bodyDark: '#3C8E0E',
+    accent: '#4ADE80',
+    domeTint: '#E0F2FE',
+    pattern: 'meadow',
+    flair: 'grass-tuft',
+    eyeStyle: 'friendly',
+    mouthStyle: 'smile',
+    cheeks: '#FB7185',
+  },
+  h: {
+    body: '#FAD419',
+    bodyLight: '#FEF08A',
+    bodyDark: '#CA8A04',
+    accent: '#EF4444',
+    domeTint: '#E0F2FE',
+    pattern: 'sweatband',
+    flair: 'wristbands',
+    eyeStyle: 'friendly',
+    mouthStyle: 'smile',
+    cheeks: '#FB7185',
+  },
+  i: {
+    body: '#E90E8B',
+    bodyLight: '#F472B6',
+    bodyDark: '#A20B62',
+    accent: '#F9A8D4',
+    domeTint: '#F9A8D4',
+    domeStyle: 'pink',
+    pattern: 'sparkle-band',
+    flair: 'eyelashes',
+    eyeStyle: 'bright',
+    mouthStyle: 'big-grin',
+    cheeks: '#FDA4AF',
+  },
+  j: {
+    body: '#1D78C8',
+    bodyLight: '#4DA3E8',
+    bodyDark: '#14508A',
     accent: '#FFFFFF',
-    domeTint: '#FEF3C7',
-    pattern: 'sporty-stripe',
-    flair: 'confident-brow',
+    domeTint: '#E0F2FE',
+    pattern: 'penguin-heart',
+    flair: 'beak',
+    eyeStyle: 'upbeat',
+    mouthStyle: 'smile',
+    cheeks: '#F472B6',
+  },
+  k: {
+    body: '#F7D917',
+    bodyLight: '#FEF08A',
+    bodyDark: '#CA8A04',
+    accent: '#4CAF26',
+    domeTint: '#E0F2FE',
+    pattern: 'soccer-kit',
+    flair: 'soccer-badge',
     eyeStyle: 'confident',
     mouthStyle: 'big-grin',
     cheeks: '#FB7185',
+    leftArmColor: '#F7D917',
+    rightArmColor: '#F7D917',
+    handColor: '#F7D917',
+    legColor: '#4CAF26',
+    shoeColor: '#1E293B',
   },
   l: {
-    body: '#C084FC',
-    bodyLight: '#E9D5FF',
-    bodyDark: '#7E22CE',
-    accent: '#FEF9C3',
-    domeTint: '#F3E8FF',
-    pattern: 'lullaby-stars',
-    flair: 'star-eyes',
+    body: '#F082C8',
+    bodyLight: '#F9B4E0',
+    bodyDark: '#C84E9C',
+    accent: '#5CB85C',
+    domeTint: '#E0F2FE',
+    pattern: 'soft-sheen',
+    flair: 'eyelashes',
     eyeStyle: 'starry',
     mouthStyle: 'gentle-smile',
-    cheeks: '#F9A8D4',
+    cheeks: '#F472B6',
+    leftArmColor: '#F082C8',
+    rightArmColor: '#F082C8',
+    handColor: '#F082C8',
+    legColor: '#5CB85C',
+    shoeColor: '#3D8B3D',
   },
   m: {
-    body: '#E11D48',
-    bodyLight: '#FB7185',
-    bodyDark: '#9F1239',
-    accent: '#FFE4E6',
-    domeTint: '#FFE4E6',
-    pattern: 'berry',
+    body: '#F8FAFC',
+    bodyLight: '#FFFFFF',
+    bodyDark: '#CBD5E1',
+    accent: '#3B82F6',
+    domeTint: '#E0F2FE',
+    hat: 'chef-toque',
+    pattern: 'chef-coat',
     flair: 'rosy-cheeks',
     eyeStyle: 'friendly',
     mouthStyle: 'yummy-grin',
     cheeks: '#FDA4AF',
+    leftArmColor: '#F8FAFC',
+    rightArmColor: '#F8FAFC',
+    handColor: '#F8FAFC',
+    legColor: '#F8FAFC',
+    shoeColor: '#2563EB',
   },
   n: {
-    body: '#4338CA',
-    bodyLight: '#818CF8',
-    bodyDark: '#312E81',
+    body: '#F04E1F',
+    bodyLight: '#FB7A4D',
+    bodyDark: '#B92E0B',
     accent: '#FDE047',
-    domeTint: '#E0E7FF',
-    pattern: 'stars',
-    flair: 'energetic',
+    domeTint: '#E0F2FE',
+    pattern: 'soft-sheen',
+    flair: 'mischievous-brows',
     eyeStyle: 'upbeat',
-    mouthStyle: 'smile',
-    cheeks: '#F472B6',
+    mouthStyle: 'big-grin',
+    cheeks: '#FB7185',
   },
   o: {
-    body: '#FB923C',
-    bodyLight: '#FED7AA',
+    body: '#F97316',
+    bodyLight: '#FDBA74',
     bodyDark: '#C2410C',
-    accent: '#FFF7ED',
-    domeTint: '#FFEDD5',
-    pattern: 'opera-ring',
-    flair: 'rosy-cheeks',
+    accent: '#E2E8F0',
+    domeTint: '#E0F2FE',
+    pattern: 'soft-sheen',
+    flair: 'magnifying-glass',
     eyeStyle: 'bright',
     mouthStyle: 'opera-o',
-    cheeks: '#F43F5E',
+    cheeks: '#FB7185',
   },
   p: {
-    body: '#A855F7',
-    bodyLight: '#D8B4FE',
-    bodyDark: '#7E22CE',
-    accent: '#F472B6',
-    domeTint: '#F3E8FF',
-    pattern: 'polka-dots',
+    body: '#62D419',
+    bodyLight: '#9BF054',
+    bodyDark: '#3E9E0E',
+    accent: '#7E22CE',
+    domeTint: '#E0F2FE',
+    pattern: 'party-split',
     flair: 'poppy',
     eyeStyle: 'bright',
     mouthStyle: 'big-grin',
     cheeks: '#F472B6',
+    leftArmColor: '#62D419',
+    rightArmColor: '#7E22CE',
+    leftHandColor: '#62D419',
+    rightHandColor: '#7E22CE',
+    legColor: '#62D419',
+    shoeColor: '#3E9E0E',
   },
   q: {
-    body: '#C026D3',
-    bodyLight: '#E879F9',
-    bodyDark: '#86198F',
-    accent: '#FACC15',
-    domeTint: '#FAE8FF',
-    pattern: 'royal',
-    flair: 'crown',
+    body: '#1CC45B',
+    bodyLight: '#4ADE80',
+    bodyDark: '#15803D',
+    accent: '#7E22CE',
+    domeTint: '#E0F2FE',
+    pattern: 'soft-sheen',
+    flair: 'curly-purple-hair',
     eyeStyle: 'friendly',
     mouthStyle: 'gentle-smile',
     cheeks: '#F472B6',
   },
   r: {
-    body: '#DC2626',
-    bodyLight: '#F87171',
+    body: '#D92027',
+    bodyLight: '#F2545B',
     bodyDark: '#991B1B',
-    accent: '#FEE2E2',
-    domeTint: '#FEE2E2',
-    pattern: 'adventure-stripe',
-    flair: 'jaunty-brow',
+    accent: '#1E293B',
+    domeTint: '#E0F2FE',
+    hat: 'pirate-tricorn',
+    pattern: 'pirate-trim',
+    flair: 'eyepatch',
     eyeStyle: 'confident',
     mouthStyle: 'big-grin',
     cheeks: '#FDA4AF',
   },
   s: {
-    body: '#FACC15',
-    bodyLight: '#FEF08A',
-    bodyDark: '#EA580C',
-    accent: '#FB7185',
-    domeTint: '#FEF9C3',
-    pattern: 'wavy-stripes',
+    body: '#E62E25',
+    bodyLight: '#38B54A',
+    bodyDark: '#2563EB',
+    accent: '#FACC15',
+    domeTint: '#E0F2FE',
+    pattern: 'patchwork-5',
     flair: 'speedy',
     eyeStyle: 'speedy',
     mouthStyle: 'cheeky-grin',
     cheeks: '#FB923C',
+    leftArmColor: '#FACC15',
+    rightArmColor: '#F97316',
+    leftHandColor: '#FACC15',
+    rightHandColor: '#F97316',
+    legColor: '#2563EB',
+    shoeColor: '#1D4ED8',
   },
   t: {
-    body: '#06B6D4',
-    bodyLight: '#67E8F9',
-    bodyDark: '#0E7490',
-    accent: '#1E3A8A',
-    domeTint: '#CFFAFE',
-    pattern: 'neat-sheen',
-    flair: 'bowtie',
+    body: '#4B6482',
+    bodyLight: '#6E8AA8',
+    bodyDark: '#33475E',
+    accent: '#FFFFFF',
+    domeTint: '#E0F2FE',
+    hat: 'bowler',
+    pattern: 'soft-sheen',
+    flair: 'mustache',
     eyeStyle: 'friendly',
-    mouthStyle: 'smile',
+    mouthStyle: 'gentle-smile',
     cheeks: '#FDA4AF',
   },
   u: {
-    body: '#7C3AED',
-    bodyLight: '#A78BFA',
-    bodyDark: '#5B21B6',
-    accent: '#EDE9FE',
-    domeTint: '#EDE9FE',
-    pattern: 'umbrella',
-    flair: 'gentle',
+    body: '#2CB4E8',
+    bodyLight: '#67D2F7',
+    bodyDark: '#0E84B5',
+    accent: '#1E293B',
+    domeTint: '#E0F2FE',
+    hat: 'round-cap',
+    pattern: 'soft-sheen',
+    flair: 'glasses',
     eyeStyle: 'friendly',
-    mouthStyle: 'gentle-smile',
+    mouthStyle: 'uh-mouth',
     cheeks: '#F9A8D4',
   },
   v: {
-    body: '#9333EA',
-    bodyLight: '#C084FC',
-    bodyDark: '#581C87',
-    accent: '#FDE047',
-    domeTint: '#F3E8FF',
-    pattern: 'chevron',
+    body: '#DC1E25',
+    bodyLight: '#F44336',
+    bodyDark: '#991B1B',
+    accent: '#FFFFFF',
+    domeTint: '#E0F2FE',
+    hat: 'racing-helmet',
+    pattern: 'racing-stripes',
     flair: 'confident-brow',
     eyeStyle: 'confident',
-    mouthStyle: 'cheeky-grin',
-    cheeks: '#F472B6',
+    mouthStyle: 'big-grin',
+    cheeks: '#FDA4AF',
   },
   w: {
-    body: '#0284C7',
-    bodyLight: '#38BDF8',
-    bodyDark: '#0369A1',
-    accent: '#E0F2FE',
+    body: '#2D55B8',
+    bodyLight: '#547CE0',
+    bodyDark: '#1D3A82',
+    accent: '#93C5FD',
     domeTint: '#E0F2FE',
-    pattern: 'wave',
+    pattern: 'soft-sheen',
     flair: 'sweet',
     eyeStyle: 'sweet',
     mouthStyle: 'gentle-smile',
     cheeks: '#FDA4AF',
   },
   x: {
-    body: '#EAB308',
-    bodyLight: '#FEF08A',
-    bodyDark: '#A16207',
-    accent: '#1E293B',
-    domeTint: '#FEF9C3',
-    pattern: 'x-mask',
+    body: '#1D6FE0',
+    bodyLight: '#60A5FA',
+    bodyDark: '#1E3A8A',
+    accent: '#FACC15',
+    domeTint: '#E0F2FE',
+    pattern: 'x-hero',
     flair: 'hero-mask',
     eyeStyle: 'confident',
     mouthStyle: 'big-grin',
     cheeks: '#FB923C',
+    leftArmColor: '#1D6FE0',
+    rightArmColor: '#1D6FE0',
+    handColor: '#FFFFFF',
+    legColor: '#FACC15',
+    shoeColor: '#FFFFFF',
   },
   y: {
-    body: '#FDE047',
-    bodyLight: '#FEF9C3',
-    bodyDark: '#CA8A04',
+    body: '#FCE12B',
+    bodyLight: '#FEF08A',
+    bodyDark: '#D4A708',
     accent: '#FB923C',
-    domeTint: '#FEFCE8',
-    pattern: 'sunny-sheen',
-    flair: 'tuft',
+    domeTint: '#E0F2FE',
+    pattern: 'soft-sheen',
+    flair: 'rosy-cheeks',
     eyeStyle: 'bright',
     mouthStyle: 'big-grin',
     cheeks: '#FB923C',
   },
   z: {
-    body: '#FACC15',
-    bodyLight: '#FEF08A',
-    bodyDark: '#334155',
-    accent: '#1E293B',
-    domeTint: '#FEF9C3',
-    pattern: 'zebra',
-    flair: 'sleepy-happy',
-    eyeStyle: 'sleepy',
+    body: '#73B857',
+    bodyLight: '#9BD67F',
+    bodyDark: '#4D8537',
+    accent: '#FFFFFF',
+    domeTint: '#E0F2FE',
+    pattern: 'soft-sheen',
+    flair: 'grandpa-beard',
+    eyeStyle: 'gentle',
     mouthStyle: 'gentle-smile',
     cheeks: '#FDA4AF',
   },
@@ -32899,7 +33534,7 @@ function createSingleStoryAPath(color = DOME_TEXT_COLOR, scale = 1, tx = 0, ty =
     d: 'M 5.2,-4.6 A 6.4,6.7 0 1 0 5.2,4.6 M 5.4,-6.8 L 5.4,6.8',
     fill: 'none',
     stroke: color,
-    'stroke-width': '4.3',
+    'stroke-width': '4.7',
     'stroke-linecap': 'round',
     'stroke-linejoin': 'round',
     transform: `translate(${tx}, ${ty}) scale(${scale})`,
@@ -32915,7 +33550,7 @@ function createSingleStoryGPath(color = DOME_TEXT_COLOR, scale = 1, tx = 0, ty =
     d: 'M 4.6,-5.4 A 5.9,5.7 0 1 0 4.6,1.6 M 5.0,-5.8 L 5.0,4.8 A 5.5,4.9 0 0 1 -4.7,8.4',
     fill: 'none',
     stroke: color,
-    'stroke-width': '4.2',
+    'stroke-width': '4.6',
     'stroke-linecap': 'round',
     'stroke-linejoin': 'round',
     transform: `translate(${tx}, ${ty}) scale(${scale})`,
@@ -32923,27 +33558,28 @@ function createSingleStoryGPath(color = DOME_TEXT_COLOR, scale = 1, tx = 0, ty =
 }
 
 /**
- * Renders crisp lowercase letterform(s) inside a Magic Cap dome.
+ * Renders crisp lowercase letterform(s) inside a tall glossy capsule dome.
  */
 function buildDomeLetterGlyph(graphemeId, cx, cy, isDigraph) {
   const g = svgEl('g', { class: 'ab-dome-letter' });
+  const fontFamily = "'Fredoka', 'Nunito', 'Quicksand', 'Varela Round', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif";
 
   if (!isDigraph) {
     if (graphemeId === 'a') {
-      g.appendChild(createSingleStoryAPath(DOME_TEXT_COLOR, 1.02, cx, cy + 0.5));
+      g.appendChild(createSingleStoryAPath(DOME_TEXT_COLOR, 1.15, cx, cy + 0.5));
       return g;
     }
     if (graphemeId === 'g') {
-      g.appendChild(createSingleStoryGPath(DOME_TEXT_COLOR, 0.96, cx, cy - 1));
+      g.appendChild(createSingleStoryGPath(DOME_TEXT_COLOR, 1.12, cx, cy - 1.5));
       return g;
     }
     const text = svgEl('text', {
       x: cx,
-      y: cy + 8.5,
+      y: cy + 10,
       'text-anchor': 'middle',
-      'font-family': "'Fredoka', 'Nunito', 'Quicksand', 'Varela Round', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif",
-      'font-size': '27',
-      'font-weight': '800',
+      'font-family': fontFamily,
+      'font-size': '30',
+      'font-weight': '900',
       fill: DOME_TEXT_COLOR,
     });
     text.textContent = graphemeId;
@@ -32954,27 +33590,27 @@ function buildDomeLetterGlyph(graphemeId, cx, cy, isDigraph) {
   // Digraphs: 'ng' uses explicit single-story 'g' path beside 'n'
   if (graphemeId === 'ng') {
     const nText = svgEl('text', {
-      x: cx - 12,
-      y: cy + 7.5,
+      x: cx - 9,
+      y: cy + 8.5,
       'text-anchor': 'middle',
-      'font-family': "'Fredoka', 'Nunito', 'Quicksand', 'Varela Round', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif",
-      'font-size': '24',
-      'font-weight': '800',
+      'font-family': fontFamily,
+      'font-size': '27',
+      'font-weight': '900',
       fill: DOME_TEXT_COLOR,
     });
     nText.textContent = 'n';
     g.appendChild(nText);
-    g.appendChild(createSingleStoryGPath(DOME_TEXT_COLOR, 0.86, cx + 11, cy - 0.5));
+    g.appendChild(createSingleStoryGPath(DOME_TEXT_COLOR, 0.98, cx + 8.5, cy - 0.5));
     return g;
   }
 
   const text = svgEl('text', {
     x: cx,
-    y: cy + 8,
+    y: cy + 9,
     'text-anchor': 'middle',
-    'font-family': "'Fredoka', 'Nunito', 'Quicksand', 'Varela Round', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif",
-    'font-size': '24',
-    'font-weight': '800',
+    'font-family': fontFamily,
+    'font-size': '27',
+    'font-weight': '900',
     'letter-spacing': '0.5',
     fill: DOME_TEXT_COLOR,
   });
@@ -32984,243 +33620,401 @@ function buildDomeLetterGlyph(graphemeId, cx, cy, isDigraph) {
 }
 
 /**
+ * Helper to generate a 5-point star SVG path.
+ */
+function star5Path(cx, cy, outerR, innerR) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    const r = i % 2 === 0 ? outerR : innerR;
+    pts.push(`${(cx + Math.cos(angle) * r).toFixed(2)},${(cy + Math.sin(angle) * r).toFixed(2)}`);
+  }
+  return `M ${pts.join(' L ')} Z`;
+}
+
+/**
  * Character-specific surface patterns clipped to the block body rect (bx, by, bw, bh).
  */
-function buildBodyPattern(letter, pal, bx, by, bw, bh) {
+function buildBodyPattern(letter, pal, bx, by, bw, bh, eyeSpread = 13.5) {
   const group = svgEl('g', { class: 'ab-pattern' });
   const cx = bx + bw / 2;
+  const cy = by + bh / 2;
 
   switch (pal.pattern) {
-    case 'stripes': {
-      for (let i = 0; i < 4; i++) {
-        group.appendChild(svgEl('rect', {
-          x: bx + i * 18 + 2,
-          y: by,
-          width: 8,
-          height: bh,
-          fill: pal.accent,
-          opacity: '0.48',
+    case 'diag-stripes': {
+      // 'a': Diagonal darker-green stripes
+      for (let i = -2; i < 5; i++) {
+        const sx = bx + i * 22;
+        group.appendChild(svgEl('polygon', {
+          points: `${sx},${by + bh} ${sx + 9},${by + bh} ${sx + 34},${by} ${sx + 25},${by}`,
+          fill: pal.bodyDark,
+          opacity: '0.28',
         }));
       }
       break;
     }
-    case 'wavy-stripes': {
+    case 'star-eye': {
+      // 'b': Bold orange 5-point star around her left eye
+      const leftEyeX = cx - eyeSpread;
+      const eyeY = cy - 5;
       group.appendChild(svgEl('path', {
-        d: `M ${bx - 4} ${by + 20} Q ${bx + bw * 0.28} ${by + 10}, ${cx} ${by + 20} T ${bx + bw + 4} ${by + 20} L ${bx + bw + 4} ${by + 33} Q ${bx + bw * 0.72} ${by + 23}, ${cx} ${by + 33} T ${bx - 4} ${by + 33} Z`,
-        fill: '#FB923C',
-        opacity: '0.55',
-      }));
-      group.appendChild(svgEl('path', {
-        d: `M ${bx - 4} ${by + 48} Q ${bx + bw * 0.28} ${by + 38}, ${cx} ${by + 48} T ${bx + bw + 4} ${by + 48} L ${bx + bw + 4} ${by + 61} Q ${bx + bw * 0.72} ${by + 51}, ${cx} ${by + 61} T ${bx - 4} ${by + 61} Z`,
-        fill: '#FB7185',
-        opacity: '0.55',
+        d: star5Path(leftEyeX - 1, eyeY + 1, 18.5, 8.2),
+        fill: '#F97316',
+        stroke: '#EA580C',
+        'stroke-width': '1.2',
+        'stroke-linejoin': 'round',
       }));
       break;
     }
-    case 'polka-dots': {
+    case 'c-dots': {
+      // 'c': White & cyan polka dots on lower body
       const dots = [
-        [0.18, 0.2, 6], [0.82, 0.22, 5.5],
-        [0.14, 0.76, 6.5], [0.84, 0.74, 6],
-        [0.5, 0.86, 5], [0.5, 0.14, 4.5],
+        [0.16, 0.72, 6.2, '#FFFFFF'],
+        [0.36, 0.88, 5.5, '#38BDF8'],
+        [0.54, 0.78, 5.8, '#FFFFFF'],
+        [0.74, 0.87, 5.5, '#38BDF8'],
+        [0.86, 0.70, 6.2, '#FFFFFF'],
+        [0.13, 0.92, 4.5, '#38BDF8'],
       ];
-      for (const [rx, ry, r] of dots) {
+      for (const [rx, ry, r, fill] of dots) {
         group.appendChild(svgEl('circle', {
           cx: bx + bw * rx,
           cy: by + bh * ry,
           r,
-          fill: pal.accent,
-          opacity: '0.78',
+          fill,
+          opacity: '0.92',
         }));
       }
       break;
     }
-    case 'stars':
-    case 'lullaby-stars': {
-      const stars = [[0.18, 0.2], [0.84, 0.22], [0.16, 0.78], [0.82, 0.76], [0.5, 0.86]];
-      for (const [rx, ry] of stars) {
-        const sx = bx + bw * rx;
-        const sy = by + bh * ry;
-        group.appendChild(svgEl('path', {
-          d: `M ${sx} ${sy - 5} L ${sx + 1.5} ${sy - 1.5} L ${sx + 5} ${sy} L ${sx + 1.5} ${sy + 1.5} L ${sx} ${sy + 5} L ${sx - 1.5} ${sy + 1.5} L ${sx - 5} ${sy} L ${sx - 1.5} ${sy - 1.5} Z`,
-          fill: pal.accent,
-          opacity: '0.88',
-        }));
-      }
-      break;
-    }
-    case 'drum': {
-      group.appendChild(svgEl('rect', {
-        x: bx,
-        y: by + bh - 20,
-        width: bw,
-        height: 20,
-        fill: '#0F766E',
-        opacity: '0.6',
-      }));
+    case 'd-star': {
+      // 'd': Big lime-green 5-point star spanning across her face/body behind eyes
       group.appendChild(svgEl('path', {
-        d: `M ${bx} ${by + bh - 20} L ${bx + 12} ${by + bh - 4} L ${bx + 24} ${by + bh - 20} L ${bx + 36} ${by + bh - 4} L ${bx + 48} ${by + bh - 20} L ${bx + 60} ${by + bh - 4} L ${bx + 72} ${by + bh - 20}`,
-        fill: 'none',
-        stroke: pal.accent,
-        'stroke-width': '3',
+        d: star5Path(cx - 2, cy - 2, 31, 14),
+        fill: '#84CC16',
+        stroke: '#65A30D',
+        'stroke-width': '1.5',
         'stroke-linejoin': 'round',
       }));
+      break;
+    }
+    case 'h-lines': {
+      // 'e': Subtle darker-red horizontal lines
+      for (let i = 0; i < 4; i++) {
+        const y = by + 10 + i * 16;
+        group.appendChild(svgEl('rect', {
+          x: bx,
+          y,
+          width: bw,
+          height: 5,
+          fill: pal.bodyDark,
+          opacity: '0.24',
+        }));
+      }
+      break;
+    }
+    case 'astronaut-suit': {
+      // 'f': White/silver astronaut suit panel lines & chest control trim
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: by + bh - 15,
+        width: bw,
+        height: 15,
+        fill: '#E2E8F0',
+        opacity: '0.75',
+      }));
+      group.appendChild(svgEl('line', {
+        x1: bx,
+        y1: by + bh - 15,
+        x2: bx + bw,
+        y2: by + bh - 15,
+        stroke: '#94A3B8',
+        'stroke-width': '1.8',
+      }));
+      // Tiny red & blue suit buttons on belt
+      group.appendChild(svgEl('rect', {
+        x: cx - 10,
+        y: by + bh - 10,
+        width: 20,
+        height: 6,
+        rx: 2,
+        fill: '#CBD5E1',
+        stroke: '#64748B',
+        'stroke-width': '1',
+      }));
+      group.appendChild(svgEl('circle', { cx: cx - 5, cy: by + bh - 7, r: 1.7, fill: '#EF4444' }));
+      group.appendChild(svgEl('circle', { cx: cx, cy: by + bh - 7, r: 1.7, fill: '#3B82F6' }));
+      group.appendChild(svgEl('circle', { cx: cx + 5, cy: by + bh - 7, r: 1.7, fill: '#FACC15' }));
       break;
     }
     case 'meadow': {
+      // 'g': Subtle meadow grass sheen at bottom
       group.appendChild(svgEl('path', {
-        d: `M ${bx} ${by + bh - 14} Q ${cx} ${by + bh - 22} ${bx + bw} ${by + bh - 14} L ${bx + bw} ${by + bh} L ${bx} ${by + bh} Z`,
-        fill: '#15803D',
-        opacity: '0.45',
+        d: `M ${bx} ${by + bh - 12} Q ${cx} ${by + bh - 19} ${bx + bw} ${by + bh - 12} L ${bx + bw} ${by + bh} L ${bx} ${by + bh} Z`,
+        fill: '#3C8E0E',
+        opacity: '0.32',
       }));
-      // Tiny daisy dot on lower corner
-      const dx = bx + bw - 14;
-      const dy = by + bh - 14;
-      for (let a = 0; a < 5; a++) {
-        const rad = (a * Math.PI * 2) / 5;
-        group.appendChild(svgEl('circle', {
-          cx: dx + Math.cos(rad) * 4,
-          cy: dy + Math.sin(rad) * 4,
-          r: 2.3,
-          fill: '#FFFFFF',
+      break;
+    }
+    case 'sweatband': {
+      // 'h': Bold red sporty sweatband across the top of her forehead
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: by,
+        width: bw,
+        height: 12.5,
+        fill: '#EF4444',
+      }));
+      group.appendChild(svgEl('line', {
+        x1: bx,
+        y1: by + 12.5,
+        x2: bx + bw,
+        y2: by + 12.5,
+        stroke: '#B91C1C',
+        'stroke-width': '2',
+      }));
+      group.appendChild(svgEl('line', {
+        x1: bx + 6,
+        y1: by + 4,
+        x2: bx + bw - 6,
+        y2: by + 4,
+        stroke: 'rgba(255,255,255,0.38)',
+        'stroke-width': '2',
+        'stroke-linecap': 'round',
+      }));
+      break;
+    }
+    case 'sparkle-band': {
+      // 'i': Subtle magenta sheen + tiny sparkles
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: by + bh - 16,
+        width: bw,
+        height: 16,
+        fill: pal.bodyDark,
+        opacity: '0.28',
+      }));
+      group.appendChild(svgEl('path', {
+        d: star5Path(bx + 12, by + bh - 10, 4, 1.8),
+        fill: '#F9A8D4',
+        opacity: '0.85',
+      }));
+      group.appendChild(svgEl('path', {
+        d: star5Path(bx + bw - 12, by + bh - 10, 4, 1.8),
+        fill: '#F9A8D4',
+        opacity: '0.85',
+      }));
+      break;
+    }
+    case 'penguin-heart': {
+      // 'j': White heart-shaped face mask & white belly on ocean-blue penguin body
+      group.appendChild(svgEl('path', {
+        d: `M ${cx} ${by + 16}
+            C ${cx - 8} ${by + 4}, ${bx + 7} ${by + 8}, ${bx + 8} ${by + 26}
+            C ${bx + 9} ${by + 38}, ${bx + 14} ${by + 48}, ${bx + 11} ${by + bh}
+            L ${bx + bw - 11} ${by + bh}
+            C ${bx + bw - 14} ${by + 48}, ${bx + bw - 9} ${by + 38}, ${bx + bw - 8} ${by + 26}
+            C ${bx + bw - 7} ${by + 8}, ${cx + 8} ${by + 4}, ${cx} ${by + 16} Z`,
+        fill: '#FFFFFF',
+      }));
+      break;
+    }
+    case 'soccer-kit': {
+      // 'k': Yellow soccer jersey with white V-collar + green soccer shorts on lower third
+      group.appendChild(svgEl('polygon', {
+        points: `${cx - 14},${by} ${cx},${by + 12} ${cx + 14},${by} ${cx + 9},${by} ${cx},${by + 7} ${cx - 9},${by}`,
+        fill: '#FFFFFF',
+      }));
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: by + bh - 18,
+        width: bw,
+        height: 18,
+        fill: '#4CAF26',
+      }));
+      group.appendChild(svgEl('line', {
+        x1: bx,
+        y1: by + bh - 18,
+        x2: bx + bw,
+        y2: by + bh - 18,
+        stroke: '#FFFFFF',
+        'stroke-width': '2',
+      }));
+      break;
+    }
+    case 'chef-coat': {
+      // 'm': Crisp white chef coat with light-grey vertical stripes + coat buttons
+      for (let i = 0; i < 4; i++) {
+        group.appendChild(svgEl('rect', {
+          x: bx + 8 + i * 16,
+          y: by,
+          width: 4,
+          height: bh,
+          fill: '#E2E8F0',
+          opacity: '0.75',
         }));
       }
-      group.appendChild(svgEl('circle', { cx: dx, cy: dy, r: 2.4, fill: '#FACC15' }));
+      group.appendChild(svgEl('circle', { cx: cx - 5, cy: by + bh - 9, r: 2.2, fill: '#94A3B8' }));
+      group.appendChild(svgEl('circle', { cx: cx + 5, cy: by + bh - 9, r: 2.2, fill: '#94A3B8' }));
       break;
     }
-    case 'sporty-stripe': {
-      group.appendChild(svgEl('polygon', {
-        points: `${bx - 8},${by + bh} ${bx + bw * 0.55},${by} ${bx + bw * 0.78},${by} ${bx + 10},${by + bh}`,
-        fill: '#FFFFFF',
-        opacity: '0.45',
+    case 'party-split': {
+      // 'p': Split two-tone party block (lime green left, violet purple right) + white & yellow stars
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: by,
+        width: bw / 2,
+        height: bh,
+        fill: '#62D419',
       }));
+      group.appendChild(svgEl('rect', {
+        x: cx,
+        y: by,
+        width: bw / 2,
+        height: bh,
+        fill: '#7E22CE',
+      }));
+      const stars = [
+        [0.16, 0.22, 5.2, '#FFFFFF'],
+        [0.84, 0.22, 5.2, '#FACC15'],
+        [0.18, 0.80, 5.8, '#FACC15'],
+        [0.82, 0.80, 5.8, '#FFFFFF'],
+        [0.36, 0.88, 4.2, '#FFFFFF'],
+        [0.64, 0.88, 4.2, '#FACC15'],
+      ];
+      for (const [rx, ry, r, fill] of stars) {
+        group.appendChild(svgEl('path', {
+          d: star5Path(bx + bw * rx, by + bh * ry, r, r * 0.44),
+          fill,
+          opacity: '0.94',
+        }));
+      }
       break;
     }
-    case 'umbrella': {
-      group.appendChild(svgEl('path', {
-        d: `M ${bx + 6} ${by + 16} Q ${cx} ${by - 4} ${bx + bw - 6} ${by + 16}`,
-        fill: 'none',
-        stroke: pal.accent,
-        'stroke-width': '5',
+    case 'pirate-trim': {
+      // 'r': Subtle darker red stripe/belt at bottom
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: by + bh - 12,
+        width: bw,
+        height: 12,
+        fill: '#7F1D1D',
         opacity: '0.55',
       }));
-      group.appendChild(svgEl('path', {
-        d: `M ${bx + 10} ${by + bh - 8} Q ${cx} ${by + bh - 24} ${bx + bw - 10} ${by + bh - 8}`,
+      group.appendChild(svgEl('rect', {
+        x: cx - 7,
+        y: by + bh - 11,
+        width: 14,
+        height: 10,
+        rx: 2,
         fill: 'none',
-        stroke: pal.accent,
-        'stroke-width': '4',
-        opacity: '0.45',
+        stroke: '#FACC15',
+        'stroke-width': '2',
       }));
       break;
     }
-    case 'bass-stripe': {
+    case 'patchwork-5': {
+      // 's': 5-color patchwork block!
+      const splitY = by + bh * 0.52;
+      // Red top-left
       group.appendChild(svgEl('rect', {
         x: bx,
-        y: by + bh - 22,
-        width: bw,
-        height: 12,
-        fill: pal.accent,
-        opacity: '0.5',
+        y: by,
+        width: bw / 2,
+        height: splitY - by,
+        fill: '#E62E25',
+      }));
+      // Green top-right
+      group.appendChild(svgEl('rect', {
+        x: cx,
+        y: by,
+        width: bw / 2,
+        height: splitY - by,
+        fill: '#38B54A',
+      }));
+      // Yellow bottom-left
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: splitY,
+        width: bw / 2,
+        height: by + bh - splitY,
+        fill: '#FACC15',
+      }));
+      // Orange bottom-right
+      group.appendChild(svgEl('rect', {
+        x: cx,
+        y: splitY,
+        width: bw / 2,
+        height: by + bh - splitY,
+        fill: '#F97316',
+      }));
+      // Blue center-bottom triangle
+      group.appendChild(svgEl('polygon', {
+        points: `${bx + bw * 0.24},${by + bh} ${cx},${by + bh - 18} ${bx + bw * 0.76},${by + bh}`,
+        fill: '#2563EB',
       }));
       break;
     }
-    case 'cloud-trim': {
-      group.appendChild(svgEl('path', {
-        d: `M ${bx - 2} ${by + bh} L ${bx - 2} ${by + bh - 12} Q ${bx + 10} ${by + bh - 20} ${bx + 20} ${by + bh - 12} Q ${bx + 34} ${by + bh - 22} ${bx + 46} ${by + bh - 12} Q ${bx + 58} ${by + bh - 20} ${bx + bw + 2} ${by + bh - 12} L ${bx + bw + 2} ${by + bh} Z`,
+    case 'racing-stripes': {
+      // 'v': Crisp white racing stripes on glossy red body
+      group.appendChild(svgEl('polygon', {
+        points: `${bx + 8},${by + bh} ${bx + 18},${by + bh} ${bx + 12},${by + bh - 20} ${bx + 2},${by + bh - 20}`,
         fill: '#FFFFFF',
-        opacity: '0.88',
+        opacity: '0.92',
       }));
-      break;
-    }
-    case 'cozy-stripe': {
-      group.appendChild(svgEl('rect', {
-        x: bx,
-        y: by + bh - 22,
-        width: bw,
-        height: 12,
-        fill: pal.accent,
-        opacity: '0.62',
+      group.appendChild(svgEl('polygon', {
+        points: `${bx + bw - 18},${by + bh} ${bx + bw - 8},${by + bh} ${bx + bw - 2},${by + bh - 20} ${bx + bw - 12},${by + bh - 20}`,
+        fill: '#FFFFFF',
+        opacity: '0.92',
       }));
       group.appendChild(svgEl('rect', {
         x: bx,
-        y: by + 8,
+        y: by + bh - 8,
         width: bw,
-        height: 7,
-        fill: pal.accent,
-        opacity: '0.42',
-      }));
-      break;
-    }
-    case 'zigzag': {
-      group.appendChild(svgEl('path', {
-        d: `M ${bx} ${by + bh - 14} L ${bx + 12} ${by + bh - 24} L ${bx + 24} ${by + bh - 14} L ${bx + 36} ${by + bh - 24} L ${bx + 48} ${by + bh - 14} L ${bx + 60} ${by + bh - 24} L ${bx + 72} ${by + bh - 14}`,
-        fill: 'none',
-        stroke: pal.accent,
-        'stroke-width': '4.5',
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
+        height: 4,
+        fill: '#FFFFFF',
         opacity: '0.85',
       }));
       break;
     }
-    case 'chevron': {
-      group.appendChild(svgEl('path', {
-        d: `M ${bx + 6} ${by + bh - 20} L ${cx} ${by + bh - 6} L ${bx + bw - 6} ${by + bh - 20}`,
-        fill: 'none',
-        stroke: pal.accent,
-        'stroke-width': '5.5',
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
-        opacity: '0.85',
-      }));
-      break;
-    }
-    case 'wave': {
-      group.appendChild(svgEl('path', {
-        d: `M ${bx - 2} ${by + bh - 14} Q ${bx + bw * 0.25} ${by + bh - 24} ${cx} ${by + bh - 14} T ${bx + bw + 2} ${by + bh - 14} L ${bx + bw + 2} ${by + bh} L ${bx - 2} ${by + bh} Z`,
-        fill: pal.accent,
-        opacity: '0.58',
-      }));
-      break;
-    }
-    case 'x-mask': {
-      // Superhero dark navy X-mask band across eyes
-      group.appendChild(svgEl('path', {
-        d: `M ${bx} ${by + 16} L ${cx} ${by + 24} L ${bx + bw} ${by + 16} L ${bx + bw} ${by + 36} L ${cx} ${by + 31} L ${bx} ${by + 36} Z`,
-        fill: pal.accent,
-        opacity: '0.9',
-      }));
-      break;
-    }
-    case 'zebra': {
-      for (let i = 0; i < 4; i++) {
-        const yOff = by + 6 + i * 18;
-        group.appendChild(svgEl('path', {
-          d: `M ${bx - 2} ${yOff} Q ${cx} ${yOff + 5} ${bx + bw + 2} ${yOff - 2} L ${bx + bw + 2} ${yOff + 6} Q ${cx} ${yOff + 12} ${bx - 2} ${yOff + 7} Z`,
-          fill: pal.accent,
-          opacity: '0.78',
-        }));
-      }
-      break;
-    }
-    case 'royal': {
+    case 'x-hero': {
+      // 'x': Royal blue upper half + bright yellow lower half + dark-navy domino mask
+      const splitY = by + bh * 0.62;
       group.appendChild(svgEl('rect', {
         x: bx,
-        y: by + bh - 14,
+        y: by,
         width: bw,
-        height: 14,
-        fill: pal.accent,
-        opacity: '0.45',
+        height: splitY - by,
+        fill: '#1D6FE0',
+      }));
+      group.appendChild(svgEl('rect', {
+        x: bx,
+        y: splitY,
+        width: bw,
+        height: by + bh - splitY,
+        fill: '#FACC15',
+      }));
+      // Dark-navy superhero domino mask around eyes
+      const eyeY = cy - 5;
+      group.appendChild(svgEl('path', {
+        d: `M ${bx + 4} ${eyeY - 9}
+            Q ${cx - 14} ${eyeY - 14} ${cx} ${eyeY - 7}
+            Q ${cx + 14} ${eyeY - 14} ${bx + bw - 4} ${eyeY - 9}
+            L ${bx + bw - 2} ${eyeY + 8}
+            Q ${cx + 14} ${eyeY + 13} ${cx} ${eyeY + 7}
+            Q ${cx - 14} ${eyeY + 13} ${bx + 2} ${eyeY + 8} Z`,
+        fill: '#1E3A8A',
       }));
       break;
     }
     default: {
       group.appendChild(svgEl('ellipse', {
         cx,
-        cy: by + bh * 0.68,
+        cy: by + bh * 0.72,
         rx: bw * 0.34,
-        ry: bh * 0.18,
+        ry: bh * 0.16,
         fill: pal.accent,
-        opacity: '0.26',
+        opacity: '0.2',
       }));
       break;
     }
@@ -33230,94 +34024,89 @@ function buildBodyPattern(letter, pal, bx, by, bw, bh) {
 }
 
 /**
- * Character-specific external or facial flair details (bowtie, bow, crown, tuft, freckles, etc.).
+ * Character-specific flair drawn BEHIND the eyes/mouth (masks, visors, cheek band-aid, beard).
  */
-function buildCharacterFlair(letter, pal, bx, by, bw, bh, scale = 1) {
-  const g = svgEl('g', { class: 'ab-flair' });
-  const cx = bx + bw / 2;
+function buildBackFaceFlair(letter, pal, bx, by, bw, bh, cx, cy, eyeSpread = 13.5) {
+  const g = svgEl('g', { class: 'ab-flair-back' });
+  const eyeY = cy - 5;
 
-  if (pal.flair === 'bowtie') {
-    const ty = by + bh - 9;
-    g.appendChild(svgEl('polygon', {
-      points: `${cx - 12},${ty - 5} ${cx},${ty} ${cx - 12},${ty + 5}`,
-      fill: pal.accent,
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
-      'stroke-linejoin': 'round',
-    }));
-    g.appendChild(svgEl('polygon', {
-      points: `${cx + 12},${ty - 5} ${cx},${ty} ${cx + 12},${ty + 5}`,
-      fill: pal.accent,
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
-      'stroke-linejoin': 'round',
-    }));
-    g.appendChild(svgEl('circle', {
-      cx,
-      cy: ty,
-      r: 3.4,
-      fill: '#38BDF8',
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
-    }));
-  } else if (pal.flair === 'hair-bow') {
-    const rx = bx + 12;
-    const ry = by + 3;
-    g.appendChild(svgEl('ellipse', {
-      cx: rx - 6,
-      cy: ry,
-      rx: 5.5,
-      ry: 4,
-      fill: '#F472B6',
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
-      transform: `rotate(-18 ${rx - 6} ${ry})`,
-    }));
-    g.appendChild(svgEl('ellipse', {
-      cx: rx + 6,
-      cy: ry,
-      rx: 5.5,
-      ry: 4,
-      fill: '#F472B6',
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
-      transform: `rotate(18 ${rx + 6} ${ry})`,
-    }));
-    g.appendChild(svgEl('circle', {
-      cx: rx,
-      cy: ry,
-      r: 2.8,
-      fill: '#FDE047',
-      stroke: OUTLINE,
-      'stroke-width': '1.6',
-    }));
-  } else if (pal.flair === 'grass-daisy') {
-    const gx = bx + bw - 12;
-    const gy = by;
+  if (pal.flair === 'c-mask') {
+    // 'c': Light-pink & white superhero eye mask across eyes
     g.appendChild(svgEl('path', {
-      d: `M ${gx - 4} ${gy + 1} Q ${gx - 8} ${gy - 9} ${gx - 2} ${gy - 10} Q ${gx} ${gy - 3} ${gx + 1} ${gy + 1} Q ${gx + 5} ${gy - 8} ${gx + 8} ${gy - 6} Q ${gx + 5} ${gy - 1} ${gx + 3} ${gy + 1} Z`,
-      fill: '#4ADE80',
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
+      d: `M ${bx + 5} ${eyeY - 10}
+          Q ${cx - eyeSpread} ${eyeY - 16} ${cx} ${eyeY - 8}
+          Q ${cx + eyeSpread} ${eyeY - 16} ${bx + bw - 5} ${eyeY - 10}
+          Q ${bx + bw - 2} ${eyeY + 3} ${bx + bw - 7} ${eyeY + 10}
+          Q ${cx + eyeSpread} ${eyeY + 14} ${cx} ${eyeY + 8}
+          Q ${cx - eyeSpread} ${eyeY + 14} ${bx + 7} ${eyeY + 10}
+          Q ${bx + 2} ${eyeY + 3} ${bx + 5} ${eyeY - 10} Z`,
+      fill: '#FCE7F3',
+      stroke: '#F472B6',
+      'stroke-width': '2',
       'stroke-linejoin': 'round',
     }));
-  } else if (pal.flair === 'tuft') {
-    const tx = cx + 10;
-    const ty = by;
+  } else if (pal.flair === 'astronaut-visor') {
+    // 'f': Rounded purple astronaut face visor with golden-yellow rim & silver helmet frame
+    const vx = bx + 7;
+    const vy = by + 9;
+    const vw = bw - 14;
+    const vh = bh - 19;
+    g.appendChild(svgEl('rect', {
+      x: vx - 2,
+      y: vy - 2,
+      width: vw + 4,
+      height: vh + 4,
+      rx: 17,
+      fill: '#E2E8F0',
+      stroke: '#94A3B8',
+      'stroke-width': '1.8',
+    }));
+    g.appendChild(svgEl('rect', {
+      x: vx,
+      y: vy,
+      width: vw,
+      height: vh,
+      rx: 15,
+      fill: '#7E57C2',
+      stroke: '#F59E0B',
+      'stroke-width': '2.8',
+    }));
+  } else if (pal.flair === 'bandaid') {
+    // 'a': Cute peach band-aid on lower-right cheek
+    const px = cx + 18;
+    const py = cy + 16;
+    const ba = svgEl('g', { transform: `translate(${px}, ${py}) rotate(-22)` });
+    ba.appendChild(svgEl('rect', {
+      x: -9,
+      y: -4,
+      width: 18,
+      height: 8,
+      rx: 4,
+      fill: '#FDBA74',
+      stroke: '#C2410C',
+      'stroke-width': '1.3',
+    }));
+    ba.appendChild(svgEl('rect', {
+      x: -3.5,
+      y: -3,
+      width: 7,
+      height: 6,
+      rx: 1,
+      fill: '#FED7AA',
+    }));
+    g.appendChild(ba);
+  } else if (pal.flair === 'grandpa-beard') {
+    // 'z': Fluffy pointed white grandpa beard framing his chin/lower body
     g.appendChild(svgEl('path', {
-      d: `M ${tx - 5} ${ty + 1} Q ${tx - 2} ${ty - 10} ${tx + 4} ${ty - 8} Q ${tx + 2} ${ty - 3} ${tx + 7} ${ty - 5} Q ${tx + 5} ${ty} ${tx + 3} ${ty + 1} Z`,
-      fill: pal.body,
-      stroke: OUTLINE,
-      'stroke-width': '1.8',
-      'stroke-linejoin': 'round',
-    }));
-  } else if (pal.flair === 'crown') {
-    const crx = cx + 14 * scale;
-    const cry = by + 1;
-    g.appendChild(svgEl('polygon', {
-      points: `${crx - 8},${cry + 2} ${crx - 9},${cry - 7} ${crx - 4},${cry - 3} ${crx},${cry - 9} ${crx + 4},${cry - 3} ${crx + 9},${cry - 7} ${crx + 8},${cry + 2}`,
-      fill: '#FACC15',
-      stroke: OUTLINE,
+      d: `M ${cx - 21} ${cy + 15}
+          Q ${cx - 23} ${cy + 26} ${cx - 12} ${cy + 31}
+          Q ${cx - 6} ${cy + 38} ${cx} ${cy + 40}
+          Q ${cx + 6} ${cy + 38} ${cx + 12} ${cy + 31}
+          Q ${cx + 23} ${cy + 26} ${cx + 21} ${cy + 15}
+          Q ${cx + 11} ${cy + 22} ${cx} ${cy + 21}
+          Q ${cx - 11} ${cy + 22} ${cx - 21} ${cy + 15} Z`,
+      fill: '#FFFFFF',
+      stroke: '#CBD5E1',
       'stroke-width': '1.8',
       'stroke-linejoin': 'round',
     }));
@@ -33327,9 +34116,208 @@ function buildCharacterFlair(letter, pal, bx, by, bw, bh, scale = 1) {
 }
 
 /**
- * Builds eyes + brows + cheeks + mouth for a given expression state ('idle' | 'active' | 'happy' | 'fizzle').
+ * Character-specific front accessories, hair tufts, and props.
  */
-function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
+function buildFrontFlair(letter, pal, bx, by, bw, bh, cx, cy, scale = 1, digraphSide = false) {
+  const g = svgEl('g', { class: 'ab-flair' });
+
+  if (pal.flair === 'grass-tuft') {
+    // 'g': Lush spiky green grass hair tuft along seam between body and dome
+    const blades = [];
+    const count = 9;
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1);
+      const x = bx + 5 + t * (bw - 10);
+      const h = 8 + ((i % 3) * 3.5);
+      const lean = (t - 0.5) * 7;
+      blades.push(`M ${x - 4.5} ${by + 2} Q ${x + lean * 0.4} ${by - h} ${x + lean} ${by - h - 2} Q ${x + 3 + lean * 0.4} ${by - h * 0.4} ${x + 4.5} ${by + 2} Z`);
+    }
+    g.appendChild(svgEl('path', {
+      d: blades.join(' '),
+      fill: '#4ADE80',
+      stroke: '#15803D',
+      'stroke-width': '1.7',
+      'stroke-linejoin': 'round',
+    }));
+    // Inner brighter grass highlights
+    g.appendChild(svgEl('path', {
+      d: `M ${cx - 16} ${by + 1} Q ${cx - 18} ${by - 9} ${cx - 13} ${by - 10} Q ${cx - 11} ${by - 3} ${cx - 9} ${by + 1}
+          M ${cx + 2} ${by + 1} Q ${cx + 3} ${by - 11} ${cx + 8} ${by - 10} Q ${cx + 8} ${by - 3} ${cx + 10} ${by + 1}`,
+      fill: '#22C55E',
+      stroke: '#15803D',
+      'stroke-width': '1.4',
+      'stroke-linejoin': 'round',
+    }));
+  } else if (pal.flair === 'curly-purple-hair') {
+    // 'q': Fluffy curly purple hair across top of forehead right under the glass dome
+    const curls = [
+      [bx + 8, by + 2, 8.5, '#6B21A8'],
+      [bx + 20, by - 1, 9.5, '#7E22CE'],
+      [cx - 4, by - 2, 10, '#6B21A8'],
+      [cx + 10, by - 1, 9.5, '#7E22CE'],
+      [bx + bw - 9, by + 2, 8.5, '#6B21A8'],
+      [bx + 14, by + 6, 7.2, '#7E22CE'],
+      [cx, by + 6, 7.8, '#6B21A8'],
+      [bx + bw - 15, by + 6, 7.2, '#7E22CE'],
+    ];
+    for (const [qx, qy, qr, fill] of curls) {
+      g.appendChild(svgEl('circle', {
+        cx: qx,
+        cy: qy,
+        r: qr,
+        fill,
+        stroke: OUTLINE,
+        'stroke-width': '1.7',
+      }));
+    }
+    // Soft curl sheen
+    g.appendChild(svgEl('circle', { cx: cx - 5, cy: by - 3, r: 3.5, fill: '#A855F7', opacity: '0.55' }));
+    g.appendChild(svgEl('circle', { cx: cx + 11, cy: by - 2, r: 3, fill: '#A855F7', opacity: '0.55' }));
+  } else if (pal.flair === 'bass-guitar') {
+    // 'b': Cute mini blue bass guitar resting diagonally across lower belly/hip
+    const gx = cx + 6;
+    const gy = by + bh - 8;
+    const guitar = svgEl('g', { transform: `translate(${gx}, ${gy}) rotate(-26) scale(${scale})` });
+    // Neck
+    guitar.appendChild(svgEl('rect', {
+      x: 4,
+      y: -3.2,
+      width: 24,
+      height: 4.4,
+      rx: 1.8,
+      fill: '#1E3A8A',
+      stroke: OUTLINE,
+      'stroke-width': '1.5',
+    }));
+    // Headstock
+    guitar.appendChild(svgEl('rect', {
+      x: 26,
+      y: -4.5,
+      width: 7,
+      height: 6.5,
+      rx: 2,
+      fill: '#2563EB',
+      stroke: OUTLINE,
+      'stroke-width': '1.5',
+    }));
+    // Guitar body
+    guitar.appendChild(svgEl('path', {
+      d: 'M -14 -7 C -19 -7, -21 0, -17 6 C -13 11, -3 11, 2 7 C 7 3, 7 -3, 2 -6 C -2 -9, -9 -7, -14 -7 Z',
+      fill: '#2563EB',
+      stroke: OUTLINE,
+      'stroke-width': '1.8',
+    }));
+    // White pickguard
+    guitar.appendChild(svgEl('ellipse', {
+      cx: -6,
+      cy: 1.5,
+      rx: 6.5,
+      ry: 4.2,
+      fill: '#FFFFFF',
+    }));
+    g.appendChild(guitar);
+  } else if (pal.flair === 'soccer-badge') {
+    // 'k': Subtle mini soccer ball badge on lower-right corner
+    const sx = bx + bw - 12;
+    const sy = by + bh - 10;
+    g.appendChild(svgEl('circle', {
+      cx: sx,
+      cy: sy,
+      r: 6.5 * scale,
+      fill: '#FFFFFF',
+      stroke: OUTLINE,
+      'stroke-width': '1.6',
+    }));
+    g.appendChild(svgEl('polygon', {
+      points: `${sx},${sy - 2.6} ${sx + 2.5},${sy - 0.8} ${sx + 1.5},${sy + 2.2} ${sx - 1.5},${sy + 2.2} ${sx - 2.5},${sy - 0.8}`,
+      fill: '#1E293B',
+    }));
+  } else if (pal.flair === 'megaphone') {
+    // 'e': Tiny brown/gold megaphone held/tucked on her outer side
+    const onLeft = digraphSide === 'left';
+    const mx = onLeft ? bx - 10 : bx + bw + 10;
+    const my = by + 26;
+    const dir = onLeft ? -1 : 1;
+    const mega = svgEl('g', { transform: `translate(${mx}, ${my}) scale(${dir * scale}, ${scale}) rotate(-28)` });
+    // Handle
+    mega.appendChild(svgEl('rect', {
+      x: -5,
+      y: 3,
+      width: 4,
+      height: 8,
+      rx: 1.5,
+      fill: '#78350F',
+      stroke: OUTLINE,
+      'stroke-width': '1.5',
+    }));
+    // Cone
+    mega.appendChild(svgEl('polygon', {
+      points: `-6,-3 10,-9 10,9 -6,3`,
+      fill: '#D97706',
+      stroke: OUTLINE,
+      'stroke-width': '1.8',
+      'stroke-linejoin': 'round',
+    }));
+    // Rim
+    mega.appendChild(svgEl('ellipse', {
+      cx: 10,
+      cy: 0,
+      rx: 3,
+      ry: 9,
+      fill: '#92400E',
+      stroke: OUTLINE,
+      'stroke-width': '1.6',
+    }));
+    g.appendChild(mega);
+  } else if (pal.flair === 'magnifying-glass') {
+    // 'o': Cute silver magnifying glass accent near his outer arm
+    const onRight = digraphSide === 'right';
+    const mx = onRight ? bx + bw + 11 : bx - 11;
+    const my = by + 28;
+    const mg = svgEl('g', { transform: `translate(${mx}, ${my}) scale(${scale})` });
+    mg.appendChild(svgEl('line', {
+      x1: 0,
+      y1: 7,
+      x2: onRight ? -2 : 2,
+      y2: 18,
+      stroke: '#475569',
+      'stroke-width': '3.4',
+      'stroke-linecap': 'round',
+    }));
+    mg.appendChild(svgEl('circle', {
+      cx: 0,
+      cy: 0,
+      r: 8.5,
+      fill: '#E0F2FE',
+      'fill-opacity': '0.78',
+      stroke: '#94A3B8',
+      'stroke-width': '3',
+    }));
+    mg.appendChild(svgEl('circle', {
+      cx: 0,
+      cy: 0,
+      r: 8.5,
+      fill: 'none',
+      stroke: OUTLINE,
+      'stroke-width': '1.2',
+    }));
+    mg.appendChild(svgEl('path', {
+      d: 'M -4 -3 Q -1 -6 3 -4',
+      fill: 'none',
+      stroke: '#FFFFFF',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+    }));
+    g.appendChild(mg);
+  }
+
+  return g;
+}
+
+/**
+ * Builds eyes + brows + cheeks + glasses/eyepatch/beak/mustache + mouth for an expression state.
+ */
+function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13.5) {
   const layer = svgEl('g', {
     class: `ab-expr ab-expr-${expr}`,
     'data-expr': expr,
@@ -33337,61 +34325,61 @@ function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
 
   const leftEyeX = cx - eyeSpread;
   const rightEyeX = cx + eyeSpread;
-  const eyeY = cy - 4;
+  const eyeY = cy - 5;
   const mouthY = cy + 14;
 
-  // Rosy cheeks (always cute, brighter when happy/active)
+  // Rosy cheeks
   const cheekOpacity = expr === 'happy' || expr === 'active' ? '0.78' : '0.48';
   const showCheeks =
     pal.flair === 'rosy-cheeks' ||
-    pal.flair === 'puffed-cheeks' ||
+    pal.flair === 'eyelashes' ||
     expr === 'happy' ||
     expr === 'active';
-  if (showCheeks) {
-    const cheekR = pal.flair === 'puffed-cheeks' ? 5.8 : 4.6;
+  if (showCheeks && pal.flair !== 'astronaut-visor') {
     layer.appendChild(svgEl('ellipse', {
       cx: cx - eyeSpread - 5,
-      cy: cy + 7,
-      rx: cheekR,
-      ry: cheekR * 0.72,
+      cy: cy + 6,
+      rx: 4.5,
+      ry: 3.2,
       fill: pal.cheeks || '#FB7185',
       opacity: cheekOpacity,
     }));
     layer.appendChild(svgEl('ellipse', {
       cx: cx + eyeSpread + 5,
-      cy: cy + 7,
-      rx: cheekR,
-      ry: cheekR * 0.72,
+      cy: cy + 6,
+      rx: 4.5,
+      ry: 3.2,
       fill: pal.cheeks || '#FB7185',
       opacity: cheekOpacity,
     }));
   }
 
-  // Freckles for 'c' and 'g'
-  if (pal.flair === 'freckles' || pal.flair === 'grass-daisy') {
+  // Freckles for 'a' and 'g'
+  if (letter === 'a' || letter === 'g') {
     const freckleOffsets = [
-      [-eyeSpread - 6, 6], [-eyeSpread - 2.5, 8], [-eyeSpread - 5.5, 9.5],
-      [eyeSpread + 6, 6], [eyeSpread + 2.5, 8], [eyeSpread + 5.5, 9.5],
+      [-eyeSpread - 5, 5], [-eyeSpread - 1.5, 7], [-eyeSpread - 4.5, 8.5],
+      [eyeSpread + 5, 5], [eyeSpread + 1.5, 7], [eyeSpread + 4.5, 8.5],
     ];
     for (const [fx, fy] of freckleOffsets) {
       layer.appendChild(svgEl('circle', {
         cx: cx + fx,
         cy: cy + fy,
         r: 1.15,
-        fill: '#78350F',
-        opacity: '0.6',
+        fill: '#14532D',
+        opacity: '0.58',
       }));
     }
   }
 
   // EYES
   if (expr === 'happy') {
-    // Joyful happy curved arc eyes + sparkle stars
-    for (const ex of [leftEyeX, rightEyeX]) {
+    for (const [idx, ex] of [leftEyeX, rightEyeX].entries()) {
+      // If pirate eyepatch on 'r' right eye, draw eyepatch instead of arc
+      if (pal.flair === 'eyepatch' && idx === 1) continue;
       layer.appendChild(svgEl('path', {
         d: `M ${ex - 6} ${eyeY + 1} Q ${ex} ${eyeY - 7} ${ex + 6} ${eyeY + 1}`,
         fill: 'none',
-        stroke: '#1E293B',
+        stroke: pal.flair === 'astronaut-visor' ? '#FFFFFF' : '#1E293B',
         'stroke-width': '3.2',
         'stroke-linecap': 'round',
       }));
@@ -33401,11 +34389,13 @@ function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
       }));
     }
   } else {
-    const eyeRx = expr === 'fizzle' ? 7.2 : 6.4;
+    const eyeRx = expr === 'fizzle' ? 7.2 : (pal.eyeStyle === 'sweet' || letter === 'o' ? 7.0 : 6.4);
     const eyeRy = expr === 'fizzle' ? 8.2 : expr === 'active' ? 7.8 : 7.0;
     const pupilR = expr === 'fizzle' ? 2.8 : 3.5;
 
     for (const [idx, ex] of [leftEyeX, rightEyeX].entries()) {
+      if (pal.flair === 'eyepatch' && idx === 1) continue;
+
       layer.appendChild(svgEl('ellipse', {
         cx: ex,
         cy: eyeY,
@@ -33416,43 +34406,41 @@ function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
         'stroke-width': '2.2',
       }));
 
-      if (expr === 'idle' && pal.eyeStyle === 'sleepy') {
-        // Half-lidded sleepy-happy eyes for 'z'
-        layer.appendChild(svgEl('circle', {
-          cx: ex,
-          cy: eyeY + 1.5,
-          r: 2.9,
-          fill: '#1E293B',
-        }));
+      // Cute outer eyelashes for 'i' and 'l'
+      if (pal.flair === 'eyelashes') {
+        const sideDir = idx === 0 ? -1 : 1;
+        const lashX = ex + sideDir * (eyeRx - 1);
         layer.appendChild(svgEl('path', {
-          d: `M ${ex - eyeRx} ${eyeY - 0.5} A ${eyeRx} ${eyeRy} 0 0 1 ${ex + eyeRx} ${eyeY - 0.5} Z`,
-          fill: pal.bodyDark,
-          stroke: OUTLINE,
-          'stroke-width': '1.8',
+          d: `M ${lashX} ${eyeY - 4} L ${lashX + sideDir * 4.5} ${eyeY - 7}
+              M ${lashX + sideDir * 0.5} ${eyeY - 1} L ${lashX + sideDir * 5} ${eyeY - 2}`,
+          fill: 'none',
+          stroke: '#1E293B',
+          'stroke-width': '1.9',
+          'stroke-linecap': 'round',
+        }));
+      }
+
+      const pupilOffsetX = expr === 'idle' && pal.eyeStyle === 'speedy' ? 1.0 : 0;
+      const pupilOffsetY = expr === 'active' ? -0.5 : 0;
+      layer.appendChild(svgEl('circle', {
+        cx: ex + pupilOffsetX,
+        cy: eyeY + pupilOffsetY,
+        r: pupilR,
+        fill: '#1E293B',
+      }));
+
+      if (pal.eyeStyle === 'starry' && expr === 'idle') {
+        layer.appendChild(svgEl('path', {
+          d: `M ${ex} ${eyeY - 2.6} L ${ex + 0.9} ${eyeY - 0.9} L ${ex + 2.6} ${eyeY} L ${ex + 0.9} ${eyeY + 0.9} L ${ex} ${eyeY + 2.6} L ${ex - 0.9} ${eyeY + 0.9} L ${ex - 2.6} ${eyeY} L ${ex - 0.9} ${eyeY - 0.9} Z`,
+          fill: '#FEF08A',
         }));
       } else {
-        const pupilOffsetX = expr === 'idle' && pal.eyeStyle === 'speedy' ? 1.0 : 0;
-        const pupilOffsetY = expr === 'active' ? -0.5 : 0;
         layer.appendChild(svgEl('circle', {
-          cx: ex + pupilOffsetX,
-          cy: eyeY + pupilOffsetY,
-          r: pupilR,
-          fill: '#1E293B',
+          cx: ex + pupilOffsetX - 1.2,
+          cy: eyeY + pupilOffsetY - 1.4,
+          r: 1.4,
+          fill: '#FFFFFF',
         }));
-        // Star-eyes highlight for 'l' or sparkle catchlight
-        if (pal.eyeStyle === 'starry' && expr === 'idle') {
-          layer.appendChild(svgEl('path', {
-            d: `M ${ex} ${eyeY - 2.6} L ${ex + 0.9} ${eyeY - 0.9} L ${ex + 2.6} ${eyeY} L ${ex + 0.9} ${eyeY + 0.9} L ${ex} ${eyeY + 2.6} L ${ex - 0.9} ${eyeY + 0.9} L ${ex - 2.6} ${eyeY} L ${ex - 0.9} ${eyeY - 0.9} Z`,
-            fill: '#FEF08A',
-          }));
-        } else {
-          layer.appendChild(svgEl('circle', {
-            cx: ex + pupilOffsetX - 1.2,
-            cy: eyeY + pupilOffsetY - 1.4,
-            r: 1.4,
-            fill: '#FFFFFF',
-          }));
-        }
       }
 
       // Eyebrows
@@ -33460,18 +34448,38 @@ function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
         layer.appendChild(svgEl('path', {
           d: `M ${ex - 5} ${eyeY - 11} Q ${ex} ${eyeY - 15} ${ex + 5} ${eyeY - 11}`,
           fill: 'none',
-          stroke: OUTLINE,
+          stroke: pal.flair === 'astronaut-visor' ? '#FFFFFF' : OUTLINE,
           'stroke-width': '2.2',
           'stroke-linecap': 'round',
         }));
-      } else if (pal.flair === 'arched-brows' || pal.flair === 'jaunty-brow' || pal.flair === 'confident-brow') {
-        const tilt = pal.flair === 'jaunty-brow' && idx === 1 ? -3 : 0;
-        const browColor = pal.pattern === 'x-mask' ? '#FEF08A' : OUTLINE;
+      } else if (pal.flair === 'grandpa-beard') {
+        // 'z': Bushy white eyebrows
+        const tilt = idx === 0 ? -1 : 1;
         layer.appendChild(svgEl('path', {
-          d: `M ${ex - 5} ${eyeY - 9 + tilt} Q ${ex} ${eyeY - 12.5 + tilt} ${ex + 5} ${eyeY - 9 - tilt}`,
+          d: `M ${ex - 6.5} ${eyeY - 10 + tilt} Q ${ex} ${eyeY - 13.5} ${ex + 6.5} ${eyeY - 10 - tilt}`,
+          fill: 'none',
+          stroke: '#FFFFFF',
+          'stroke-width': '4',
+          'stroke-linecap': 'round',
+        }));
+      } else if (pal.flair === 'mischievous-brows') {
+        // 'n': Mischievous V-angled eyebrows
+        const dir = idx === 0 ? 1 : -1;
+        layer.appendChild(svgEl('path', {
+          d: `M ${ex - 5.5} ${eyeY - 11 - dir * 1.5} L ${ex + 5.5} ${eyeY - 11 + dir * 2.5}`,
+          fill: 'none',
+          stroke: OUTLINE,
+          'stroke-width': '2.6',
+          'stroke-linecap': 'round',
+        }));
+      } else if (pal.flair === 'rockstar-brows' || pal.flair === 'confident-brow') {
+        const tilt = idx === 1 ? -2.2 : 0;
+        const browColor = pal.flair === 'hero-mask' ? '#FEF08A' : OUTLINE;
+        layer.appendChild(svgEl('path', {
+          d: `M ${ex - 5} ${eyeY - 9.5 + tilt} Q ${ex} ${eyeY - 13 + tilt} ${ex + 5} ${eyeY - 9.5 - tilt}`,
           fill: 'none',
           stroke: browColor,
-          'stroke-width': '2.2',
+          'stroke-width': '2.4',
           'stroke-linecap': 'round',
         }));
       } else if (pal.eyeStyle === 'speedy' && expr === 'idle') {
@@ -33487,87 +34495,190 @@ function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
     }
   }
 
-  // MOUTH
-  if (expr === 'active') {
-    // Open singing phoneme mouth with tongue
+  // 'r': Black pirate eye patch with diagonal strap over right eye
+  if (pal.flair === 'eyepatch') {
+    layer.appendChild(svgEl('line', {
+      x1: leftEyeX - 11,
+      y1: eyeY - 15,
+      x2: rightEyeX + 16,
+      y2: eyeY + 6,
+      stroke: '#1E293B',
+      'stroke-width': '2.8',
+      'stroke-linecap': 'round',
+    }));
     layer.appendChild(svgEl('ellipse', {
-      cx,
-      cy: mouthY,
-      rx: 7.5,
-      ry: 8.5,
-      fill: '#7F1D1D',
-      stroke: OUTLINE,
-      'stroke-width': '2.2',
+      cx: rightEyeX,
+      cy: eyeY,
+      rx: 8,
+      ry: 7.5,
+      fill: '#1E293B',
+      stroke: '#0F172A',
+      'stroke-width': '1.6',
     }));
     layer.appendChild(svgEl('path', {
-      d: `M ${cx - 5} ${mouthY + 4} Q ${cx} ${mouthY + 0.5} ${cx + 5} ${mouthY + 4} A 6 5 0 0 1 ${cx - 5} ${mouthY + 4} Z`,
+      d: `M ${rightEyeX - 4} ${eyeY - 3} Q ${rightEyeX} ${eyeY - 5} ${rightEyeX + 3} ${eyeY - 3}`,
+      fill: 'none',
+      stroke: 'rgba(255,255,255,0.35)',
+      'stroke-width': '1.4',
+      'stroke-linecap': 'round',
+    }));
+  }
+
+  // 'u': Crisp black rectangular glasses over eyes
+  if (pal.flair === 'glasses') {
+    for (const ex of [leftEyeX, rightEyeX]) {
+      layer.appendChild(svgEl('rect', {
+        x: ex - 9.5,
+        y: eyeY - 8.5,
+        width: 19,
+        height: 17,
+        rx: 3.5,
+        fill: 'rgba(224, 242, 254, 0.22)',
+        stroke: '#1E293B',
+        'stroke-width': '2.8',
+      }));
+      layer.appendChild(svgEl('line', {
+        x1: ex - 6.5,
+        y1: eyeY - 5,
+        x2: ex - 3.5,
+        y2: eyeY - 5,
+        stroke: '#FFFFFF',
+        'stroke-width': '1.5',
+        'stroke-linecap': 'round',
+        opacity: '0.8',
+      }));
+    }
+    // Bridge & temple arms
+    layer.appendChild(svgEl('line', {
+      x1: leftEyeX + 9.5,
+      y1: eyeY - 1,
+      x2: rightEyeX - 9.5,
+      y2: eyeY - 1,
+      stroke: '#1E293B',
+      'stroke-width': '2.8',
+    }));
+  }
+
+  // 'j': Cute orange diamond/triangle bird beak right between eyes
+  if (pal.flair === 'beak') {
+    const beakY = eyeY + 6;
+    layer.appendChild(svgEl('polygon', {
+      points: `${cx - 5.5},${beakY} ${cx},${beakY - 5} ${cx + 5.5},${beakY} ${cx},${beakY + 7}`,
+      fill: '#F97316',
+      stroke: '#9A3412',
+      'stroke-width': '1.6',
+      'stroke-linejoin': 'round',
+    }));
+    layer.appendChild(svgEl('line', {
+      x1: cx - 4.5,
+      y1: beakY,
+      x2: cx + 4.5,
+      y2: beakY,
+      stroke: '#9A3412',
+      'stroke-width': '1.2',
+    }));
+  }
+
+  // 't': Fluffy curled white mustache right under eyes
+  if (pal.flair === 'mustache') {
+    const my = eyeY + 11;
+    layer.appendChild(svgEl('path', {
+      d: `M ${cx} ${my + 1}
+          C ${cx - 4} ${my - 5}, ${cx - 14} ${my - 4}, ${cx - 16} ${my + 1}
+          C ${cx - 17} ${my + 5}, ${cx - 11} ${my + 6}, ${cx - 7} ${my + 4}
+          C ${cx - 4} ${my + 5}, ${cx - 1} ${my + 4}, ${cx} ${my + 2}
+          C ${cx + 1} ${my + 4}, ${cx + 4} ${my + 5}, ${cx + 7} ${my + 4}
+          C ${cx + 11} ${my + 6}, ${cx + 17} ${my + 5}, ${cx + 16} ${my + 1}
+          C ${cx + 14} ${my - 4}, ${cx + 4} ${my - 5}, ${cx} ${my + 1} Z`,
+      fill: '#FFFFFF',
+      stroke: '#33475E',
+      'stroke-width': '1.6',
+      'stroke-linejoin': 'round',
+    }));
+  }
+
+  // MOUTH
+  const mouthOutline = pal.flair === 'astronaut-visor' ? '#FFFFFF' : OUTLINE;
+  const effectiveMouthY = pal.flair === 'mustache' ? mouthY + 3 : mouthY;
+
+  if (expr === 'active') {
+    layer.appendChild(svgEl('ellipse', {
+      cx,
+      cy: effectiveMouthY,
+      rx: 7.2,
+      ry: 8.2,
+      fill: '#7F1D1D',
+      stroke: mouthOutline,
+      'stroke-width': '2.1',
+    }));
+    layer.appendChild(svgEl('path', {
+      d: `M ${cx - 4.8} ${effectiveMouthY + 3.8} Q ${cx} ${effectiveMouthY + 0.5} ${cx + 4.8} ${effectiveMouthY + 3.8} A 5.5 4.8 0 0 1 ${cx - 4.8} ${effectiveMouthY + 3.8} Z`,
       fill: '#FB7185',
     }));
   } else if (expr === 'fizzle') {
-    // Surprised little O-mouth
     layer.appendChild(svgEl('ellipse', {
       cx,
-      cy: mouthY + 1,
-      rx: 5,
-      ry: 6.2,
+      cy: effectiveMouthY + 1,
+      rx: 4.8,
+      ry: 6.0,
       fill: '#7F1D1D',
-      stroke: OUTLINE,
-      'stroke-width': '2.2',
+      stroke: mouthOutline,
+      'stroke-width': '2.1',
     }));
   } else if (expr === 'happy') {
-    // Huge happy open grin
     layer.appendChild(svgEl('path', {
-      d: `M ${cx - 11} ${mouthY - 3} Q ${cx} ${mouthY + 13} ${cx + 11} ${mouthY - 3} Z`,
+      d: `M ${cx - 10.5} ${effectiveMouthY - 3} Q ${cx} ${effectiveMouthY + 12} ${cx + 10.5} ${effectiveMouthY - 3} Z`,
       fill: '#7F1D1D',
-      stroke: OUTLINE,
-      'stroke-width': '2.2',
+      stroke: mouthOutline,
+      'stroke-width': '2.1',
       'stroke-linejoin': 'round',
     }));
     layer.appendChild(svgEl('path', {
-      d: `M ${cx - 8} ${mouthY - 2.2} L ${cx + 8} ${mouthY - 2.2} L ${cx + 6.5} ${mouthY + 0.8} L ${cx - 6.5} ${mouthY + 0.8} Z`,
+      d: `M ${cx - 7.5} ${effectiveMouthY - 2.2} L ${cx + 7.5} ${effectiveMouthY - 2.2} L ${cx + 6} ${effectiveMouthY + 0.8} L ${cx - 6} ${effectiveMouthY + 0.8} Z`,
       fill: '#FFFFFF',
     }));
     layer.appendChild(svgEl('path', {
-      d: `M ${cx - 5} ${mouthY + 4.5} Q ${cx} ${mouthY + 1.5} ${cx + 5} ${mouthY + 4.5} Q ${cx} ${mouthY + 8.5} ${cx - 5} ${mouthY + 4.5} Z`,
+      d: `M ${cx - 4.8} ${effectiveMouthY + 4.2} Q ${cx} ${effectiveMouthY + 1.5} ${cx + 4.8} ${effectiveMouthY + 4.2} Q ${cx} ${effectiveMouthY + 8} ${cx - 4.8} ${effectiveMouthY + 4.2} Z`,
       fill: '#FB7185',
     }));
   } else {
-    // Idle / character-specific mouth
-    if (pal.mouthStyle === 'opera-o' || pal.mouthStyle === 'sing') {
+    if (pal.mouthStyle === 'opera-o' || pal.mouthStyle === 'uh-mouth') {
+      const rx = pal.mouthStyle === 'uh-mouth' ? 4.6 : 5.6;
+      const ry = pal.mouthStyle === 'uh-mouth' ? 5.6 : 6.6;
       layer.appendChild(svgEl('ellipse', {
         cx,
-        cy: mouthY,
-        rx: 5.8,
-        ry: 6.8,
+        cy: effectiveMouthY,
+        rx,
+        ry,
         fill: '#7F1D1D',
-        stroke: OUTLINE,
-        'stroke-width': '2.2',
+        stroke: mouthOutline,
+        'stroke-width': '2.1',
       }));
       layer.appendChild(svgEl('ellipse', {
         cx,
-        cy: mouthY + 3.5,
-        rx: 3.2,
-        ry: 1.8,
+        cy: effectiveMouthY + 3,
+        rx: rx * 0.55,
+        ry: 1.7,
         fill: '#FB7185',
       }));
     } else if (pal.mouthStyle === 'big-grin' || pal.mouthStyle === 'yummy-grin') {
       layer.appendChild(svgEl('path', {
-        d: `M ${cx - 10} ${mouthY - 2} Q ${cx} ${mouthY + 11} ${cx + 10} ${mouthY - 2} Z`,
+        d: `M ${cx - 9.5} ${effectiveMouthY - 2} Q ${cx} ${effectiveMouthY + 10.5} ${cx + 9.5} ${effectiveMouthY - 2} Z`,
         fill: '#7F1D1D',
-        stroke: OUTLINE,
-        'stroke-width': '2.1',
+        stroke: mouthOutline,
+        'stroke-width': '2.0',
         'stroke-linejoin': 'round',
       }));
       layer.appendChild(svgEl('path', {
-        d: `M ${cx - 7} ${mouthY - 1.2} L ${cx + 7} ${mouthY - 1.2} L ${cx + 5.8} ${mouthY + 1.4} L ${cx - 5.8} ${mouthY + 1.4} Z`,
+        d: `M ${cx - 6.8} ${effectiveMouthY - 1.2} L ${cx + 6.8} ${effectiveMouthY - 1.2} L ${cx + 5.6} ${effectiveMouthY + 1.4} L ${cx - 5.6} ${effectiveMouthY + 1.4} Z`,
         fill: '#FFFFFF',
       }));
       if (pal.mouthStyle === 'yummy-grin') {
         layer.appendChild(svgEl('ellipse', {
-          cx: cx + 5.5,
-          cy: mouthY + 3,
-          rx: 2.6,
-          ry: 2,
+          cx: cx + 5.2,
+          cy: effectiveMouthY + 2.8,
+          rx: 2.5,
+          ry: 1.9,
           fill: '#FB7185',
           stroke: OUTLINE,
           'stroke-width': '1.2',
@@ -33575,18 +34686,18 @@ function buildFaceExpressionLayer(expr, letter, pal, cx, cy, eyeSpread = 13) {
       }
     } else if (pal.mouthStyle === 'cheeky-grin') {
       layer.appendChild(svgEl('path', {
-        d: `M ${cx - 9} ${mouthY - 1} Q ${cx + 1} ${mouthY + 8} ${cx + 10} ${mouthY - 3}`,
+        d: `M ${cx - 8.5} ${effectiveMouthY - 1} Q ${cx + 1} ${effectiveMouthY + 7.5} ${cx + 9.5} ${effectiveMouthY - 3}`,
         fill: 'none',
-        stroke: OUTLINE,
-        'stroke-width': '2.6',
+        stroke: mouthOutline,
+        'stroke-width': '2.5',
         'stroke-linecap': 'round',
       }));
     } else {
       layer.appendChild(svgEl('path', {
-        d: `M ${cx - 8} ${mouthY - 1} Q ${cx} ${mouthY + 7} ${cx + 8} ${mouthY - 1}`,
+        d: `M ${cx - 7.5} ${effectiveMouthY - 1} Q ${cx} ${effectiveMouthY + 6.5} ${cx + 7.5} ${effectiveMouthY - 1}`,
         fill: 'none',
-        stroke: OUTLINE,
-        'stroke-width': '2.6',
+        stroke: mouthOutline,
+        'stroke-width': '2.5',
         'stroke-linecap': 'round',
       }));
     }
@@ -33606,8 +34717,16 @@ function buildArm(side, pose, pal, shoulderX, shoulderY, reachX, handY) {
 
   const elbowX = pose === 'extended'
     ? (shoulderX + reachX) / 2
-    : side === 'left' ? shoulderX - 9 : shoulderX + 9;
-  const elbowY = pose === 'extended' ? shoulderY + 2 : shoulderY + 10;
+    : side === 'left' ? shoulderX - 8 : shoulderX + 8;
+  const elbowY = pose === 'extended' ? shoulderY + 2 : shoulderY + 9;
+
+  const armColor = side === 'left'
+    ? (pal.leftArmColor || pal.body)
+    : (pal.rightArmColor || pal.body);
+
+  const handColor = side === 'left'
+    ? (pal.leftHandColor || pal.handColor || armColor)
+    : (pal.rightHandColor || pal.handColor || armColor);
 
   // Arm stroke
   g.appendChild(svgEl('path', {
@@ -33620,32 +34739,48 @@ function buildArm(side, pose, pal, shoulderX, shoulderY, reachX, handY) {
   g.appendChild(svgEl('path', {
     d: `M ${shoulderX} ${shoulderY} Q ${elbowX} ${elbowY} ${reachX} ${handY}`,
     fill: 'none',
-    stroke: pal.body,
-    'stroke-width': '4.2',
+    stroke: armColor,
+    'stroke-width': '4.4',
     'stroke-linecap': 'round',
   }));
 
-  // Cute gloved hand
+  // 'h': Tiny red sporty wristbands near hands
+  if (pal.flair === 'wristbands') {
+    const wx = (elbowX + reachX) / 2;
+    const wy = (elbowY + handY) / 2;
+    g.appendChild(svgEl('circle', {
+      cx: wx,
+      cy: wy,
+      r: 3.8,
+      fill: '#EF4444',
+      stroke: OUTLINE,
+      'stroke-width': '1.6',
+    }));
+  }
+
+  // Hand matching cast color (or white gloves for f, x)
   g.appendChild(svgEl('circle', {
     cx: reachX,
     cy: handY,
-    r: 5.5,
-    fill: '#FFFDF7',
+    r: 5.4,
+    fill: handColor,
     stroke: OUTLINE,
-    'stroke-width': '2.2',
+    'stroke-width': '2.1',
   }));
 
   return g;
 }
 
 /**
- * Builds cute legs & shoes standing on the meadow line (y = 148).
+ * Builds cute legs & shoes standing on the meadow line.
  */
-function buildLegs(pal, cx, bodyBottomY, legSpread = 15) {
+function buildLegs(pal, cx, bodyBottomY, legSpread = 15, footY = 151) {
   const g = svgEl('g', { class: 'ab-legs' });
   const lx = cx - legSpread;
   const rx = cx + legSpread;
-  const footY = 140;
+
+  const legColor = pal.legColor || pal.body;
+  const shoeColor = pal.shoeColor || pal.bodyDark;
 
   for (const [idx, x] of [lx, rx].entries()) {
     const dir = idx === 0 ? -1 : 1;
@@ -33656,29 +34791,166 @@ function buildLegs(pal, cx, bodyBottomY, legSpread = 15) {
       width: 8,
       height: footY - bodyBottomY + 4,
       rx: 3,
-      fill: pal.bodyDark,
+      fill: legColor,
       stroke: OUTLINE,
-      'stroke-width': '2.4',
+      'stroke-width': '2.3',
     }));
     // Shoe
     g.appendChild(svgEl('ellipse', {
       cx: x + dir * 2.5,
-      cy: footY + 3,
+      cy: footY + 2.5,
       rx: 8.5,
-      ry: 5,
-      fill: pal.bodyDark,
+      ry: 4.8,
+      fill: shoeColor,
       stroke: OUTLINE,
-      'stroke-width': '2.4',
+      'stroke-width': '2.3',
     }));
-    // Shoe highlight
-    g.appendChild(svgEl('ellipse', {
-      cx: x + dir * 3,
-      cy: footY + 1.5,
-      rx: 3.5,
-      ry: 1.4,
+    // Shoe detail: white stripe on soccer cleats ('k') or glossy highlight
+    if (pal.pattern === 'soccer-kit') {
+      g.appendChild(svgEl('path', {
+        d: `M ${x - 2} ${footY + 1} L ${x + dir * 5} ${footY + 4}`,
+        stroke: '#FFFFFF',
+        'stroke-width': '2',
+        'stroke-linecap': 'round',
+      }));
+    } else {
+      g.appendChild(svgEl('ellipse', {
+        cx: x + dir * 3,
+        cy: footY + 1.2,
+        rx: 3.4,
+        ry: 1.3,
+        fill: '#FFFFFF',
+        opacity: shoeColor === '#FFFFFF' ? '0.7' : '0.38',
+      }));
+    }
+  }
+
+  return g;
+}
+
+/**
+ * Builds character-specific hats perched cleanly on top of the tall glass dome.
+ */
+function buildTopHat(hatType, cx, domeTopY) {
+  const g = svgEl('g', { class: 'ab-hat' });
+
+  if (hatType === 'chef-toque') {
+    // 'm': Puffy white chef toque hat tilted on top-left of his glass dome with blue band
+    const hat = svgEl('g', { transform: `translate(${cx - 12}, ${domeTopY + 1}) rotate(-18)` });
+    hat.appendChild(svgEl('path', {
+      d: 'M -13 0 C -19 -7, -17 -19, -8 -20 C -4 -26, 7 -25, 10 -19 C 18 -18, 19 -6, 13 0 Z',
       fill: '#FFFFFF',
-      opacity: '0.4',
+      stroke: OUTLINE,
+      'stroke-width': '2.1',
+      'stroke-linejoin': 'round',
     }));
+    hat.appendChild(svgEl('rect', {
+      x: -13,
+      y: -3,
+      width: 26,
+      height: 5.5,
+      rx: 2,
+      fill: '#3B82F6',
+      stroke: OUTLINE,
+      'stroke-width': '1.9',
+    }));
+    g.appendChild(hat);
+  } else if (hatType === 'pirate-tricorn') {
+    // 'r': Black pirate tricorn hat with tiny white skull emblem tilted on top of dome
+    const hat = svgEl('g', { transform: `translate(${cx - 6}, ${domeTopY + 2}) rotate(-12)` });
+    hat.appendChild(svgEl('path', {
+      d: 'M -22 1 Q -14 -16 0 -20 Q 14 -16 22 1 Q 10 -3 0 0 Q -10 -3 -22 1 Z',
+      fill: '#1E293B',
+      stroke: '#0F172A',
+      'stroke-width': '2',
+      'stroke-linejoin': 'round',
+    }));
+    hat.appendChild(svgEl('path', {
+      d: 'M -17 -1 Q 0 -13 17 -1',
+      fill: 'none',
+      stroke: '#475569',
+      'stroke-width': '1.4',
+    }));
+    // Tiny white skull emblem
+    hat.appendChild(svgEl('circle', { cx: 0, cy: -9, r: 3.3, fill: '#FFFFFF' }));
+    hat.appendChild(svgEl('rect', { x: -1.8, y: -6.5, width: 3.6, height: 2.2, rx: 0.7, fill: '#FFFFFF' }));
+    hat.appendChild(svgEl('circle', { cx: -1.2, cy: -9.3, r: 0.8, fill: '#1E293B' }));
+    hat.appendChild(svgEl('circle', { cx: 1.2, cy: -9.3, r: 0.8, fill: '#1E293B' }));
+    g.appendChild(hat);
+  } else if (hatType === 'bowler') {
+    // 't': Dapper navy bowler hat with lighter band perched on top of dome
+    const hat = svgEl('g', { transform: `translate(${cx}, ${domeTopY + 1})` });
+    hat.appendChild(svgEl('path', {
+      d: 'M -14 0 C -14 -16, 14 -16, 14 0 Z',
+      fill: '#33475E',
+      stroke: OUTLINE,
+      'stroke-width': '2',
+    }));
+    hat.appendChild(svgEl('rect', {
+      x: -14,
+      y: -4.5,
+      width: 28,
+      height: 4,
+      fill: '#6E8AA8',
+      stroke: OUTLINE,
+      'stroke-width': '1.4',
+    }));
+    hat.appendChild(svgEl('path', {
+      d: 'M -20 0 Q 0 3.5 20 0 Q 21 -2.5 16 -2.5 L -16 -2.5 Q -21 -2.5 -20 0 Z',
+      fill: '#33475E',
+      stroke: OUTLINE,
+      'stroke-width': '2',
+    }));
+    g.appendChild(hat);
+  } else if (hatType === 'round-cap') {
+    // 'u': Small blue round cap/hat perched on top of dome
+    const hat = svgEl('g', { transform: `translate(${cx}, ${domeTopY + 1})` });
+    hat.appendChild(svgEl('path', {
+      d: 'M -13 0 C -13 -13, 13 -13, 13 0 Z',
+      fill: '#2CB4E8',
+      stroke: OUTLINE,
+      'stroke-width': '2',
+    }));
+    hat.appendChild(svgEl('ellipse', {
+      cx: 0,
+      cy: 0,
+      rx: 17,
+      ry: 3.2,
+      fill: '#0E84B5',
+      stroke: OUTLINE,
+      'stroke-width': '1.8',
+    }));
+    g.appendChild(hat);
+  } else if (hatType === 'racing-helmet') {
+    // 'v': Red-and-white racing helmet with dark visor sitting right on top of dome
+    const hat = svgEl('g', { transform: `translate(${cx}, ${domeTopY + 3})` });
+    hat.appendChild(svgEl('path', {
+      d: 'M -22 3 C -23 -15, -14 -22, 0 -22 C 14 -22, 23 -15, 22 3 Z',
+      fill: '#DC1E25',
+      stroke: OUTLINE,
+      'stroke-width': '2.1',
+    }));
+    // White center racing stripe
+    hat.appendChild(svgEl('path', {
+      d: 'M -5 -21.5 L 5 -21.5 L 6 -10 L -6 -10 Z',
+      fill: '#FFFFFF',
+    }));
+    // Dark racing visor
+    hat.appendChild(svgEl('path', {
+      d: 'M -17 -9 Q 0 -13 17 -9 L 19 0 Q 0 3 -19 0 Z',
+      fill: '#1E293B',
+      stroke: '#FFFFFF',
+      'stroke-width': '1.8',
+      'stroke-linejoin': 'round',
+    }));
+    hat.appendChild(svgEl('path', {
+      d: 'M -12 -6 Q -4 -8 4 -6',
+      fill: 'none',
+      stroke: 'rgba(255,255,255,0.45)',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+    }));
+    g.appendChild(hat);
   }
 
   return g;
@@ -33690,16 +34962,17 @@ function buildLegs(pal, cx, bodyBottomY, legSpread = 15) {
 function buildCharacterFigure(letter, cfg) {
   const {
     bx, by, bw, bh, rx, cx, cy,
-    eyeSpread = 13,
+    eyeSpread = 13.5,
     legSpread = 15,
+    footY = 151,
     uid,
     flairScale = 1,
+    digraphSide = false,
   } = cfg;
   const pal = CHARACTER_PALETTE[letter] || CHARACTER_PALETTE.s;
 
   const group = svgEl('g', { class: 'ab-figure', 'data-letter': letter });
 
-  // Gradient & clipPath in defs
   const gradId = `ab-grad-${uid}`;
   const clipId = `ab-clip-${uid}`;
 
@@ -33718,14 +34991,14 @@ function buildCharacterFigure(letter, cfg) {
   // Meadow shadow under feet
   group.appendChild(svgEl('ellipse', {
     cx,
-    cy: 148,
+    cy: footY + 7,
     rx: bw * 0.42,
     ry: 4.5,
     fill: 'rgba(15, 23, 42, 0.16)',
   }));
 
   // Legs
-  group.appendChild(buildLegs(pal, cx, by + bh, legSpread));
+  group.appendChild(buildLegs(pal, cx, by + bh, legSpread, footY));
 
   // Block body base
   group.appendChild(svgEl('rect', {
@@ -33739,7 +35012,7 @@ function buildCharacterFigure(letter, cfg) {
 
   // Clipped character pattern
   const patternWrap = svgEl('g', { 'clip-path': `url(#${clipId})` }, [
-    buildBodyPattern(letter, pal, bx, by, bw, bh),
+    buildBodyPattern(letter, pal, bx, by, bw, bh, eyeSpread),
   ]);
   group.appendChild(patternWrap);
 
@@ -33747,15 +35020,15 @@ function buildCharacterFigure(letter, cfg) {
   group.appendChild(svgEl('path', {
     d: `M ${bx + 6} ${by + bh - 12} L ${bx + 6} ${by + rx} Q ${bx + 6} ${by + 6} ${bx + rx} ${by + 6} L ${bx + bw - 10} ${by + 6}`,
     fill: 'none',
-    stroke: 'rgba(255, 255, 255, 0.42)',
-    'stroke-width': '3.4',
+    stroke: 'rgba(255, 255, 255, 0.36)',
+    'stroke-width': '3.2',
     'stroke-linecap': 'round',
   }));
   group.appendChild(svgEl('path', {
     d: `M ${bx + 12} ${by + bh - 5} L ${bx + bw - rx} ${by + bh - 5} Q ${bx + bw - 5} ${by + bh - 5} ${bx + bw - 5} ${by + bh - rx} L ${bx + bw - 5} ${by + 12}`,
     fill: 'none',
-    stroke: 'rgba(15, 23, 42, 0.18)',
-    'stroke-width': '3.4',
+    stroke: 'rgba(15, 23, 42, 0.16)',
+    'stroke-width': '3.2',
     'stroke-linecap': 'round',
   }));
 
@@ -33771,8 +35044,8 @@ function buildCharacterFigure(letter, cfg) {
     'stroke-width': '3',
   }));
 
-  // Character flair
-  group.appendChild(buildCharacterFlair(letter, pal, bx, by, bw, bh, flairScale));
+  // Back-face flair (masks, visors, band-aid, beard)
+  group.appendChild(buildBackFaceFlair(letter, pal, bx, by, bw, bh, cx, cy, eyeSpread));
 
   // Face expression layers
   const faceGroup = svgEl('g', { class: 'ab-face' });
@@ -33785,27 +35058,59 @@ function buildCharacterFigure(letter, cfg) {
   }
   group.appendChild(faceGroup);
 
+  // Front hair tufts, accessories & props
+  group.appendChild(buildFrontFlair(letter, pal, bx, by, bw, bh, cx, cy, flairScale, digraphSide));
+
   return group;
 }
 
 /**
- * Builds the Magic Cap translucent letter dome (+ optional uppercase badge & team halo).
+ * Builds the tall glossy glass capsule dome (+ optional uppercase badge, team halo, and top hats).
  */
 function buildMagicCap(graphemeId, options) {
   const { isDigraph, showUpper, showTeamHalo, uid } = options;
   const group = svgEl('g', { class: 'ab-dome' });
-  const cx = isDigraph ? 92 : 56;
-  const cy = 24;
 
   const pal = CHARACTER_PALETTE[graphemeId[0]] || CHARACTER_PALETTE.s;
   const domeGradId = `ab-dome-grad-${uid}`;
   const haloGradId = `ab-halo-grad-${uid}`;
 
+  // Tall capsule dome geometry flush with body top (y = 22..66)
+  const dx = isDigraph ? 40 : 24;
+  const dy = 22;
+  const dw = isDigraph ? 104 : 72;
+  const dh = 44;
+  const dr = isDigraph ? 22 : 20;
+  const cx = isDigraph ? 92 : 60;
+  const cy = dy + dh / 2;
+
+  let stop0 = '#FFFFFF';
+  let stop1 = '#E0F2FE';
+  let stop2 = '#BAE6FD';
+  let glassStroke = '#38BDF8';
+
+  if (isDigraph) {
+    stop0 = '#FFFFFF';
+    stop1 = '#FEF08A';
+    stop2 = '#FBBF24';
+    glassStroke = '#F59E0B';
+  } else if (pal.domeStyle === 'pink') {
+    stop0 = '#FCE7F3';
+    stop1 = '#F9A8D4';
+    stop2 = '#F472B6';
+    glassStroke = '#EC4899';
+  } else if (pal.domeStyle === 'sky-blue') {
+    stop0 = '#E0F2FE';
+    stop1 = '#7DD3FC';
+    stop2 = '#38BDF8';
+    glassStroke = '#0284C7';
+  }
+
   const defs = svgEl('defs', {}, [
-    svgEl('radialGradient', { id: domeGradId, cx: '35%', cy: '30%', r: '70%' }, [
-      svgEl('stop', { offset: '0%', 'stop-color': '#FFFFFF', 'stop-opacity': '0.96' }),
-      svgEl('stop', { offset: '62%', 'stop-color': isDigraph ? '#FEF08A' : pal.domeTint, 'stop-opacity': '0.9' }),
-      svgEl('stop', { offset: '100%', 'stop-color': isDigraph ? '#FBBF24' : pal.bodyLight, 'stop-opacity': '0.88' }),
+    svgEl('linearGradient', { id: domeGradId, x1: '18%', y1: '5%', x2: '88%', y2: '95%' }, [
+      svgEl('stop', { offset: '0%', 'stop-color': stop0, 'stop-opacity': '0.92' }),
+      svgEl('stop', { offset: '55%', 'stop-color': stop1, 'stop-opacity': '0.88' }),
+      svgEl('stop', { offset: '100%', 'stop-color': stop2, 'stop-opacity': '0.86' }),
     ]),
     svgEl('radialGradient', { id: haloGradId, cx: '50%', cy: '50%', r: '50%' }, [
       svgEl('stop', { offset: '45%', 'stop-color': '#FDE047', 'stop-opacity': '0.62' }),
@@ -33819,16 +35124,16 @@ function buildMagicCap(graphemeId, options) {
     group.appendChild(svgEl('ellipse', {
       cx,
       cy,
-      rx: 56,
-      ry: 28,
+      rx: 64,
+      ry: 30,
       fill: `url(#${haloGradId})`,
       class: 'ab-team-halo',
     }));
     const sparkles = [
-      [cx - 46, cy - 10, 4.2],
-      [cx + 46, cy - 10, 4.2],
-      [cx - 38, cy + 14, 3.2],
-      [cx + 38, cy + 14, 3.2],
+      [cx - 56, cy - 12, 4.2],
+      [cx + 56, cy - 12, 4.2],
+      [cx - 50, cy + 12, 3.2],
+      [cx + 50, cy + 12, 3.2],
     ];
     for (const [sx, sy, sr] of sparkles) {
       group.appendChild(svgEl('path', {
@@ -33838,77 +35143,88 @@ function buildMagicCap(graphemeId, options) {
     }
   }
 
-  // Cap collar rim connecting dome to block head(s)
+  // Tall capsule path (rounded top corners, flush flat bottom at y = dy + dh = 66)
+  const capsulePath = `M ${dx} ${dy + dh} L ${dx} ${dy + dr} A ${dr} ${dr} 0 0 1 ${dx + dr} ${dy} L ${dx + dw - dr} ${dy} A ${dr} ${dr} 0 0 1 ${dx + dw} ${dy + dr} L ${dx + dw} ${dy + dh} Z`;
+
+  // Glass fill
+  group.appendChild(svgEl('path', {
+    d: capsulePath,
+    fill: `url(#${domeGradId})`,
+  }));
+
+  // Glossy curved white highlight streak on the left + subtle bottom glass lip
+  group.appendChild(svgEl('path', {
+    d: `M ${dx + 6} ${dy + dh - 7} L ${dx + 6} ${dy + dr + 1} A ${dr - 5} ${dr - 5} 0 0 1 ${dx + dr + 2} ${dy + 5}`,
+    fill: 'none',
+    stroke: 'rgba(255, 255, 255, 0.86)',
+    'stroke-width': '3.8',
+    'stroke-linecap': 'round',
+  }));
+  group.appendChild(svgEl('path', {
+    d: `M ${dx + 6} ${dy + dh - 3} L ${dx + dw - 6} ${dy + dh - 3}`,
+    fill: 'none',
+    stroke: 'rgba(255, 255, 255, 0.45)',
+    'stroke-width': '2',
+    'stroke-linecap': 'round',
+  }));
+
+  // 'c': Subtle dark-blue/slate zigzag glass crack in upper-left corner of dome
+  if (!isDigraph && pal.domeStyle === 'cracked') {
+    group.appendChild(svgEl('path', {
+      d: `M ${dx + 6} ${dy + 11} L ${dx + 14} ${dy + 15} L ${dx + 11} ${dy + 20} L ${dx + 18} ${dy + 24}
+          M ${dx + 14} ${dy + 15} L ${dx + 19} ${dy + 11}`,
+      fill: 'none',
+      stroke: '#334155',
+      'stroke-width': '1.8',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      opacity: '0.78',
+    }));
+  }
+
+  // Sleek outer glass rim + inner sky-blue/gold edge
+  group.appendChild(svgEl('path', {
+    d: capsulePath,
+    fill: 'none',
+    stroke: glassStroke,
+    'stroke-width': isDigraph ? '3.0' : '2.4',
+    'stroke-linejoin': 'round',
+  }));
+  group.appendChild(svgEl('path', {
+    d: capsulePath,
+    fill: 'none',
+    stroke: isDigraph ? '#B45309' : OUTLINE,
+    'stroke-width': '1.6',
+    'stroke-linejoin': 'round',
+    opacity: isDigraph ? '0.85' : '0.55',
+  }));
+
+  // Digraph golden collar rim connecting shared dome to both blocks
   if (isDigraph) {
     group.appendChild(svgEl('rect', {
-      x: 48,
-      y: 41,
-      width: 88,
-      height: 8,
-      rx: 4,
+      x: dx - 2,
+      y: dy + dh - 4,
+      width: dw + 4,
+      height: 6,
+      rx: 3,
       fill: '#F59E0B',
       stroke: OUTLINE,
-      'stroke-width': '2.2',
-    }));
-  } else {
-    group.appendChild(svgEl('rect', {
-      x: 40,
-      y: 41,
-      width: 32,
-      height: 8,
-      rx: 4,
-      fill: pal.bodyDark,
-      stroke: OUTLINE,
-      'stroke-width': '2.2',
+      'stroke-width': '1.8',
     }));
   }
 
-  // Dome bubble
-  if (isDigraph) {
-    group.appendChild(svgEl('rect', {
-      x: 50,
-      y: 4,
-      width: 84,
-      height: 40,
-      rx: 20,
-      fill: `url(#${domeGradId})`,
-      stroke: '#D97706',
-      'stroke-width': '2.8',
-    }));
-    // Glossy shine
-    group.appendChild(svgEl('path', {
-      d: 'M 62 12 Q 86 7 110 11',
-      fill: 'none',
-      stroke: 'rgba(255, 255, 255, 0.85)',
-      'stroke-width': '3.5',
-      'stroke-linecap': 'round',
-    }));
-  } else {
-    group.appendChild(svgEl('circle', {
-      cx,
-      cy,
-      r: 20.5,
-      fill: `url(#${domeGradId})`,
-      stroke: OUTLINE,
-      'stroke-width': '2.6',
-    }));
-    // Glossy shine
-    group.appendChild(svgEl('path', {
-      d: `M ${cx - 11} ${cy - 10} Q ${cx - 4} ${cy - 15.5} ${cx + 5} ${cy - 13}`,
-      fill: 'none',
-      stroke: 'rgba(255, 255, 255, 0.85)',
-      'stroke-width': '3.2',
-      'stroke-linecap': 'round',
-    }));
-  }
-
-  // Clean lowercase glyph inside dome
+  // Clean bold black lowercase glyph inside dome
   group.appendChild(buildDomeLetterGlyph(graphemeId, cx, cy, isDigraph));
+
+  // Top hats perched on top of the glass dome (for single characters m, r, t, u, v)
+  if (!isDigraph && pal.hat) {
+    group.appendChild(buildTopHat(pal.hat, cx, dy));
+  }
 
   // Optional uppercase hint badge in top-right corner of the dome
   if (showUpper) {
-    const badgeX = isDigraph ? 129 : 74;
-    const badgeY = 9;
+    const badgeX = isDigraph ? dx + dw - 6 : dx + dw - 4;
+    const badgeY = dy + 4;
     const badgeW = isDigraph ? 22 : 16;
     const upperText = graphemeId.toUpperCase();
     group.appendChild(svgEl('rect', {
@@ -34011,7 +35327,7 @@ function createAlphablock(graphemeId, options = {}) {
 
   const svg = svgEl('svg', {
     class: 'ab-svg',
-    viewBox: isDigraph ? '0 0 184 156' : '0 0 112 156',
+    viewBox: isDigraph ? '0 0 184 166' : '0 0 120 166',
     'aria-hidden': 'true',
     focusable: 'false',
   });
@@ -34023,33 +35339,33 @@ function createAlphablock(graphemeId, options = {}) {
     const rightPal = CHARACTER_PALETTE[rightChar] || CHARACTER_PALETTE.s;
 
     // Outer arms (for holding hands with neighbors in a word row)
-    svg.appendChild(buildArm('left', 'relaxed', leftPal, 18, 86, 8, 99));
-    svg.appendChild(buildArm('left', 'extended', leftPal, 18, 86, 4, 86));
-    svg.appendChild(buildArm('right', 'relaxed', rightPal, 166, 86, 176, 99));
-    svg.appendChild(buildArm('right', 'extended', rightPal, 166, 86, 180, 86));
+    svg.appendChild(buildArm('left', 'relaxed', leftPal, 18, 100, 8, 113));
+    svg.appendChild(buildArm('left', 'extended', leftPal, 18, 100, 4, 100));
+    svg.appendChild(buildArm('right', 'relaxed', rightPal, 166, 100, 176, 113));
+    svg.appendChild(buildArm('right', 'extended', rightPal, 166, 100, 180, 100));
 
     // Left and right buddy figures
     svg.appendChild(buildCharacterFigure(leftChar, {
-      bx: 18, by: 48, bw: 64, bh: 74, rx: 14, cx: 50, cy: 83,
-      eyeSpread: 11.5, legSpread: 13, uid: `${uid}-l`, flairScale: 0.9,
+      bx: 18, by: 66, bw: 64, bh: 66, rx: 12, cx: 50, cy: 99,
+      eyeSpread: 11.5, legSpread: 13, footY: 151, uid: `${uid}-l`, flairScale: 0.88, digraphSide: 'left',
     }));
     svg.appendChild(buildCharacterFigure(rightChar, {
-      bx: 102, by: 48, bw: 64, bh: 74, rx: 14, cx: 134, cy: 83,
-      eyeSpread: 11.5, legSpread: 13, uid: `${uid}-r`, flairScale: 0.9,
+      bx: 102, by: 66, bw: 64, bh: 66, rx: 12, cx: 134, cy: 99,
+      eyeSpread: 11.5, legSpread: 13, footY: 151, uid: `${uid}-r`, flairScale: 0.88, digraphSide: 'right',
     }));
 
     // Permanently clasped middle hands + golden team spark
-    svg.appendChild(buildArm('right', 'mid-clasp', leftPal, 82, 86, 91, 86));
-    svg.appendChild(buildArm('left', 'mid-clasp', rightPal, 102, 86, 93, 86));
+    svg.appendChild(buildArm('right', 'mid-clasp', leftPal, 82, 100, 91, 100));
+    svg.appendChild(buildArm('left', 'mid-clasp', rightPal, 102, 100, 93, 100));
     svg.appendChild(svgEl('circle', {
       cx: 92,
-      cy: 86,
+      cy: 100,
       r: 7,
       fill: '#FDE047',
       opacity: '0.65',
     }));
     svg.appendChild(svgEl('path', {
-      d: 'M 92 78 L 93.8 84.2 L 100 86 L 93.8 87.8 L 92 94 L 90.2 87.8 L 84 86 L 90.2 84.2 Z',
+      d: 'M 92 92 L 93.8 98.2 L 100 100 L 93.8 101.8 L 92 108 L 90.2 101.8 L 84 100 L 90.2 98.2 Z',
       fill: '#F59E0B',
       stroke: '#FEF9C3',
       'stroke-width': '1',
@@ -34066,24 +35382,29 @@ function createAlphablock(graphemeId, options = {}) {
     const pal = CHARACTER_PALETTE[normalized] || CHARACTER_PALETTE.s;
 
     // Left & right arms (relaxed + extended poses)
-    svg.appendChild(buildArm('left', 'relaxed', pal, 20, 84, 9, 98));
-    svg.appendChild(buildArm('left', 'extended', pal, 20, 84, 4, 84));
-    svg.appendChild(buildArm('right', 'relaxed', pal, 92, 84, 103, 98));
-    svg.appendChild(buildArm('right', 'extended', pal, 92, 84, 108, 84));
+    svg.appendChild(buildArm('left', 'relaxed', pal, 24, 102, 12, 115));
+    svg.appendChild(buildArm('left', 'extended', pal, 24, 102, 4, 102));
+    svg.appendChild(buildArm('right', 'relaxed', pal, 96, 102, 108, 115));
+    svg.appendChild(buildArm('right', 'extended', pal, 96, 102, 116, 102));
 
-    // Character body, legs, flair & face
-    svg.appendChild(buildCharacterFigure(normalized, {
-      bx: 20, by: 46, bw: 72, bh: 76, rx: 16, cx: 56, cy: 82,
-      eyeSpread: 13, legSpread: 15, uid,
-    }));
-
-    // Magic Cap dome
-    svg.appendChild(buildMagicCap(normalized, {
+    const domeEl = buildMagicCap(normalized, {
       isDigraph: false,
       showUpper,
       showTeamHalo: false,
       uid,
-    }));
+    });
+    const figureEl = buildCharacterFigure(normalized, {
+      bx: 24, by: 66, bw: 72, bh: 68, rx: 14, cx: 60, cy: 100,
+      eyeSpread: 13.5, legSpread: 15, footY: 151, uid,
+    });
+
+    if (normalized === 'g' || normalized === 'q') {
+      svg.appendChild(domeEl);
+      svg.appendChild(figureEl);
+    } else {
+      svg.appendChild(figureEl);
+      svg.appendChild(domeEl);
+    }
   }
 
   el.appendChild(svg);
@@ -34281,7 +35602,6 @@ function renderBlockRow(container, graphemeIds, options = {}) {
     },
   };
 }
-
 
 return {
   CHARACTER_PALETTE,
@@ -35745,6 +37065,7 @@ const PHONEME_SPECS = {
     id: 's',
     ipa: '/s/',
     ttsScript: 'sss',
+    expressiveScript: 'sss!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Gentle snake hiss through closed teeth — pure air, no "suh"!'
   },
@@ -35752,6 +37073,7 @@ const PHONEME_SPECS = {
     id: 'a',
     ipa: '/æ/',
     ttsScript: 'aah',
+    expressiveScript: 'aah!',
     synthType: 'short_vowel',
     coachTip: 'Short, bright open /a/ as in apple and ant.'
   },
@@ -35759,6 +37081,7 @@ const PHONEME_SPECS = {
     id: 't',
     ipa: '/t/',
     ttsScript: 't',
+    expressiveScript: 'tuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Tiny crisp tongue-tip tap — no "tuh"!'
   },
@@ -35766,6 +37089,7 @@ const PHONEME_SPECS = {
     id: 'p',
     ipa: '/p/',
     ttsScript: 'p',
+    expressiveScript: 'puh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Soft lip puff of air — whisper quiet, no "puh"!'
   },
@@ -35773,6 +37097,7 @@ const PHONEME_SPECS = {
     id: 'i',
     ipa: '/ɪ/',
     ttsScript: 'ih',
+    expressiveScript: 'ih!',
     synthType: 'short_vowel',
     coachTip: 'Short, quick /i/ as in igloo and pin.'
   },
@@ -35780,6 +37105,7 @@ const PHONEME_SPECS = {
     id: 'n',
     ipa: '/n/',
     ttsScript: 'nnn',
+    expressiveScript: 'nnn!',
     synthType: 'nasal',
     coachTip: 'Tongue behind top teeth, hum softly through the nose — no "nuh"!'
   },
@@ -35787,6 +37113,7 @@ const PHONEME_SPECS = {
     id: 'm',
     ipa: '/m/',
     ttsScript: 'mmm',
+    expressiveScript: 'mmm!',
     synthType: 'nasal',
     coachTip: 'Lips closed gently, tasty "mmm" hum — no "muh"!'
   },
@@ -35794,6 +37121,7 @@ const PHONEME_SPECS = {
     id: 'd',
     ipa: '/d/',
     ttsScript: 'd',
+    expressiveScript: 'duh!',
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced tongue tap — short and snappy, no "duh"!'
   },
@@ -35801,6 +37129,7 @@ const PHONEME_SPECS = {
     id: 'g',
     ipa: '/ɡ/',
     ttsScript: 'g',
+    expressiveScript: 'guh!',
     synthType: 'voiced_stop',
     coachTip: 'Quick throat bounce — clipped clean, no "guh"!'
   },
@@ -35808,6 +37137,7 @@ const PHONEME_SPECS = {
     id: 'o',
     ipa: '/ɒ/',
     ttsScript: 'oh',
+    expressiveScript: 'oh!',
     synthType: 'short_vowel',
     coachTip: 'Round open /o/ as in octopus and hot.'
   },
@@ -35815,6 +37145,7 @@ const PHONEME_SPECS = {
     id: 'c',
     ipa: '/k/',
     ttsScript: 'k',
+    expressiveScript: 'kuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — same sound as k, no "cuh"!'
   },
@@ -35822,6 +37153,7 @@ const PHONEME_SPECS = {
     id: 'k',
     ipa: '/k/',
     ttsScript: 'k',
+    expressiveScript: 'kuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — pure air burst, no "kuh"!'
   },
@@ -35829,6 +37161,7 @@ const PHONEME_SPECS = {
     id: 'e',
     ipa: '/ɛ/',
     ttsScript: 'eh',
+    expressiveScript: 'eh!',
     synthType: 'short_vowel',
     coachTip: 'Short relaxed /e/ as in egg and bed.'
   },
@@ -35836,6 +37169,7 @@ const PHONEME_SPECS = {
     id: 'u',
     ipa: '/ʌ/',
     ttsScript: 'uh',
+    expressiveScript: 'uh!',
     synthType: 'short_vowel',
     coachTip: 'Short bouncy /u/ as in umbrella and cup.'
   },
@@ -35843,6 +37177,7 @@ const PHONEME_SPECS = {
     id: 'r',
     ipa: '/r/',
     ttsScript: 'rrr',
+    expressiveScript: 'rrr!',
     synthType: 'liquid',
     coachTip: 'Smooth curled-tongue "rrr" — avoid turning it into "ruh"!'
   },
@@ -35850,6 +37185,7 @@ const PHONEME_SPECS = {
     id: 'h',
     ipa: '/h/',
     ttsScript: 'hhh',
+    expressiveScript: 'hhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Warm quiet breath out like misting a mirror — no "huh"!'
   },
@@ -35857,6 +37193,7 @@ const PHONEME_SPECS = {
     id: 'b',
     ipa: '/b/',
     ttsScript: 'b',
+    expressiveScript: 'buh!',
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced lip pop — crisp and clipped, no "buh"!'
   },
@@ -35864,6 +37201,7 @@ const PHONEME_SPECS = {
     id: 'f',
     ipa: '/f/',
     ttsScript: 'fff',
+    expressiveScript: 'fff!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Top teeth lightly on bottom lip, blow soft air — no "fuh"!'
   },
@@ -35871,6 +37209,7 @@ const PHONEME_SPECS = {
     id: 'l',
     ipa: '/l/',
     ttsScript: 'lll',
+    expressiveScript: 'lll!',
     synthType: 'liquid',
     coachTip: 'Tip of tongue on ridge behind teeth, smooth "lll" — no "luh"!'
   },
@@ -35878,6 +37217,7 @@ const PHONEME_SPECS = {
     id: 'j',
     ipa: '/dʒ/',
     ttsScript: 'j',
+    expressiveScript: 'juh!',
     synthType: 'voiced_affricate',
     coachTip: 'Crisp voiced /j/ burst as in jam — keep it short, no "juh"!'
   },
@@ -35885,6 +37225,7 @@ const PHONEME_SPECS = {
     id: 'v',
     ipa: '/v/',
     ttsScript: 'vvv',
+    expressiveScript: 'vvv!',
     synthType: 'voiced_fricative',
     coachTip: 'Teeth on lip like f, add a gentle buzz — no "vuh"!'
   },
@@ -35892,6 +37233,7 @@ const PHONEME_SPECS = {
     id: 'w',
     ipa: '/w/',
     ttsScript: 'wuh',
+    expressiveScript: 'wuh!',
     synthType: 'glide',
     coachTip: 'Tight round lips gliding open quickly — keep it light!'
   },
@@ -35899,6 +37241,7 @@ const PHONEME_SPECS = {
     id: 'x',
     ipa: '/ks/',
     ttsScript: 'ks',
+    expressiveScript: 'ks!',
     synthType: 'unvoiced_affricate',
     coachTip: 'Two fast friends together: crisp /k/ plus /s/ hiss!'
   },
@@ -35906,6 +37249,7 @@ const PHONEME_SPECS = {
     id: 'y',
     ipa: '/j/',
     ttsScript: 'yuh',
+    expressiveScript: 'yuh!',
     synthType: 'glide',
     coachTip: 'Quick high tongue glide as in yellow — keep the tail short!'
   },
@@ -35913,6 +37257,7 @@ const PHONEME_SPECS = {
     id: 'z',
     ipa: '/z/',
     ttsScript: 'zzz',
+    expressiveScript: 'zzz!',
     synthType: 'voiced_fricative',
     coachTip: 'Buzzy bee sound with closed teeth — no "zuh"!'
   },
@@ -35922,6 +37267,7 @@ const PHONEME_SPECS = {
     id: 'qu',
     ipa: '/kw/',
     ttsScript: 'kw',
+    expressiveScript: 'kwuh!',
     synthType: 'stop_glide',
     coachTip: 'Crisp /k/ burst flowing right into a /w/ lip glide!'
   },
@@ -35929,6 +37275,7 @@ const PHONEME_SPECS = {
     id: 'sh',
     ipa: '/ʃ/',
     ttsScript: 'shh',
+    expressiveScript: 'shhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Soft rounded-lips "shhh" hush — no vowel at the end!'
   },
@@ -35936,6 +37283,7 @@ const PHONEME_SPECS = {
     id: 'ch',
     ipa: '/tʃ/',
     ttsScript: 'ch',
+    expressiveScript: 'chuh!',
     synthType: 'unvoiced_affricate',
     coachTip: 'Train-chug burst: crisp /t/ straight into tight /sh/!'
   },
@@ -35943,6 +37291,7 @@ const PHONEME_SPECS = {
     id: 'th',
     ipa: '/θ/',
     ttsScript: 'thh',
+    expressiveScript: 'thhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Tongue tip gently between teeth, soft air stream as in thin.'
   },
@@ -35950,6 +37299,7 @@ const PHONEME_SPECS = {
     id: 'ck',
     ipa: '/k/',
     ttsScript: 'k',
+    expressiveScript: 'kuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Two letters, one crisp /k/ burst as in duck!'
   },
@@ -35957,6 +37307,7 @@ const PHONEME_SPECS = {
     id: 'ng',
     ipa: '/ŋ/',
     ttsScript: 'nng',
+    expressiveScript: 'nggg!',
     synthType: 'nasal',
     coachTip: 'Back-of-tongue nasal ring as in ring and song — no hard g!'
   },
@@ -35964,6 +37315,7 @@ const PHONEME_SPECS = {
     id: 'ee',
     ipa: '/iː/',
     ttsScript: 'eee',
+    expressiveScript: 'eee!',
     synthType: 'long_vowel',
     coachTip: 'Happy smiling long /ee/ as in bee and tree!'
   },
@@ -35971,6 +37323,7 @@ const PHONEME_SPECS = {
     id: 'oo',
     ipa: '/uː/',
     ttsScript: 'ooo',
+    expressiveScript: 'ooo!',
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and spoon!'
   },
@@ -35980,6 +37333,7 @@ const PHONEME_SPECS = {
     id: 'th_unvoiced',
     ipa: '/θ/',
     ttsScript: 'thh',
+    expressiveScript: 'thhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Quiet airy tongue-between-teeth /th/ as in thumb and moth.'
   },
@@ -35987,6 +37341,7 @@ const PHONEME_SPECS = {
     id: 'th_voiced',
     ipa: '/ð/',
     ttsScript: 'thzz',
+    expressiveScript: 'thhh!',
     synthType: 'voiced_fricative',
     coachTip: 'Tickly buzzy tongue-between-teeth /th/ as in this and that.'
   },
@@ -35994,6 +37349,7 @@ const PHONEME_SPECS = {
     id: 'oo_long',
     ipa: '/uː/',
     ttsScript: 'ooo',
+    expressiveScript: 'ooo!',
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and zoo.'
   },
@@ -36001,6 +37357,7 @@ const PHONEME_SPECS = {
     id: 'oo_short',
     ipa: '/ʊ/',
     ttsScript: 'ooh',
+    expressiveScript: 'uuh!',
     synthType: 'short_vowel',
     coachTip: 'Short gentle /oo/ as in book and foot.'
   }
@@ -36041,7 +37398,7 @@ let masterGainCtx = null;
 let noiseBuffer = null;
 
 let muted = false;
-let phonemeMode = 'hybrid'; // 'hybrid' | 'synth' | 'tts'
+let phonemeMode = 'expressive'; // 'expressive' | 'hybrid' | 'synth' (legacy 'tts' -> 'expressive')
 let selectedVoiceURI = null;
 let duckFactor = 1.0;
 let duckSafetyTimer = null;
@@ -37082,8 +38439,9 @@ function isMuted() {
 }
 
 function setPhonemeMode(mode) {
-  if (mode === 'hybrid' || mode === 'synth' || mode === 'tts') {
-    phonemeMode = mode;
+  const normalized = mode === 'tts' ? 'expressive' : mode;
+  if (normalized === 'expressive' || normalized === 'hybrid' || normalized === 'synth') {
+    phonemeMode = normalized;
   }
 }
 
@@ -37209,12 +38567,12 @@ function playPhoneme(phonemeId, { stretch = false } = {}) {
   const spec = PHONEME_SPECS[phonemeId];
   if (!spec && !phonemeId) return Promise.resolve();
 
-  if (phonemeMode === 'tts' && spec) {
-    if (!isVoiceEnabled()) return Promise.resolve();
-    const synth = getSpeechSynthesis();
-    if (synth) {
-      return speakTextInternal(spec.ttsScript, { rate: stretch ? 0.65 : 0.95, pitch: 1.08 }, gen);
-    }
+  if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && spec && isVoiceEnabled()) {
+    return speakViaToddlerLabOrFallback(
+      spec.expressiveScript || spec.ttsScript,
+      { rate: stretch ? 0.85 : 0.96, pitch: 1.08 },
+      gen
+    );
   }
 
   if (!isSfxEnabled()) return Promise.resolve();
@@ -37248,6 +38606,65 @@ async function playBlendSequence(
 
   stopAll();
   const gen = playbackGen;
+
+  if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && isVoiceEnabled()) {
+    if (!stretchedOnly) {
+      const expressiveGap = Math.min(gapMs, 180);
+      for (let i = 0; i < phonemeIds.length; i++) {
+        if (gen !== playbackGen) return;
+        onIndex(i);
+        await playPhoneme(phonemeIds[i], { stretch: false });
+        if (gen !== playbackGen) return;
+        if (i < phonemeIds.length - 1 && expressiveGap > 0) {
+          await waitCancelable(muted ? Math.min(expressiveGap, 120) : expressiveGap, gen);
+        }
+      }
+      if (gen !== playbackGen) return;
+      await waitCancelable(muted ? 100 : 180, gen);
+      if (gen !== playbackGen) return;
+
+      onSweep();
+      playSparkle();
+      for (let i = 0; i < phonemeIds.length; i++) {
+        if (gen !== playbackGen) return;
+        onIndex(i);
+        await waitCancelable(160, gen);
+      }
+      if (gen !== playbackGen) return;
+
+      if (speakWhole && wholeWord) {
+        await waitCancelable(muted ? 80 : 140, gen);
+        if (gen !== playbackGen) return;
+        onWord(wholeWord);
+        const spokenWord = String(wholeWord).endsWith('!') ? wholeWord : `${wholeWord}!`;
+        await speakWord(spokenWord);
+      }
+      return;
+    }
+
+    onSweep();
+    for (let i = 0; i < phonemeIds.length; i++) {
+      if (gen !== playbackGen) return;
+      onIndex(i);
+      await playPhoneme(phonemeIds[i], { stretch: true });
+      if (gen !== playbackGen) return;
+      if (i < phonemeIds.length - 1) {
+        await waitCancelable(50, gen);
+      }
+    }
+    if (gen !== playbackGen) return;
+
+    if (!speakWhole && wholeWord) {
+      playSparkle();
+    } else if (speakWhole && wholeWord) {
+      await waitCancelable(muted ? 80 : 140, gen);
+      if (gen !== playbackGen) return;
+      onWord(wholeWord);
+      const spokenWord = String(wholeWord).endsWith('!') ? wholeWord : `${wholeWord}!`;
+      await speakWord(spokenWord);
+    }
+    return;
+  }
 
   if (!stretchedOnly) {
     for (let i = 0; i < phonemeIds.length; i++) {
@@ -37479,6 +38896,7 @@ function playTapUI() {
 
 return {
   PHONEME_SPECS,
+  isVoiceEnabled,
   unlock,
   setMuted,
   isMuted,
@@ -37541,6 +38959,7 @@ const {
 
 const {
   PHONEME_SPECS,
+  isVoiceEnabled,
   unlock,
   setMuted,
   isMuted,
@@ -37608,7 +39027,7 @@ const LEITNER_INTERVALS_MS = [
 
 const DEFAULT_SETTINGS = {
   muted: false,
-  phonemeMode: 'hybrid',
+  phonemeMode: 'expressive',
   voiceURI: '',
   showUpperHints: false,
   gentleSpellHints: true,
@@ -37639,6 +39058,10 @@ function loadState() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
     const parsed = JSON.parse(raw);
+    const mergedSettings = { ...base.settings, ...(parsed.settings || {}) };
+    if (mergedSettings.phonemeMode === 'tts') {
+      mergedSettings.phonemeMode = 'expressive';
+    }
     return {
       ...base,
       ...parsed,
@@ -37651,7 +39074,7 @@ function loadState() {
         words: { ...(parsed.leitner?.words || {}) },
         graphemes: { ...(parsed.leitner?.graphemes || {}) },
       },
-      settings: { ...base.settings, ...(parsed.settings || {}) },
+      settings: mergedSettings,
     };
   } catch {
     return base;
@@ -37897,10 +39320,41 @@ function nextToken() {
 
 function syncAudioSettings() {
   setMuted(Boolean(state.settings.muted));
-  setPhonemeMode(state.settings.phonemeMode || 'hybrid');
+  setPhonemeMode(state.settings.phonemeMode || 'expressive');
   if (state.settings.voiceURI) {
     setVoiceURI(state.settings.voiceURI);
   }
+}
+
+function getExpressiveSound(graphemeOrPhonemeId) {
+  const pId = getPhonemeId(graphemeOrPhonemeId);
+  const spec = (PHONEME_SPECS && (PHONEME_SPECS[pId] || PHONEME_SPECS[graphemeOrPhonemeId])) || null;
+  return (spec && (spec.expressiveScript || spec.ttsScript)) || String(graphemeOrPhonemeId || '');
+}
+
+function isExpressiveOrHybridPromptMode() {
+  const mode = state.settings.phonemeMode || 'expressive';
+  return mode !== 'synth' && isVoiceEnabled();
+}
+
+function updateGuideText(elementId, text) {
+  const el = document.getElementById(elementId);
+  if (el) el.textContent = text;
+}
+
+function openHowTo() {
+  unlock();
+  playTapUI();
+  const modal = document.getElementById('al-howto-modal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.getElementById('btn-al-howto-close')?.focus();
+}
+
+function closeHowTo() {
+  stopAll();
+  const modal = document.getElementById('al-howto-modal');
+  if (modal) modal.hidden = true;
 }
 
 function getTotalStars() {
@@ -38143,6 +39597,7 @@ const meetState = {
   subMode: 'explore', // 'explore' | 'find'
   exploreIndex: 0,
   graphemes: [],
+  currentSampleWord: '',
   findQueue: [],
   findIndex: 0,
   findMisses: 0,
@@ -38231,6 +39686,8 @@ async function renderMeetExplore() {
     ? normalizeWordEntry(gObj.sampleWord)
     : substageWords.find((w) => w && w.graphemes.includes(gId));
 
+  meetState.currentSampleWord = (sampleEntry && sampleEntry.word) || '';
+
   if (sampleEntry && sampleEntry.word) {
     sampleRow.hidden = false;
     renderArtSafely(sampleArt, sampleEntry.artKey, sampleEntry.word, 42);
@@ -38246,6 +39703,7 @@ async function renderMeetExplore() {
   nextBtn.querySelector('span:first-child').textContent =
     meetState.exploreIndex >= list.length - 1 ? 'Play Find It!' : 'Next';
 
+  updateGuideText('meet-guide-text', `Tap "${gObj.label}" to hear its sound, then tap Next or try Find It!`);
   announce(`Meet block ${gObj.label}`);
   await playPhoneme(getPhonemeId(gId), { stretch: true });
 }
@@ -38263,6 +39721,7 @@ function startMeetFindRound() {
   document.getElementById('meet-complete-banner').hidden = true;
   document.getElementById('meet-find-choices').hidden = false;
   document.getElementById('meet-find-feedback').textContent = '';
+  updateGuideText('meet-guide-text', 'Listen closely, then tap the Alphablock that makes that sound!');
   presentMeetFindQuestion();
 }
 
@@ -38280,6 +39739,7 @@ async function presentMeetFindQuestion() {
 
   renderProgressDots('meet-find-progress', meetState.findQueue.length, meetState.findIndex);
   document.getElementById('meet-find-feedback').textContent = '';
+  updateGuideText('meet-guide-text', 'Listen closely, then tap the Alphablock that makes that sound!');
 
   const row = document.getElementById('meet-find-choices');
   row.innerHTML = '';
@@ -38306,7 +39766,12 @@ async function presentMeetFindQuestion() {
         document.getElementById('meet-find-feedback').textContent = `Yes! ${gObj.label}!`;
         announce(`Correct! ${gObj.label}`);
         await playSparkle();
-        await playPhoneme(getPhonemeId(targetId), { stretch: true });
+        if (token !== sessionToken) return;
+        if (isExpressiveOrHybridPromptMode()) {
+          await speakPrompt(`Yes! That's ${getExpressiveSound(targetId)}`);
+        } else {
+          await playPhoneme(getPhonemeId(targetId), { stretch: true });
+        }
         await delay(550);
         if (token !== sessionToken) return;
         meetState.findIndex += 1;
@@ -38321,15 +39786,23 @@ async function presentMeetFindQuestion() {
         setBlockState(blockEl, 'fizzle');
         document.getElementById('meet-find-feedback').textContent = `That one says "${gObj.label}". Listen again!`;
         announce(`That block says ${gObj.label}. Try again.`);
-        await playPhoneme(getPhonemeId(gId), { stretch: true });
+        if (isExpressiveOrHybridPromptMode()) {
+          const pickedSound = getExpressiveSound(gId).replace(/!+$/, '');
+          const targetSound = getExpressiveSound(targetId);
+          await speakPrompt(`That block says ${pickedSound}. Listen for ${targetSound}`);
+        } else {
+          await playPhoneme(getPhonemeId(gId), { stretch: true });
+        }
         if (token !== sessionToken) return;
         setBlockState(blockEl, 'idle');
 
         if (meetState.findMisses >= 2 && elementsById[targetId]) {
           setBlockState(elementsById[targetId], 'glow-hint');
-          await delay(250);
-          if (token === sessionToken) {
-            await playPhoneme(getPhonemeId(targetId), { stretch: true });
+          if (!isExpressiveOrHybridPromptMode()) {
+            await delay(250);
+            if (token === sessionToken) {
+              await playPhoneme(getPhonemeId(targetId), { stretch: true });
+            }
           }
         }
       }
@@ -38340,7 +39813,12 @@ async function presentMeetFindQuestion() {
 
   await delay(180);
   if (token !== sessionToken) return;
-  await playPhoneme(getPhonemeId(targetId), { stretch: true });
+  if (isExpressiveOrHybridPromptMode()) {
+    const targetSound = getExpressiveSound(targetId).replace(/!+$/, '');
+    await speakPrompt(`Can you find ${targetSound}?`);
+  } else {
+    await playPhoneme(getPhonemeId(targetId), { stretch: true });
+  }
 }
 
 async function completeMeetRound() {
@@ -38356,6 +39834,7 @@ async function completeMeetRound() {
   document.getElementById('meet-find-feedback').textContent = '';
   const banner = document.getElementById('meet-complete-banner');
   banner.hidden = false;
+  updateGuideText('meet-guide-text', 'Yay! Try Hold Hands & Spell or explore the Next Group!');
   announce('Round complete! You earned a star!');
   triggerConfetti();
 
@@ -38420,6 +39899,7 @@ async function presentSpellWord() {
   document.getElementById('spell-word-banner').hidden = true;
   document.getElementById('spell-feedback').textContent = 'Tap the blocks to build this word!';
   document.getElementById('btn-spell-undo').disabled = true;
+  updateGuideText('spell-guide-text', 'Tap a block for the glowing yellow stepping stone — or tap Sound By Sound for a hint!');
 
   const trayCount = Math.min(7, Math.max(5, entry.graphemes.length + 3));
   const rawTray = pickSpellTray(entry.word, state.currentSubstage, trayCount) || entry.graphemes;
@@ -38430,7 +39910,11 @@ async function presentSpellWord() {
 
   await delay(220);
   if (token === sessionToken) {
-    await speakWord(entry.word);
+    if (isExpressiveOrHybridPromptMode()) {
+      await speakPrompt(`Let's spell ${entry.word}!`);
+    } else {
+      await speakWord(entry.word);
+    }
   }
 }
 
@@ -38564,25 +40048,24 @@ async function celebrateSpellSuccess(token) {
 
   await playBlendSequence(spellState.entry.phonemes, spellState.entry.word, {
     gapMs: 140,
-    speakWhole: true,
+    speakWhole: false,
     onIndex: (idx) => {
       placedBlocks.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
     },
     onSweep: () => {
       placedBlocks.forEach((el) => setBlockState(el, 'active'));
     },
-    onWord: () => {
-      placedBlocks.forEach((el) => setBlockState(el, 'happy'));
-    },
   });
 
   if (token !== sessionToken) return;
+  placedBlocks.forEach((el) => setBlockState(el, 'happy'));
 
   document.getElementById('spell-magic-burst').hidden = false;
   document.getElementById('spell-sky-art').classList.add('is-celebrating');
   document.getElementById('spell-word-text').textContent = spellState.entry.word;
   document.getElementById('spell-word-banner').hidden = false;
   document.getElementById('spell-feedback').textContent = `Word Magic! You spelled "${spellState.entry.word}"!`;
+  updateGuideText('spell-guide-text', 'Word Magic! Tap Next Word to spell another!');
   announce(`Word Magic! You spelled ${spellState.entry.word}!`);
 
   if (!state.spelledWords.includes(spellState.entry.word)) {
@@ -38596,7 +40079,7 @@ async function celebrateSpellSuccess(token) {
   triggerConfetti();
 
   playWordMagic();
-  await delay(260);
+  await speakPrompt(`Word magic! You spelled ${spellState.entry.word}!`);
   if (token === sessionToken) playStarEarned();
 }
 
@@ -38661,6 +40144,7 @@ function presentReadWord() {
 
   const instructionEl = document.getElementById('read-instruction');
   instructionEl.textContent = 'Tap each block from left to right to sound out the word!';
+  updateGuideText('read-guide-text', 'Step 1: Tap each block from left to right to light up its gold dot.');
 
   const rowContainer = document.getElementById('read-blocks-row');
   rowContainer.innerHTML = '';
@@ -38769,6 +40253,7 @@ async function handleReadBlockTap(idx, token) {
       blendBtn.disabled = false;
       blendBtn.classList.add('is-ready');
       document.getElementById('read-instruction').textContent = 'Great sounding out! Now tap Blend!';
+      updateGuideText('read-guide-text', 'Step 2: All dots are gold! Tap Blend! or swipe across the blocks!');
       announce('All sounds ready! Tap Blend!');
     }
   } else {
@@ -38809,6 +40294,7 @@ async function soundOutAllReadBlocks() {
     blendBtn.disabled = false;
     blendBtn.classList.add('is-ready');
     document.getElementById('read-instruction').textContent = 'Now tap Blend!';
+    updateGuideText('read-guide-text', 'Step 2: All dots are gold! Tap Blend! or swipe across the blocks!');
   }
 }
 
@@ -38844,6 +40330,7 @@ async function triggerReadBlend() {
   readState.blended = true;
   document.getElementById('btn-read-hear-word').hidden = false;
   document.getElementById('read-instruction').textContent = 'Which picture matches the word you read?';
+  updateGuideText('read-guide-text', 'Step 3: Pictures are awake! Tap the picture that matches the word!');
   updateReadCloudReveal(true);
   announce('Pictures awake! Choose the matching picture.');
 }
@@ -38895,6 +40382,7 @@ async function handleReadChoicePick(choice, btn) {
     document.getElementById('read-success-word').textContent = readState.entry.word;
     document.getElementById('read-success-banner').hidden = false;
     document.getElementById('read-instruction').textContent = `Word Magic! You read "${readState.entry.word}"!`;
+    updateGuideText('read-guide-text', 'Great reading! Tap Next Word to keep going!');
     announce(`Correct! You read ${readState.entry.word}!`);
 
     if (!state.readWords.includes(readState.entry.word)) {
@@ -38908,7 +40396,7 @@ async function handleReadChoicePick(choice, btn) {
     triggerConfetti();
 
     playWordMagic();
-    await speakWord(readState.entry.word);
+    await speakPrompt(`Word magic! You read ${readState.entry.word}!`);
     if (token === sessionToken) playStarEarned();
   } else {
     readState.misses += 1;
@@ -38918,6 +40406,11 @@ async function handleReadChoicePick(choice, btn) {
 
     document.getElementById('read-instruction').textContent = 'Look closely at the letters and blend again!';
     announce('Look back at the letters and try again.');
+
+    if (isExpressiveOrHybridPromptMode()) {
+      await speakPrompt("Let's sound it out again!");
+      if (token !== sessionToken) return;
+    }
 
     await playBlendSequence(readState.entry.phonemes, readState.entry.word, {
       gapMs: 130,
@@ -38984,6 +40477,13 @@ function updateSandboxControls() {
   document.getElementById('btn-sandbox-magic').disabled = sandboxState.busy || len < 2;
   document.getElementById('btn-sandbox-undo').disabled = sandboxState.busy || len === 0;
   document.getElementById('btn-sandbox-clear').disabled = sandboxState.busy || len === 0;
+  if (len === 0) {
+    updateGuideText('sandbox-guide-text', 'Tap 2 to 6 blocks below to put them on the meadow, then tap Word Magic!');
+  } else if (len === 1) {
+    updateGuideText('sandbox-guide-text', 'Add at least 1 more block, then tap Word Magic!');
+  } else {
+    updateGuideText('sandbox-guide-text', 'Ready! Tap ✨ Word Magic! to blend your blocks together!');
+  }
 }
 
 function renderSandboxRow(linked, overrideIds) {
@@ -39158,7 +40658,7 @@ async function runSandboxMagic() {
   if (status === 'curated') {
     await playBlendSequence(phonemeIds, word, {
       gapMs: 130,
-      speakWhole: true,
+      speakWhole: false,
       onIndex: (idx) => {
         if (token !== sessionToken) return;
         els.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
@@ -39167,12 +40667,9 @@ async function runSandboxMagic() {
         if (token !== sessionToken) return;
         els.forEach((el) => setBlockState(el, 'active'));
       },
-      onWord: () => {
-        if (token !== sessionToken) return;
-        els.forEach((el) => setBlockState(el, 'happy'));
-      },
     });
     if (token !== sessionToken) return;
+    els.forEach((el) => setBlockState(el, 'happy'));
 
     sandboxState.lastCuratedWord = word;
     const artKey = res.artKey || res.entry?.artKey || word;
@@ -39193,9 +40690,9 @@ async function runSandboxMagic() {
     triggerConfetti();
 
     playWordMagic();
-    if (isNew) {
-      await delay(240);
-      if (token === sessionToken) playStarEarned();
+    await speakPrompt(`Word magic! ${word}!`);
+    if (isNew && token === sessionToken) {
+      playStarEarned();
     }
   } else if (
     status === 'bonus' ||
@@ -39205,7 +40702,7 @@ async function runSandboxMagic() {
   ) {
     await playBlendSequence(phonemeIds, word, {
       gapMs: 130,
-      speakWhole: true,
+      speakWhole: false,
       onIndex: (idx) => {
         if (token !== sessionToken) return;
         els.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
@@ -39214,18 +40711,16 @@ async function runSandboxMagic() {
         if (token !== sessionToken) return;
         els.forEach((el) => setBlockState(el, 'active'));
       },
-      onWord: () => {
-        if (token !== sessionToken) return;
-        els.forEach((el) => setBlockState(el, 'happy'));
-      },
     });
     if (token !== sessionToken) return;
+    els.forEach((el) => setBlockState(el, 'happy'));
 
     document.getElementById('sandbox-bonus-word').textContent = word;
     document.getElementById('sandbox-sky-bonus').hidden = false;
     document.getElementById('sandbox-magic-burst').hidden = false;
     announce(`Sparkly real word: ${word}!`);
     playSparkle();
+    await speakPrompt(`Word magic! ${word}!`);
   } else {
     // Nonword -> sound out -> comic pause -> playful fizzle, keep blocks on meadow!
     await playBlendSequence(phonemeIds, '', {
@@ -39253,7 +40748,10 @@ async function runSandboxMagic() {
     document.getElementById('sandbox-fizzle-puffs').hidden = false;
     announce('Playful fizzle! Swap a block to try another word.');
 
-    await delay(900);
+    await speakPrompt('Hmm, silly word! Swap a block and try again!');
+    if (token !== sessionToken) return;
+
+    await delay(250);
     if (token !== sessionToken) return;
     els.forEach((el) => setBlockState(el, 'idle'));
   }
@@ -39445,7 +40943,7 @@ function populateParentControls() {
   bandSelect.value = state.currentBand;
   populateSubstageOptions();
 
-  document.getElementById('parent-audio-mode').value = state.settings.phonemeMode || 'hybrid';
+  document.getElementById('parent-audio-mode').value = state.settings.phonemeMode || 'expressive';
   populateVoiceOptions();
 
   document.getElementById('toggle-upper').checked = Boolean(state.settings.showUpperHints);
@@ -39525,6 +41023,55 @@ function wireGlobalEvents() {
     });
   }
 
+  // How to Play modal triggers & controls
+  document.getElementById('btn-al-howto')?.addEventListener('click', openHowTo);
+  document.getElementById('btn-home-howto')?.addEventListener('click', openHowTo);
+  document.getElementById('btn-al-howto-close')?.addEventListener('click', () => {
+    playTapUI();
+    closeHowTo();
+  });
+
+  const howToModal = document.getElementById('al-howto-modal');
+  if (howToModal) {
+    howToModal.addEventListener('click', (e) => {
+      if (e.target === howToModal) {
+        playTapUI();
+        closeHowTo();
+      }
+    });
+    howToModal.querySelectorAll('[data-howto-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetMode = btn.dataset.howtoMode;
+        unlock();
+        playTapUI();
+        closeHowTo();
+        if (targetMode) showScreen(targetMode);
+      });
+    });
+  }
+
+  document.getElementById('btn-al-howto-read')?.addEventListener('click', () => {
+    unlock();
+    stopAll();
+    speakPrompt(
+      'Welcome to Alphaland! Start in Meet the Blocks to tap each Alphablock and hear its letter sound. ' +
+      'Next, try Hold Hands and Spell to build words on the glowing stepping stones. ' +
+      'In Read and Match, sound out each block left to right, then tap Blend to wake up the pictures. ' +
+      'Or explore Word Magic Meadow to mix your own words!'
+    );
+  });
+
+  // Live coaching strip speak-aloud buttons
+  alRoot.querySelectorAll('.al-guide-speak-btn[data-guide-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      unlock();
+      stopAll();
+      const targetEl = document.getElementById(btn.dataset.guideTarget);
+      const text = targetEl ? targetEl.textContent.trim() : '';
+      if (text) speakPrompt(text);
+    });
+  });
+
   // Home mode cards
   alRoot.querySelectorAll('.mode-card[data-mode]').forEach((card) => {
     card.addEventListener('click', () => {
@@ -39549,8 +41096,19 @@ function wireGlobalEvents() {
 
   document.getElementById('btn-meet-listen')?.addEventListener('click', () => {
     unlock();
+    stopAll();
     const gId = meetState.graphemes[meetState.exploreIndex];
-    if (gId) playPhoneme(getPhonemeId(gId), { stretch: true });
+    if (!gId) return;
+    if (isExpressiveOrHybridPromptMode()) {
+      const gObj = getGraphemeObj(gId);
+      const sound = getExpressiveSound(gId);
+      const phrase = meetState.currentSampleWord
+        ? `${sound} ${gObj.label} as in ${meetState.currentSampleWord}!`
+        : `${sound} ${gObj.cue || ''}`.trim();
+      speakPrompt(phrase);
+    } else {
+      playPhoneme(getPhonemeId(gId), { stretch: true });
+    }
   });
 
   document.getElementById('btn-meet-prev')?.addEventListener('click', () => {
@@ -39575,8 +41133,15 @@ function wireGlobalEvents() {
 
   document.getElementById('btn-meet-find-replay')?.addEventListener('click', () => {
     unlock();
+    stopAll();
     const targetId = meetState.findQueue[meetState.findIndex];
-    if (targetId) playPhoneme(getPhonemeId(targetId), { stretch: true });
+    if (!targetId) return;
+    if (isExpressiveOrHybridPromptMode()) {
+      const targetSound = getExpressiveSound(targetId).replace(/!+$/, '');
+      speakPrompt(`Can you find ${targetSound}?`);
+    } else {
+      playPhoneme(getPhonemeId(targetId), { stretch: true });
+    }
   });
 
   document.getElementById('btn-meet-go-spell')?.addEventListener('click', () => {
@@ -39695,10 +41260,18 @@ function wireGlobalEvents() {
     if (sandboxState.lastCuratedWord) speakWord(sandboxState.lastCuratedWord);
   });
 
-  // Keyboard shortcuts for Word Magic Meadow
+  // Keyboard shortcuts for How to Play modal & Word Magic Meadow
   const parentDialog = document.getElementById('parent-dialog');
   document.addEventListener('keydown', (e) => {
     if (!isAlphalandActive()) return;
+    const modal = document.getElementById('al-howto-modal');
+    if (modal && !modal.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeHowTo();
+      }
+      return;
+    }
     const voiceModal = document.getElementById('voice-settings-modal');
     if (voiceModal && !voiceModal.classList.contains('hidden')) return;
     if (currentView !== 'sandbox' || (parentDialog && parentDialog.open) || sandboxState.busy) return;
@@ -39784,11 +41357,11 @@ function applySettings() {
         }
       }
 
-      if (
-        typeof hs.alPhonemeMode === 'string' &&
-        (hs.alPhonemeMode === 'hybrid' || hs.alPhonemeMode === 'synth' || hs.alPhonemeMode === 'tts')
-      ) {
-        state.settings.phonemeMode = hs.alPhonemeMode;
+      if (typeof hs.alPhonemeMode === 'string') {
+        const normalizedMode = hs.alPhonemeMode === 'tts' ? 'expressive' : hs.alPhonemeMode;
+        if (normalizedMode === 'expressive' || normalizedMode === 'hybrid' || normalizedMode === 'synth') {
+          state.settings.phonemeMode = normalizedMode;
+        }
       }
       if (typeof hs.alShowUpperHints === 'boolean' && hs.alShowUpperHints !== state.settings.showUpperHints) {
         state.settings.showUpperHints = hs.alShowUpperHints;
@@ -39807,7 +41380,7 @@ function applySettings() {
     }
 
     ensureValidBandAndSubstage();
-    setPhonemeMode(state.settings.phonemeMode || 'hybrid');
+    setPhonemeMode(state.settings.phonemeMode || 'expressive');
     if (typeof syncMasterGain === 'function') {
       syncMasterGain();
     }
@@ -39831,6 +41404,7 @@ function open() {
 
 function stop() {
   nextToken();
+  closeHowTo();
   sandboxState.busy = false;
   meetState.findLocked = false;
   spellState.locked = false;
@@ -39888,6 +41462,8 @@ return {
   open,
   stop,
   applySettings,
+  openHowTo,
+  closeHowTo,
   getSubstagesForBand: getSubstagesForBandPublic,
   getProgressSummary,
   resetProgress,
