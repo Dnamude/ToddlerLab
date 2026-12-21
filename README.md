@@ -3431,21 +3431,76 @@
 #view-alphaland .star-counter {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 8px 16px;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 2px solid #FDE047;
-  font-weight: 800;
-  font-size: 1.05rem;
+  font-weight: 900;
+  font-size: 0.9rem;
   color: #854D0E;
-  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.18);
+  box-shadow: 0 3px 0 rgba(234, 179, 8, 0.25);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 #view-alphaland .star-counter__icon {
   color: #F59E0B;
-  font-size: 1.2rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+#view-alphaland .top-bar {
+  gap: 6px;
+}
+
+#view-alphaland .al-title-pill {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 720px) {
+  #view-alphaland:not(.al-home-active) .al-title-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  #view-alphaland .top-bar {
+    gap: 4px;
+  }
+  #view-alphaland .al-subhome-btn {
+    min-height: 34px;
+    padding: 0.22rem 0.62rem;
+    font-size: 0.82rem;
+    gap: 0.25rem;
+  }
+  #view-alphaland .al-title-pill {
+    min-height: 34px;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.84rem;
+  }
+  #view-alphaland .star-counter {
+    min-height: 34px;
+    padding: 3px 8px;
+    font-size: 0.82rem;
+    gap: 3px;
+  }
+  #view-alphaland .al-howto-top-btn,
+  #view-alphaland .options-quick-btn {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 0.22rem 0.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  #view-alphaland .top-bar .audio-vis-pill {
+    display: none;
+  }
 }
 
 /* ==================== PILL & CHUNKY BUTTONS (>= 56px hit target) ==================== */
@@ -8713,11 +8768,12 @@ const geminiTTS = {
         }
     },
 
-    async fetchAudio(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null) {
+    async fetchAudio(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, fallbackText = null) {
         const key = customKey || getApiKey();
         if (!key) throw new Error("No API key available");
         const cleanText = cleanSpokenText(text);
         if (!cleanText) return null;
+        const plainFallbackText = cleanSpokenText(fallbackText || text) || cleanText;
 
         const cacheKey = `${model}:${voice}:${cleanText}`;
 
@@ -8771,7 +8827,7 @@ const geminiTTS = {
                     id: 'gemini25-fallback',
                     model: 'gemini-2.5-flash-preview-tts',
                     body: {
-                        contents: [{ parts: [{ text: cleanText }] }],
+                        contents: [{ parts: [{ text: plainFallbackText }] }],
                         generationConfig: {
                             responseModalities: ["AUDIO"],
                             speechConfig: {
@@ -8897,7 +8953,7 @@ const geminiTTS = {
         }
     },
 
-    async play(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, onPlayStart = null, onPlayEnd = null) {
+    async play(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, onPlayStart = null, onPlayEnd = null, fallbackText = null) {
         this.stop();
         const myReqId = ++this.playReqId;
 
@@ -8970,7 +9026,7 @@ const geminiTTS = {
                 return;
             }
 
-            wavBuf = await this.fetchAudio(cleanText, model, voice, customKey);
+            wavBuf = await this.fetchAudio(cleanText, model, voice, customKey, fallbackText);
             if (!wavBuf || myReqId !== this.playReqId) {
                 if (myReqId === this.playReqId && typeof app !== 'undefined' && app.setSpeakingUI) {
                     app.setSpeakingUI(false);
@@ -10914,7 +10970,8 @@ const DEFAULT_SETTINGS = {
     alAutoSpeakBlendWord: true,
 
     _nbV2Upgraded: true,
-    _submenusV1Upgraded: true
+    _submenusV1Upgraded: true,
+    _alExpressiveV2Upgraded: true
 };
 
 const GAME_SETTINGS_KEYS = {
@@ -10976,6 +11033,15 @@ const app = {
                         parsed.numbersMax = parsed.maxNumber;
                     }
                     parsed._submenusV1Upgraded = true;
+                }
+                if (!parsed._alExpressiveV2Upgraded) {
+                    if (!parsed.alPhonemeMode || parsed.alPhonemeMode === 'hybrid' || parsed.alPhonemeMode === 'tts') {
+                        parsed.alPhonemeMode = 'expressive';
+                    }
+                    if (parsed.alAutoSpeakBlendWord === false) {
+                        parsed.alAutoSpeakBlendWord = true;
+                    }
+                    parsed._alExpressiveV2Upgraded = true;
                 }
                 return Object.assign({}, DEFAULT_SETTINGS, parsed);
             }
@@ -11241,7 +11307,7 @@ const app = {
         geminiTTS.warmUpView(viewName);
     },
 
-    speak(text, onStartCallback = null, onEndCallback = null) {
+    speak(text, onStartCallback = null, onEndCallback = null, opts = null) {
         const token = ++this.speechToken;
         let endFired = false;
         let fallbackTimer = null;
@@ -11274,11 +11340,16 @@ const app = {
             return;
         }
 
+        let geminiRaw = (opts && typeof opts.geminiText === 'string' && opts.geminiText.trim()) ? opts.geminiText : null;
+
         if (this.pendingGameIntro) {
             const intro = this.pendingGameIntro;
             this.pendingGameIntro = null;
             if (typeof text === 'string' && !text.trim().startsWith(intro)) {
                 text = `${intro} ${text}`;
+            }
+            if (geminiRaw && !geminiRaw.trim().startsWith(intro)) {
+                geminiRaw = `${intro} ${geminiRaw}`;
             }
         }
 
@@ -11312,7 +11383,11 @@ const app = {
         const estMs = Math.min(6000, 700 + Math.round((wordCount * 420) / rate));
 
         const key = getApiKey();
-        const cacheKey = `${getTtsModel()}:${getTtsVoice()}:${clean}`;
+        const activeModel = getTtsModel();
+        const geminiClean = (geminiRaw && /^gemini-3\.8/i.test(activeModel))
+            ? (cleanSpokenText(geminiRaw) || clean)
+            : clean;
+        const cacheKey = `${activeModel}:${getTtsVoice()}:${geminiClean}`;
         const isCached = key && geminiTTS.hasCached(cacheKey);
         const canUseGemini = key && (!geminiTTS.isCoolingDown() || isCached);
 
@@ -11337,7 +11412,7 @@ const app = {
                 fireEnd();
             };
 
-            geminiTTS.play(clean, getTtsModel(), getTtsVoice(), key, onGeminiStart, onGeminiEnd).catch((err) => {
+            geminiTTS.play(geminiClean, activeModel, getTtsVoice(), key, onGeminiStart, onGeminiEnd, clean).catch((err) => {
                 console.warn('Gemini TTS fallback to Device Voice:', err);
                 if (token === this.speechToken && !endFired) {
                     if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
@@ -32930,12 +33005,7 @@ function getWarmupPhrases() {
       out.push(s);
     }
   };
-  const coreExpressivePhonemes = [
-    'sss!', 'aah!', 'tuh!', 'puh!', 'ih!', 'nnn!', 'mmm!', 'duh!', 'guh!', 'oh!',
-    'kuh!', 'eh!', 'uh!', 'rrr!', 'hhh!', 'buh!', 'fff!', 'lll!', 'juh!', 'vvv!',
-    'wuh!', 'ks!', 'yuh!', 'zzz!', 'kwuh!', 'shhh!', 'chuh!', 'thhh!', 'nggg!',
-    'eee!', 'ooo!', 'uuh!'
-  ];
+  const coreExpressivePhonemes = ["/sː/","/æ/","/t/","/p/","/ɪ/","/nː/","/mː/","/d/","/ɡ/","/ɑ/","/k/","/ɛ/","/ʌ/","/ɹː/","/h/","/b/","/fː/","/lː/","/dʒ/","/vː/","/w/","/ks/","/j/","/zː/","/kw/","/ʃː/","/tʃ/","/θː/","/ŋː/","/iː/","/uː/","/ðː/","/ʊ/"];
   for (const script of coreExpressivePhonemes) {
     add(script);
   }
@@ -37065,7 +37135,8 @@ const PHONEME_SPECS = {
     id: 's',
     ipa: '/s/',
     ttsScript: 'sss',
-    expressiveScript: 'sss!',
+    expressiveScript: 'sss.',
+    geminiIpa: '/sː/',
     synthType: 'unvoiced_fricative',
     coachTip: 'Gentle snake hiss through closed teeth — pure air, no "suh"!'
   },
@@ -37073,7 +37144,8 @@ const PHONEME_SPECS = {
     id: 'a',
     ipa: '/æ/',
     ttsScript: 'aah',
-    expressiveScript: 'aah!',
+    expressiveScript: 'ah.',
+    geminiIpa: '/æ/',
     synthType: 'short_vowel',
     coachTip: 'Short, bright open /a/ as in apple and ant.'
   },
@@ -37081,7 +37153,8 @@ const PHONEME_SPECS = {
     id: 't',
     ipa: '/t/',
     ttsScript: 't',
-    expressiveScript: 'tuh!',
+    expressiveScript: 'tuh.',
+    geminiIpa: '/t/',
     synthType: 'unvoiced_stop',
     coachTip: 'Tiny crisp tongue-tip tap — no "tuh"!'
   },
@@ -37089,7 +37162,8 @@ const PHONEME_SPECS = {
     id: 'p',
     ipa: '/p/',
     ttsScript: 'p',
-    expressiveScript: 'puh!',
+    expressiveScript: 'puh.',
+    geminiIpa: '/p/',
     synthType: 'unvoiced_stop',
     coachTip: 'Soft lip puff of air — whisper quiet, no "puh"!'
   },
@@ -37097,7 +37171,8 @@ const PHONEME_SPECS = {
     id: 'i',
     ipa: '/ɪ/',
     ttsScript: 'ih',
-    expressiveScript: 'ih!',
+    expressiveScript: 'ih.',
+    geminiIpa: '/ɪ/',
     synthType: 'short_vowel',
     coachTip: 'Short, quick /i/ as in igloo and pin.'
   },
@@ -37105,7 +37180,8 @@ const PHONEME_SPECS = {
     id: 'n',
     ipa: '/n/',
     ttsScript: 'nnn',
-    expressiveScript: 'nnn!',
+    expressiveScript: 'nnn.',
+    geminiIpa: '/nː/',
     synthType: 'nasal',
     coachTip: 'Tongue behind top teeth, hum softly through the nose — no "nuh"!'
   },
@@ -37113,7 +37189,8 @@ const PHONEME_SPECS = {
     id: 'm',
     ipa: '/m/',
     ttsScript: 'mmm',
-    expressiveScript: 'mmm!',
+    expressiveScript: 'mmm.',
+    geminiIpa: '/mː/',
     synthType: 'nasal',
     coachTip: 'Lips closed gently, tasty "mmm" hum — no "muh"!'
   },
@@ -37121,7 +37198,8 @@ const PHONEME_SPECS = {
     id: 'd',
     ipa: '/d/',
     ttsScript: 'd',
-    expressiveScript: 'duh!',
+    expressiveScript: 'duh.',
+    geminiIpa: '/d/',
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced tongue tap — short and snappy, no "duh"!'
   },
@@ -37129,7 +37207,8 @@ const PHONEME_SPECS = {
     id: 'g',
     ipa: '/ɡ/',
     ttsScript: 'g',
-    expressiveScript: 'guh!',
+    expressiveScript: 'guh.',
+    geminiIpa: '/ɡ/',
     synthType: 'voiced_stop',
     coachTip: 'Quick throat bounce — clipped clean, no "guh"!'
   },
@@ -37137,7 +37216,8 @@ const PHONEME_SPECS = {
     id: 'o',
     ipa: '/ɒ/',
     ttsScript: 'oh',
-    expressiveScript: 'oh!',
+    expressiveScript: 'aw.',
+    geminiIpa: '/ɑ/',
     synthType: 'short_vowel',
     coachTip: 'Round open /o/ as in octopus and hot.'
   },
@@ -37145,7 +37225,8 @@ const PHONEME_SPECS = {
     id: 'c',
     ipa: '/k/',
     ttsScript: 'k',
-    expressiveScript: 'kuh!',
+    expressiveScript: 'kuh.',
+    geminiIpa: '/k/',
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — same sound as k, no "cuh"!'
   },
@@ -37153,7 +37234,8 @@ const PHONEME_SPECS = {
     id: 'k',
     ipa: '/k/',
     ttsScript: 'k',
-    expressiveScript: 'kuh!',
+    expressiveScript: 'kuh.',
+    geminiIpa: '/k/',
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — pure air burst, no "kuh"!'
   },
@@ -37161,7 +37243,8 @@ const PHONEME_SPECS = {
     id: 'e',
     ipa: '/ɛ/',
     ttsScript: 'eh',
-    expressiveScript: 'eh!',
+    expressiveScript: 'eh.',
+    geminiIpa: '/ɛ/',
     synthType: 'short_vowel',
     coachTip: 'Short relaxed /e/ as in egg and bed.'
   },
@@ -37169,7 +37252,8 @@ const PHONEME_SPECS = {
     id: 'u',
     ipa: '/ʌ/',
     ttsScript: 'uh',
-    expressiveScript: 'uh!',
+    expressiveScript: 'uh.',
+    geminiIpa: '/ʌ/',
     synthType: 'short_vowel',
     coachTip: 'Short bouncy /u/ as in umbrella and cup.'
   },
@@ -37177,7 +37261,8 @@ const PHONEME_SPECS = {
     id: 'r',
     ipa: '/r/',
     ttsScript: 'rrr',
-    expressiveScript: 'rrr!',
+    expressiveScript: 'rrr.',
+    geminiIpa: '/ɹː/',
     synthType: 'liquid',
     coachTip: 'Smooth curled-tongue "rrr" — avoid turning it into "ruh"!'
   },
@@ -37185,7 +37270,8 @@ const PHONEME_SPECS = {
     id: 'h',
     ipa: '/h/',
     ttsScript: 'hhh',
-    expressiveScript: 'hhh!',
+    expressiveScript: 'huh.',
+    geminiIpa: '/h/',
     synthType: 'unvoiced_fricative',
     coachTip: 'Warm quiet breath out like misting a mirror — no "huh"!'
   },
@@ -37193,7 +37279,8 @@ const PHONEME_SPECS = {
     id: 'b',
     ipa: '/b/',
     ttsScript: 'b',
-    expressiveScript: 'buh!',
+    expressiveScript: 'buh.',
+    geminiIpa: '/b/',
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced lip pop — crisp and clipped, no "buh"!'
   },
@@ -37201,7 +37288,8 @@ const PHONEME_SPECS = {
     id: 'f',
     ipa: '/f/',
     ttsScript: 'fff',
-    expressiveScript: 'fff!',
+    expressiveScript: 'fff.',
+    geminiIpa: '/fː/',
     synthType: 'unvoiced_fricative',
     coachTip: 'Top teeth lightly on bottom lip, blow soft air — no "fuh"!'
   },
@@ -37209,7 +37297,8 @@ const PHONEME_SPECS = {
     id: 'l',
     ipa: '/l/',
     ttsScript: 'lll',
-    expressiveScript: 'lll!',
+    expressiveScript: 'lll.',
+    geminiIpa: '/lː/',
     synthType: 'liquid',
     coachTip: 'Tip of tongue on ridge behind teeth, smooth "lll" — no "luh"!'
   },
@@ -37217,7 +37306,8 @@ const PHONEME_SPECS = {
     id: 'j',
     ipa: '/dʒ/',
     ttsScript: 'j',
-    expressiveScript: 'juh!',
+    expressiveScript: 'juh.',
+    geminiIpa: '/dʒ/',
     synthType: 'voiced_affricate',
     coachTip: 'Crisp voiced /j/ burst as in jam — keep it short, no "juh"!'
   },
@@ -37225,7 +37315,8 @@ const PHONEME_SPECS = {
     id: 'v',
     ipa: '/v/',
     ttsScript: 'vvv',
-    expressiveScript: 'vvv!',
+    expressiveScript: 'vvv.',
+    geminiIpa: '/vː/',
     synthType: 'voiced_fricative',
     coachTip: 'Teeth on lip like f, add a gentle buzz — no "vuh"!'
   },
@@ -37233,7 +37324,8 @@ const PHONEME_SPECS = {
     id: 'w',
     ipa: '/w/',
     ttsScript: 'wuh',
-    expressiveScript: 'wuh!',
+    expressiveScript: 'wuh.',
+    geminiIpa: '/w/',
     synthType: 'glide',
     coachTip: 'Tight round lips gliding open quickly — keep it light!'
   },
@@ -37241,7 +37333,8 @@ const PHONEME_SPECS = {
     id: 'x',
     ipa: '/ks/',
     ttsScript: 'ks',
-    expressiveScript: 'ks!',
+    expressiveScript: 'ks.',
+    geminiIpa: '/ks/',
     synthType: 'unvoiced_affricate',
     coachTip: 'Two fast friends together: crisp /k/ plus /s/ hiss!'
   },
@@ -37249,7 +37342,8 @@ const PHONEME_SPECS = {
     id: 'y',
     ipa: '/j/',
     ttsScript: 'yuh',
-    expressiveScript: 'yuh!',
+    expressiveScript: 'yuh.',
+    geminiIpa: '/j/',
     synthType: 'glide',
     coachTip: 'Quick high tongue glide as in yellow — keep the tail short!'
   },
@@ -37257,7 +37351,8 @@ const PHONEME_SPECS = {
     id: 'z',
     ipa: '/z/',
     ttsScript: 'zzz',
-    expressiveScript: 'zzz!',
+    expressiveScript: 'zzz.',
+    geminiIpa: '/zː/',
     synthType: 'voiced_fricative',
     coachTip: 'Buzzy bee sound with closed teeth — no "zuh"!'
   },
@@ -37267,7 +37362,8 @@ const PHONEME_SPECS = {
     id: 'qu',
     ipa: '/kw/',
     ttsScript: 'kw',
-    expressiveScript: 'kwuh!',
+    expressiveScript: 'kwuh.',
+    geminiIpa: '/kw/',
     synthType: 'stop_glide',
     coachTip: 'Crisp /k/ burst flowing right into a /w/ lip glide!'
   },
@@ -37275,7 +37371,8 @@ const PHONEME_SPECS = {
     id: 'sh',
     ipa: '/ʃ/',
     ttsScript: 'shh',
-    expressiveScript: 'shhh!',
+    expressiveScript: 'shh.',
+    geminiIpa: '/ʃː/',
     synthType: 'unvoiced_fricative',
     coachTip: 'Soft rounded-lips "shhh" hush — no vowel at the end!'
   },
@@ -37283,7 +37380,8 @@ const PHONEME_SPECS = {
     id: 'ch',
     ipa: '/tʃ/',
     ttsScript: 'ch',
-    expressiveScript: 'chuh!',
+    expressiveScript: 'ch.',
+    geminiIpa: '/tʃ/',
     synthType: 'unvoiced_affricate',
     coachTip: 'Train-chug burst: crisp /t/ straight into tight /sh/!'
   },
@@ -37291,7 +37389,8 @@ const PHONEME_SPECS = {
     id: 'th',
     ipa: '/θ/',
     ttsScript: 'thh',
-    expressiveScript: 'thhh!',
+    expressiveScript: 'th.',
+    geminiIpa: '/θː/',
     synthType: 'unvoiced_fricative',
     coachTip: 'Tongue tip gently between teeth, soft air stream as in thin.'
   },
@@ -37299,7 +37398,8 @@ const PHONEME_SPECS = {
     id: 'ck',
     ipa: '/k/',
     ttsScript: 'k',
-    expressiveScript: 'kuh!',
+    expressiveScript: 'kuh.',
+    geminiIpa: '/k/',
     synthType: 'unvoiced_stop',
     coachTip: 'Two letters, one crisp /k/ burst as in duck!'
   },
@@ -37307,7 +37407,8 @@ const PHONEME_SPECS = {
     id: 'ng',
     ipa: '/ŋ/',
     ttsScript: 'nng',
-    expressiveScript: 'nggg!',
+    expressiveScript: 'ng.',
+    geminiIpa: '/ŋː/',
     synthType: 'nasal',
     coachTip: 'Back-of-tongue nasal ring as in ring and song — no hard g!'
   },
@@ -37315,7 +37416,8 @@ const PHONEME_SPECS = {
     id: 'ee',
     ipa: '/iː/',
     ttsScript: 'eee',
-    expressiveScript: 'eee!',
+    expressiveScript: 'ee.',
+    geminiIpa: '/iː/',
     synthType: 'long_vowel',
     coachTip: 'Happy smiling long /ee/ as in bee and tree!'
   },
@@ -37323,7 +37425,8 @@ const PHONEME_SPECS = {
     id: 'oo',
     ipa: '/uː/',
     ttsScript: 'ooo',
-    expressiveScript: 'ooo!',
+    expressiveScript: 'oo.',
+    geminiIpa: '/uː/',
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and spoon!'
   },
@@ -37333,7 +37436,8 @@ const PHONEME_SPECS = {
     id: 'th_unvoiced',
     ipa: '/θ/',
     ttsScript: 'thh',
-    expressiveScript: 'thhh!',
+    expressiveScript: 'th.',
+    geminiIpa: '/θː/',
     synthType: 'unvoiced_fricative',
     coachTip: 'Quiet airy tongue-between-teeth /th/ as in thumb and moth.'
   },
@@ -37341,7 +37445,8 @@ const PHONEME_SPECS = {
     id: 'th_voiced',
     ipa: '/ð/',
     ttsScript: 'thzz',
-    expressiveScript: 'thhh!',
+    expressiveScript: 'th.',
+    geminiIpa: '/ðː/',
     synthType: 'voiced_fricative',
     coachTip: 'Tickly buzzy tongue-between-teeth /th/ as in this and that.'
   },
@@ -37349,7 +37454,8 @@ const PHONEME_SPECS = {
     id: 'oo_long',
     ipa: '/uː/',
     ttsScript: 'ooo',
-    expressiveScript: 'ooo!',
+    expressiveScript: 'oo.',
+    geminiIpa: '/uː/',
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and zoo.'
   },
@@ -37357,7 +37463,8 @@ const PHONEME_SPECS = {
     id: 'oo_short',
     ipa: '/ʊ/',
     ttsScript: 'ooh',
-    expressiveScript: 'uuh!',
+    expressiveScript: 'uh.',
+    geminiIpa: '/ʊ/',
     synthType: 'short_vowel',
     coachTip: 'Short gentle /oo/ as in book and foot.'
   }
@@ -38550,7 +38657,8 @@ function speakViaToddlerLabOrFallback(text, opts = {}, gen = playbackGen) {
       }
 
       try {
-        appRef.speak(str, null, finish);
+        const speakOpts = (opts && opts.geminiText) ? { geminiText: String(opts.geminiText) } : null;
+        appRef.speak(str, null, finish, speakOpts);
       } catch {
         finish();
       }
@@ -38570,7 +38678,7 @@ function playPhoneme(phonemeId, { stretch = false } = {}) {
   if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && spec && isVoiceEnabled()) {
     return speakViaToddlerLabOrFallback(
       spec.expressiveScript || spec.ttsScript,
-      { rate: stretch ? 0.85 : 0.96, pitch: 1.08 },
+      { rate: stretch ? 0.85 : 0.96, pitch: 1.08, geminiText: spec.geminiIpa || null },
       gen
     );
   }
@@ -38585,9 +38693,9 @@ function speakWord(word, { rate = 0.9, pitch = 1.08 } = {}) {
   return speakViaToddlerLabOrFallback(word, { rate, pitch }, gen);
 }
 
-function speakPrompt(text, { rate = 0.95, pitch = 1.06 } = {}) {
+function speakPrompt(text, { rate = 0.95, pitch = 1.06, geminiText = null } = {}) {
   const gen = playbackGen;
-  return speakViaToddlerLabOrFallback(text, { rate, pitch }, gen);
+  return speakViaToddlerLabOrFallback(text, { rate, pitch, geminiText }, gen);
 }
 
 async function playBlendSequence(
@@ -39332,6 +39440,12 @@ function getExpressiveSound(graphemeOrPhonemeId) {
   return (spec && (spec.expressiveScript || spec.ttsScript)) || String(graphemeOrPhonemeId || '');
 }
 
+function getGeminiIpaSound(graphemeOrPhonemeId) {
+  const pId = getPhonemeId(graphemeOrPhonemeId);
+  const spec = (PHONEME_SPECS && (PHONEME_SPECS[pId] || PHONEME_SPECS[graphemeOrPhonemeId])) || null;
+  return (spec && spec.geminiIpa) || getExpressiveSound(graphemeOrPhonemeId);
+}
+
 function isExpressiveOrHybridPromptMode() {
   const mode = state.settings.phonemeMode || 'expressive';
   return mode !== 'synth' && isVoiceEnabled();
@@ -39787,9 +39901,14 @@ async function presentMeetFindQuestion() {
         document.getElementById('meet-find-feedback').textContent = `That one says "${gObj.label}". Listen again!`;
         announce(`That block says ${gObj.label}. Try again.`);
         if (isExpressiveOrHybridPromptMode()) {
-          const pickedSound = getExpressiveSound(gId).replace(/!+$/, '');
-          const targetSound = getExpressiveSound(targetId);
-          await speakPrompt(`That block says ${pickedSound}. Listen for ${targetSound}`);
+          const pickedSound = getExpressiveSound(gId).replace(/[.!]+$/, '');
+          const targetSound = getExpressiveSound(targetId).replace(/[.!]+$/, '');
+          const pickedIpa = getGeminiIpaSound(gId);
+          const targetIpa = getGeminiIpaSound(targetId);
+          await speakPrompt(
+            `That block says ${pickedSound}. Listen for ${targetSound}.`,
+            { geminiText: `That block says ${pickedIpa}. Listen for ${targetIpa}.` }
+          );
         } else {
           await playPhoneme(getPhonemeId(gId), { stretch: true });
         }
@@ -39814,8 +39933,9 @@ async function presentMeetFindQuestion() {
   await delay(180);
   if (token !== sessionToken) return;
   if (isExpressiveOrHybridPromptMode()) {
-    const targetSound = getExpressiveSound(targetId).replace(/!+$/, '');
-    await speakPrompt(`Can you find ${targetSound}?`);
+    const targetSound = getExpressiveSound(targetId).replace(/[.!]+$/, '');
+    const targetIpa = getGeminiIpaSound(targetId);
+    await speakPrompt(`Can you find ${targetSound}?`, { geminiText: `Can you find ${targetIpa}?` });
   } else {
     await playPhoneme(getPhonemeId(targetId), { stretch: true });
   }
@@ -41101,11 +41221,15 @@ function wireGlobalEvents() {
     if (!gId) return;
     if (isExpressiveOrHybridPromptMode()) {
       const gObj = getGraphemeObj(gId);
-      const sound = getExpressiveSound(gId);
+      const sound = getExpressiveSound(gId).replace(/[.!]+$/, '');
+      const ipaSound = getGeminiIpaSound(gId);
       const phrase = meetState.currentSampleWord
-        ? `${sound} ${gObj.label} as in ${meetState.currentSampleWord}!`
-        : `${sound} ${gObj.cue || ''}`.trim();
-      speakPrompt(phrase);
+        ? `${sound}, as in ${meetState.currentSampleWord}.`
+        : `${sound}. ${gObj.cue || ''}`.trim();
+      const geminiPhrase = meetState.currentSampleWord
+        ? `${ipaSound}, as in ${meetState.currentSampleWord}.`
+        : `${ipaSound}. ${gObj.cue || ''}`.trim();
+      speakPrompt(phrase, { geminiText: geminiPhrase });
     } else {
       playPhoneme(getPhonemeId(gId), { stretch: true });
     }
@@ -41137,8 +41261,9 @@ function wireGlobalEvents() {
     const targetId = meetState.findQueue[meetState.findIndex];
     if (!targetId) return;
     if (isExpressiveOrHybridPromptMode()) {
-      const targetSound = getExpressiveSound(targetId).replace(/!+$/, '');
-      speakPrompt(`Can you find ${targetSound}?`);
+      const targetSound = getExpressiveSound(targetId).replace(/[.!]+$/, '');
+      const targetIpa = getGeminiIpaSound(targetId);
+      speakPrompt(`Can you find ${targetSound}?`, { geminiText: `Can you find ${targetIpa}?` });
     } else {
       playPhoneme(getPhonemeId(targetId), { stretch: true });
     }
