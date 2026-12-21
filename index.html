@@ -4634,6 +4634,394 @@
   100% { opacity: 0.2; transform: translateY(-22px) scale(1.25); }
 }
 
+/* ==================== TOP-BAR HOW TO PLAY BUTTON ==================== */
+#view-alphaland .al-howto-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.32rem 0.78rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 2px solid #CBD5E1;
+  box-shadow: 0 2px 0 #CBD5E1;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+}
+
+#view-alphaland .al-howto-top-btn:hover {
+  background: #F8FAFC;
+}
+
+#view-alphaland .al-howto-top-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #CBD5E1;
+}
+
+/* ==================== HOME QUICK-START GUIDE BAR ==================== */
+#view-alphaland .al-home-guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+#view-alphaland .al-home-guide-bar__tip {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.4;
+}
+
+#view-alphaland .al-home-guide-bar__tip strong {
+  color: #0F172A;
+  font-weight: 900;
+}
+
+#view-alphaland .al-howto-inline-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  #view-alphaland .al-home-guide-bar {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ==================== LIVE COACHING GUIDE STRIPS ==================== */
+#view-alphaland .al-guide-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px 7px 16px;
+  border-radius: 999px;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1.5px solid #E2E8F0;
+}
+
+#view-alphaland .al-guide-strip--standalone {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+#view-alphaland .al-guide-strip__text {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #334155;
+  line-height: 1.35;
+}
+
+#view-alphaland .al-guide-speak-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #CBD5E1;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+#view-alphaland .al-guide-speak-btn:hover {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+}
+
+#view-alphaland .al-guide-speak-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==================== HOW TO PLAY MODAL OVERLAY ==================== */
+#view-alphaland #al-howto-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top, 14px)) 14px max(14px, env(safe-area-inset-bottom, 14px));
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+#view-alphaland .al-howto-sheet {
+  width: 100%;
+  max-width: 820px;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #FFFFFF;
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  color: var(--ink);
+}
+
+#view-alphaland .al-howto-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 22px;
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+  border-bottom: 2px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#view-alphaland .al-howto-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+#view-alphaland .al-howto-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#view-alphaland .al-howto-read-btn,
+#view-alphaland .al-howto-close-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.94rem;
+}
+
+#view-alphaland .al-howto-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#view-alphaland .al-howto-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #FFE4E6 0%, #FEF9C3 50%, #DCFCE7 100%);
+  border: 2px solid #FDE047;
+}
+
+#view-alphaland .al-howto-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+#view-alphaland .al-howto-arrow {
+  font-weight: 900;
+  color: #64748B;
+}
+
+#view-alphaland .al-howto-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  #view-alphaland .al-howto-modes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#view-alphaland .al-howto-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #F8FAFC;
+  border: 2.5px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-card--meet { background: #FFF1F2; border-color: #FDA4AF; }
+#view-alphaland .al-howto-card--spell { background: #FFF7ED; border-color: #FDBA74; }
+#view-alphaland .al-howto-card--read { background: #FEFCE8; border-color: #FDE047; }
+#view-alphaland .al-howto-card--sandbox { background: #F0FDF4; border-color: #86EFAC; }
+
+#view-alphaland .al-howto-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#view-alphaland .al-howto-card__icon {
+  font-size: 1.4rem;
+}
+
+#view-alphaland .al-howto-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.42;
+  flex: 1;
+}
+
+#view-alphaland .al-howto-try-btn {
+  align-self: flex-start;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+}
+
+#view-alphaland .al-howto-section-heading {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+#view-alphaland .al-howto-bands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  #view-alphaland .al-howto-bands-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#view-alphaland .al-howto-band-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-band-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+#view-alphaland .al-howto-band-item--red .al-howto-band-badge { background: var(--band-red-soft); color: #9F1239; }
+#view-alphaland .al-howto-band-item--orange .al-howto-band-badge { background: var(--band-orange-soft); color: #9A3412; }
+#view-alphaland .al-howto-band-item--yellow .al-howto-band-badge { background: var(--band-yellow-soft); color: #854D0E; }
+#view-alphaland .al-howto-band-item--green .al-howto-band-badge { background: var(--band-green-soft); color: #166534; }
+
+#view-alphaland .al-howto-band-desc {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+#view-alphaland .al-howto-tips {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+}
+
+#view-alphaland .al-howto-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.45;
+}
+
+#view-alphaland #al-howto-modal code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+
 </style>
 </head>
 <body>
@@ -5510,12 +5898,13 @@
                     <span class="star-counter__icon" aria-hidden="true">★</span>
                     <span id="total-stars-count">0</span>
                 </div>
+                <button type="button" id="btn-al-howto" class="al-howto-top-btn bg-white hover:bg-amber-50 text-slate-700 font-black px-2.5 py-1.5 rounded-full shadow-sm border-2 border-amber-300 squish-btn text-xs sm:text-sm flex items-center gap-1" title="How to Play Alphaland" aria-label="How to Play Alphaland"><span aria-hidden="true">❓</span><span class="hidden sm:inline">How to Play</span></button>
                 <button type="button" class="options-quick-btn bg-white hover:bg-slate-100 text-slate-700 font-black px-2.5 py-1.5 rounded-full shadow-sm border-2 border-slate-200 squish-btn text-sm" title="Options &amp; Settings" aria-label="Options and Settings">⚙️</button>
                 <div class="audio-vis-pill" title="Audio Activity" aria-hidden="true"><span class="vis-bar bar-1"></span><span class="vis-bar bar-2"></span><span class="vis-bar bar-3"></span><span class="vis-bar bar-4"></span></div>
             </div>
         </div>
         <div id="al-stage-scroll" class="al-stage-scroll">
-              <!-- Decorative Alphaland Meadow Backdrop -->
+  <!-- Decorative Alphaland Meadow Backdrop -->
   <div class="meadow-backdrop" aria-hidden="true">
     <div class="alphaland-sun"></div>
 
@@ -5579,6 +5968,14 @@
           <span class="mode-card__desc">Make your own words!</span>
         </button>
       </nav>
+
+      <div class="al-home-guide-bar">
+        <span class="al-home-guide-bar__tip">💡 New here? Start on <strong>Red → Meet the Blocks</strong>, then try <strong>Hold Hands &amp; Spell</strong>!</span>
+        <button type="button" id="btn-home-howto" class="pill-btn pill-btn--soft al-howto-inline-btn">
+          <span aria-hidden="true">❓</span>
+          <span>How to Play</span>
+        </button>
+      </div>
     </section>
 
     <!-- ==================== SCREEN 1: MEET THE BLOCKS ==================== -->
@@ -5595,6 +5992,11 @@
           <button type="button" id="btn-meet-explore" class="seg-btn" aria-pressed="true">Explore</button>
           <button type="button" id="btn-meet-find" class="seg-btn" aria-pressed="false">Find It!</button>
         </div>
+      </div>
+
+      <div class="al-guide-strip al-guide-strip--standalone">
+        <span id="meet-guide-text" class="al-guide-strip__text">Tap the Alphablock to hear its sound, then tap Next or try Find It!</span>
+        <button type="button" class="al-guide-speak-btn" data-guide-target="meet-guide-text" aria-label="Read this tip aloud">🔊</button>
       </div>
 
       <!-- Explore Sub-mode -->
@@ -5675,6 +6077,10 @@
       </div>
 
       <div class="meadow-card meadow-card--spell">
+        <div class="al-guide-strip">
+          <span id="spell-guide-text" class="al-guide-strip__text">Tap a block for the glowing yellow stepping stone — or tap Sound By Sound for a hint!</span>
+          <button type="button" class="al-guide-speak-btn" data-guide-target="spell-guide-text" aria-label="Read this tip aloud">🔊</button>
+        </div>
         <!-- Sky target picture + audio helpers -->
         <div class="sky-target">
           <div id="spell-sky-art" class="sky-target__art"></div>
@@ -5730,6 +6136,10 @@
       </div>
 
       <div class="meadow-card meadow-card--read">
+        <div class="al-guide-strip">
+          <span id="read-guide-text" class="al-guide-strip__text">Step 1: Tap each block from left to right to light up its gold dot.</span>
+          <button type="button" class="al-guide-speak-btn" data-guide-target="read-guide-text" aria-label="Read this tip aloud">🔊</button>
+        </div>
         <p id="read-instruction" class="prompt-banner__text">Tap each block from left to right to sound out the word!</p>
 
         <div class="read-stage">
@@ -5785,6 +6195,10 @@
       </div>
 
       <div class="meadow-card meadow-card--sandbox">
+        <div class="al-guide-strip">
+          <span id="sandbox-guide-text" class="al-guide-strip__text">Tap 2 to 6 blocks below to put them on the meadow, then tap Word Magic!</span>
+          <button type="button" class="al-guide-speak-btn" data-guide-target="sandbox-guide-text" aria-label="Read this tip aloud">🔊</button>
+        </div>
         <!-- Sky result area (curated art / bonus bubble / fizzle puffs) -->
         <div id="sandbox-sky" class="sandbox-sky">
           <div id="sandbox-sky-curated" class="sandbox-sky__curated" hidden>
@@ -5847,6 +6261,120 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- ==================== HOW TO PLAY MODAL ==================== -->
+  <div id="al-howto-modal" class="al-howto-overlay" role="dialog" aria-modal="true" aria-labelledby="al-howto-title" hidden>
+    <div class="al-howto-sheet">
+      <div class="al-howto-header">
+        <div class="al-howto-title-wrap">
+          <h2 id="al-howto-title" class="al-howto-title">📖 How to Play Alphaland</h2>
+          <p class="al-howto-subtitle">Calm, step-by-step synthetic phonics — pure sounds first, then word magic!</p>
+        </div>
+        <div class="al-howto-header-actions">
+          <button type="button" id="btn-al-howto-read" class="pill-btn pill-btn--soft al-howto-read-btn">
+            <span aria-hidden="true">🔊</span>
+            <span>Read Aloud</span>
+          </button>
+          <button type="button" id="btn-al-howto-close" class="pill-btn chunky-btn--primary al-howto-close-btn">Done</button>
+        </div>
+      </div>
+
+      <div class="al-howto-body">
+        <div class="al-howto-banner" aria-label="Three big steps to reading">
+          <div class="al-howto-step-pill"><span class="al-howto-step-num">1</span><span>Tap for Sounds</span></div>
+          <span class="al-howto-arrow" aria-hidden="true">→</span>
+          <div class="al-howto-step-pill"><span class="al-howto-step-num">2</span><span>Hold Hands &amp; Blend</span></div>
+          <span class="al-howto-arrow" aria-hidden="true">→</span>
+          <div class="al-howto-step-pill"><span class="al-howto-step-num">3</span><span>Make Word Magic!</span></div>
+        </div>
+
+        <div class="al-howto-modes-grid">
+          <article class="al-howto-card al-howto-card--meet">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">🔤</span>
+              <h3 class="al-howto-card__title">Meet the Blocks</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Tap the featured Alphablock to hear its sound and practice the fun action cue.</li>
+              <li>Tap <strong>Listen Again</strong> for a friendly sound &amp; example word.</li>
+              <li>Switch to <strong>Find It!</strong> to listen and pick the matching block from 3 friends.</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="meet">Try It →</button>
+          </article>
+
+          <article class="al-howto-card al-howto-card--spell">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">🤝</span>
+              <h3 class="al-howto-card__title">Hold Hands &amp; Spell</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Look at the picture and tap <strong>Hear Word</strong> or <strong>Sound By Sound</strong>.</li>
+              <li>Tap tray blocks from left to right onto the glowing yellow stepping stones.</li>
+              <li>Watch the blocks clasp hands and burst into <strong>Word Magic</strong>!</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="spell">Try It →</button>
+          </article>
+
+          <article class="al-howto-card al-howto-card--read">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">✨</span>
+              <h3 class="al-howto-card__title">Read &amp; Match</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Tap each block <strong>left to right</strong> to light up the gold dots under their feet.</li>
+              <li>Tap <strong>Blend!</strong> (or swipe across the blocks) to wake the sleeping picture cards.</li>
+              <li>Pick the picture that matches the word you read!</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="read">Try It →</button>
+          </article>
+
+          <article class="al-howto-card al-howto-card--sandbox">
+            <div class="al-howto-card__head">
+              <span class="al-howto-card__icon" aria-hidden="true">🌈</span>
+              <h3 class="al-howto-card__title">Word Magic Meadow</h3>
+            </div>
+            <ol class="al-howto-list">
+              <li>Pick 2–6 blocks from the <strong>Red, Orange, Yellow, or Green</strong> tabs (or type on a keyboard).</li>
+              <li>Tap <strong>✨ Word Magic!</strong> to blend them together.</li>
+              <li>Real words burst to life; silly words fizzle gently so your child can swap one block (<code>cat → bat → hat</code>).</li>
+            </ol>
+            <button type="button" class="pill-btn pill-btn--soft al-howto-try-btn" data-howto-mode="sandbox">Try It →</button>
+          </article>
+        </div>
+
+        <section class="al-howto-bands" aria-label="Four Colour Bands">
+          <h3 class="al-howto-section-heading">4 Colour Bands</h3>
+          <div class="al-howto-bands-grid">
+            <div class="al-howto-band-item al-howto-band-item--red">
+              <span class="al-howto-band-badge">Red</span>
+              <span class="al-howto-band-desc">First sounds (<code>s a t p i n</code> → CVC words)</span>
+            </div>
+            <div class="al-howto-band-item al-howto-band-item--orange">
+              <span class="al-howto-band-badge">Orange</span>
+              <span class="al-howto-band-desc">Full alphabet (<code>j v w x y z qu</code>)</span>
+            </div>
+            <div class="al-howto-band-item al-howto-band-item--yellow">
+              <span class="al-howto-band-badge">Yellow</span>
+              <span class="al-howto-band-desc">Letter Teams (<code>sh, ch, th, ck, ng, ee, oo</code>)</span>
+            </div>
+            <div class="al-howto-band-item al-howto-band-item--green">
+              <span class="al-howto-band-badge">Green</span>
+              <span class="al-howto-band-desc">Blend Friends (<code>st, tr, fl, cr…</code>)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="al-howto-tips" aria-label="Expressive Voice and Grown-Up Tips">
+          <h3 class="al-howto-section-heading">Expressive Voice &amp; Grown-Up Tips</h3>
+          <ul class="al-howto-tips-list">
+            <li><strong>Expressive Voice:</strong> Alphaland automatically uses ToddlerLab's Expressive Voice (Gemini / Natural Voice) to speak warm, playful letter sounds and cheering prompts.</li>
+            <li><strong>Audio &amp; Band Options:</strong> Open <strong>⚙️ Options</strong> in the top bar anytime to switch colour bands, groups, or audio modes (Expressive Voice, Hybrid Synth, or Pure Synth).</li>
+            <li><strong>Why Decode-First?</strong> In <em>Read &amp; Match</em>, picture cards stay asleep until your child sounds out every block left-to-right — building real decoding confidence instead of guessing from pictures!</li>
+          </ul>
+        </section>
+      </div>
+    </div>
   </div>
 
         </div>
@@ -6017,7 +6545,7 @@
                                 <span class="text-xl leading-none flex-shrink-0">🌱</span>
                                 <div class="min-w-0">
                                     <div class="text-xs font-black text-slate-800 truncate">Alphaland</div>
-                                    <div id="submenu-summary-alphaland" class="text-[10px] font-bold text-slate-500 truncate">Red • Group 1 • Hybrid</div>
+                                    <div id="submenu-summary-alphaland" class="text-[10px] font-bold text-slate-500 truncate">Red • Group 1 • Expressive</div>
                                 </div>
                             </div>
                             <span class="text-indigo-500 font-black text-base leading-none flex-shrink-0">›</span>
@@ -7061,10 +7589,17 @@
                             <div class="text-[11px] font-bold text-slate-500 leading-tight">How pure letter sounds are synthesized and spoken</div>
                         </div>
                         <select id="opt-al-audio-mode" class="px-2.5 py-1.5 rounded-xl border-2 border-slate-300 font-bold text-xs bg-white text-slate-800 focus:border-indigo-500 focus:outline-none flex-shrink-0 max-w-[168px] sm:max-w-none truncate">
-                            <option value="hybrid">Hybrid (Synth + Voice)</option>
-                            <option value="synth">Synth Only (Pure Sounds)</option>
-                            <option value="tts">Speech Voice Only</option>
+                            <option value="expressive">Expressive Voice (Gemini / Natural)</option>
+                            <option value="hybrid">Hybrid (Pure Synth + Expressive Words)</option>
+                            <option value="synth">Pure Synth Only (No Voice on Sounds)</option>
                         </select>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 bg-indigo-50/80 px-3 py-2 rounded-2xl border border-indigo-200/80 flex-wrap">
+                        <div class="flex flex-col min-w-0">
+                            <div class="text-xs font-black text-indigo-900 flex items-center gap-1.5"><span>🎙️</span><span>ToddlerLab Expressive Voice</span></div>
+                            <div id="al-voice-status-badge" class="text-[11px] font-bold text-indigo-700 leading-tight mt-0.5">Uses the same Gemini / Natural Voice as the rest of ToddlerLab</div>
+                        </div>
+                        <button id="btn-al-voice-setup" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-300 font-black text-xs squish-btn flex-shrink-0">🎙️ Voice Setup</button>
                     </div>
                     <label class="toggle-switch flex items-center justify-between gap-3 bg-slate-50 hover:bg-slate-100 px-3 py-2.5 rounded-2xl border border-slate-200/80 cursor-pointer">
                         <div class="flex flex-col pr-2 min-w-0">
@@ -10365,11 +10900,11 @@ const DEFAULT_SETTINGS = {
     // 14. Alphaland ('alphaland')
     alBand: 'red',
     alSubstage: 'red-1',
-    alPhonemeMode: 'hybrid',
+    alPhonemeMode: 'expressive',
     alShowUpperHints: false,
     alGentleSpellHints: true,
     alDecodeFirstStrict: true,
-    alAutoSpeakBlendWord: false,
+    alAutoSpeakBlendWord: true,
 
     _nbV2Upgraded: true,
     _submenusV1Upgraded: true
@@ -15624,8 +16159,8 @@ window.addEventListener('DOMContentLoaded', () => {
         const alBandLbl = alBandMap[s.alBand] || 'Red';
         const alSubMatch = String(s.alSubstage || 'red-1').match(/(\d+)$/);
         const alGroupLbl = alSubMatch ? `Group ${alSubMatch[1]}` : 'Group 1';
-        const alAudioMap = { hybrid: 'Hybrid', synth: 'Synth', tts: 'Voice' };
-        const alAudioLbl = alAudioMap[s.alPhonemeMode] || 'Hybrid';
+        const alAudioMap = { expressive: 'Expressive', hybrid: 'Hybrid', synth: 'Pure Synth', tts: 'Expressive' };
+        const alAudioLbl = alAudioMap[s.alPhonemeMode] || 'Expressive';
         setTxt('submenu-summary-alphaland', `${alBandLbl} • ${alGroupLbl} • ${alAudioLbl}`);
 
         document.querySelectorAll('.game-submenu-trigger').forEach(btn => {
@@ -15650,6 +16185,18 @@ window.addEventListener('DOMContentLoaded', () => {
         if (scrollBody) scrollBody.scrollTop = 0;
         const card = document.getElementById('voice-settings-card');
         if (card) card.scrollTop = 0;
+    };
+
+    const updateAlVoiceStatusBadge = () => {
+        const alVoiceBadge = document.getElementById('al-voice-status-badge');
+        if (!alVoiceBadge) return;
+        const hasGeminiKey = Boolean(typeof getApiKey === 'function' && getApiKey());
+        if (hasGeminiKey) {
+            const voiceName = (typeof getTtsVoice === 'function' && getTtsVoice()) || 'Aoede';
+            alVoiceBadge.textContent = `✨ Gemini Expressive Voice active (${voiceName})`;
+        } else {
+            alVoiceBadge.textContent = '🔊 Natural Device Voice active — tap Voice Setup to add a Gemini key for expressive storytelling';
+        }
     };
 
     const openSettingsSubmenu = (gameKey) => {
@@ -15678,6 +16225,9 @@ window.addEventListener('DOMContentLoaded', () => {
         if (iconEl) iconEl.textContent = meta.icon;
         if (titleEl) titleEl.textContent = meta.title;
         if (subEl) subEl.textContent = meta.subtitle;
+        if (gameKey === 'alphaland') {
+            updateAlVoiceStatusBadge();
+        }
         const scrollBody = document.getElementById('settings-scroll-body');
         if (scrollBody) scrollBody.scrollTop = 0;
         const card = document.getElementById('voice-settings-card');
@@ -15827,7 +16377,11 @@ window.addEventListener('DOMContentLoaded', () => {
             }
             alSubstageSel.value = s.alSubstage || `${alBand}-1`;
         }
-        setVal('opt-al-audio-mode', s.alPhonemeMode || 'hybrid');
+        const alMode = s.alPhonemeMode === 'tts'
+            ? 'expressive'
+            : (['expressive', 'hybrid', 'synth'].includes(s.alPhonemeMode) ? s.alPhonemeMode : 'expressive');
+        setVal('opt-al-audio-mode', alMode);
+        updateAlVoiceStatusBadge();
         setChk('opt-al-upper-hints', !!s.alShowUpperHints);
         setChk('opt-al-spell-hints', s.alGentleSpellHints !== false);
         setChk('opt-al-decode-strict', s.alDecodeFirstStrict !== false);
@@ -16151,6 +16705,19 @@ window.addEventListener('DOMContentLoaded', () => {
         soundFX.ensureRunning();
         if (window.Alphaland && window.Alphaland.Game && typeof window.Alphaland.Game.testPhonemes === 'function') {
             window.Alphaland.Game.testPhonemes();
+        }
+    });
+    document.getElementById('btn-al-voice-setup')?.addEventListener('click', () => {
+        soundFX.playPop();
+        showMainSettings();
+        const geminiInput = document.getElementById('gemini-api-key-input');
+        const geminiDetails = geminiInput?.closest('details') || document.getElementById('settings-sec-gemini');
+        if (geminiDetails) geminiDetails.open = true;
+        if (geminiInput) {
+            requestAnimationFrame(() => {
+                geminiInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                geminiInput.focus({ preventScroll: true });
+            });
         }
     });
     document.getElementById('btn-al-reset-progress')?.addEventListener('click', () => {
@@ -32356,11 +32923,26 @@ function getWarmupPhrases() {
       out.push(s);
     }
   };
+  const coreExpressivePhonemes = [
+    'sss!', 'aah!', 'tuh!', 'puh!', 'ih!', 'nnn!', 'mmm!', 'duh!', 'guh!', 'oh!',
+    'kuh!', 'eh!', 'uh!', 'rrr!', 'hhh!', 'buh!', 'fff!', 'lll!', 'juh!', 'vvv!',
+    'wuh!', 'ks!', 'yuh!', 'zzz!', 'kwuh!', 'shhh!', 'chuh!', 'thhh!', 'nggg!',
+    'eee!', 'ooo!', 'uuh!'
+  ];
+  for (const script of coreExpressivePhonemes) {
+    add(script);
+  }
+  for (const phrase of [
+    'Alphaland!',
+    'Word magic!',
+    'Hold hands!',
+    'Great reading!',
+    'Hmm, silly word! Swap a block and try again!'
+  ]) {
+    add(phrase);
+  }
   for (const entry of WORD_BANK) {
     if (entry && entry.word) add(entry.word);
-  }
-  for (const phrase of ['Alphaland!', 'Word magic!', 'Hold hands!', 'Great reading!']) {
-    add(phrase);
   }
   return out;
 }
@@ -35745,6 +36327,7 @@ const PHONEME_SPECS = {
     id: 's',
     ipa: '/s/',
     ttsScript: 'sss',
+    expressiveScript: 'sss!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Gentle snake hiss through closed teeth — pure air, no "suh"!'
   },
@@ -35752,6 +36335,7 @@ const PHONEME_SPECS = {
     id: 'a',
     ipa: '/æ/',
     ttsScript: 'aah',
+    expressiveScript: 'aah!',
     synthType: 'short_vowel',
     coachTip: 'Short, bright open /a/ as in apple and ant.'
   },
@@ -35759,6 +36343,7 @@ const PHONEME_SPECS = {
     id: 't',
     ipa: '/t/',
     ttsScript: 't',
+    expressiveScript: 'tuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Tiny crisp tongue-tip tap — no "tuh"!'
   },
@@ -35766,6 +36351,7 @@ const PHONEME_SPECS = {
     id: 'p',
     ipa: '/p/',
     ttsScript: 'p',
+    expressiveScript: 'puh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Soft lip puff of air — whisper quiet, no "puh"!'
   },
@@ -35773,6 +36359,7 @@ const PHONEME_SPECS = {
     id: 'i',
     ipa: '/ɪ/',
     ttsScript: 'ih',
+    expressiveScript: 'ih!',
     synthType: 'short_vowel',
     coachTip: 'Short, quick /i/ as in igloo and pin.'
   },
@@ -35780,6 +36367,7 @@ const PHONEME_SPECS = {
     id: 'n',
     ipa: '/n/',
     ttsScript: 'nnn',
+    expressiveScript: 'nnn!',
     synthType: 'nasal',
     coachTip: 'Tongue behind top teeth, hum softly through the nose — no "nuh"!'
   },
@@ -35787,6 +36375,7 @@ const PHONEME_SPECS = {
     id: 'm',
     ipa: '/m/',
     ttsScript: 'mmm',
+    expressiveScript: 'mmm!',
     synthType: 'nasal',
     coachTip: 'Lips closed gently, tasty "mmm" hum — no "muh"!'
   },
@@ -35794,6 +36383,7 @@ const PHONEME_SPECS = {
     id: 'd',
     ipa: '/d/',
     ttsScript: 'd',
+    expressiveScript: 'duh!',
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced tongue tap — short and snappy, no "duh"!'
   },
@@ -35801,6 +36391,7 @@ const PHONEME_SPECS = {
     id: 'g',
     ipa: '/ɡ/',
     ttsScript: 'g',
+    expressiveScript: 'guh!',
     synthType: 'voiced_stop',
     coachTip: 'Quick throat bounce — clipped clean, no "guh"!'
   },
@@ -35808,6 +36399,7 @@ const PHONEME_SPECS = {
     id: 'o',
     ipa: '/ɒ/',
     ttsScript: 'oh',
+    expressiveScript: 'oh!',
     synthType: 'short_vowel',
     coachTip: 'Round open /o/ as in octopus and hot.'
   },
@@ -35815,6 +36407,7 @@ const PHONEME_SPECS = {
     id: 'c',
     ipa: '/k/',
     ttsScript: 'k',
+    expressiveScript: 'kuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — same sound as k, no "cuh"!'
   },
@@ -35822,6 +36415,7 @@ const PHONEME_SPECS = {
     id: 'k',
     ipa: '/k/',
     ttsScript: 'k',
+    expressiveScript: 'kuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — pure air burst, no "kuh"!'
   },
@@ -35829,6 +36423,7 @@ const PHONEME_SPECS = {
     id: 'e',
     ipa: '/ɛ/',
     ttsScript: 'eh',
+    expressiveScript: 'eh!',
     synthType: 'short_vowel',
     coachTip: 'Short relaxed /e/ as in egg and bed.'
   },
@@ -35836,6 +36431,7 @@ const PHONEME_SPECS = {
     id: 'u',
     ipa: '/ʌ/',
     ttsScript: 'uh',
+    expressiveScript: 'uh!',
     synthType: 'short_vowel',
     coachTip: 'Short bouncy /u/ as in umbrella and cup.'
   },
@@ -35843,6 +36439,7 @@ const PHONEME_SPECS = {
     id: 'r',
     ipa: '/r/',
     ttsScript: 'rrr',
+    expressiveScript: 'rrr!',
     synthType: 'liquid',
     coachTip: 'Smooth curled-tongue "rrr" — avoid turning it into "ruh"!'
   },
@@ -35850,6 +36447,7 @@ const PHONEME_SPECS = {
     id: 'h',
     ipa: '/h/',
     ttsScript: 'hhh',
+    expressiveScript: 'hhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Warm quiet breath out like misting a mirror — no "huh"!'
   },
@@ -35857,6 +36455,7 @@ const PHONEME_SPECS = {
     id: 'b',
     ipa: '/b/',
     ttsScript: 'b',
+    expressiveScript: 'buh!',
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced lip pop — crisp and clipped, no "buh"!'
   },
@@ -35864,6 +36463,7 @@ const PHONEME_SPECS = {
     id: 'f',
     ipa: '/f/',
     ttsScript: 'fff',
+    expressiveScript: 'fff!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Top teeth lightly on bottom lip, blow soft air — no "fuh"!'
   },
@@ -35871,6 +36471,7 @@ const PHONEME_SPECS = {
     id: 'l',
     ipa: '/l/',
     ttsScript: 'lll',
+    expressiveScript: 'lll!',
     synthType: 'liquid',
     coachTip: 'Tip of tongue on ridge behind teeth, smooth "lll" — no "luh"!'
   },
@@ -35878,6 +36479,7 @@ const PHONEME_SPECS = {
     id: 'j',
     ipa: '/dʒ/',
     ttsScript: 'j',
+    expressiveScript: 'juh!',
     synthType: 'voiced_affricate',
     coachTip: 'Crisp voiced /j/ burst as in jam — keep it short, no "juh"!'
   },
@@ -35885,6 +36487,7 @@ const PHONEME_SPECS = {
     id: 'v',
     ipa: '/v/',
     ttsScript: 'vvv',
+    expressiveScript: 'vvv!',
     synthType: 'voiced_fricative',
     coachTip: 'Teeth on lip like f, add a gentle buzz — no "vuh"!'
   },
@@ -35892,6 +36495,7 @@ const PHONEME_SPECS = {
     id: 'w',
     ipa: '/w/',
     ttsScript: 'wuh',
+    expressiveScript: 'wuh!',
     synthType: 'glide',
     coachTip: 'Tight round lips gliding open quickly — keep it light!'
   },
@@ -35899,6 +36503,7 @@ const PHONEME_SPECS = {
     id: 'x',
     ipa: '/ks/',
     ttsScript: 'ks',
+    expressiveScript: 'ks!',
     synthType: 'unvoiced_affricate',
     coachTip: 'Two fast friends together: crisp /k/ plus /s/ hiss!'
   },
@@ -35906,6 +36511,7 @@ const PHONEME_SPECS = {
     id: 'y',
     ipa: '/j/',
     ttsScript: 'yuh',
+    expressiveScript: 'yuh!',
     synthType: 'glide',
     coachTip: 'Quick high tongue glide as in yellow — keep the tail short!'
   },
@@ -35913,6 +36519,7 @@ const PHONEME_SPECS = {
     id: 'z',
     ipa: '/z/',
     ttsScript: 'zzz',
+    expressiveScript: 'zzz!',
     synthType: 'voiced_fricative',
     coachTip: 'Buzzy bee sound with closed teeth — no "zuh"!'
   },
@@ -35922,6 +36529,7 @@ const PHONEME_SPECS = {
     id: 'qu',
     ipa: '/kw/',
     ttsScript: 'kw',
+    expressiveScript: 'kwuh!',
     synthType: 'stop_glide',
     coachTip: 'Crisp /k/ burst flowing right into a /w/ lip glide!'
   },
@@ -35929,6 +36537,7 @@ const PHONEME_SPECS = {
     id: 'sh',
     ipa: '/ʃ/',
     ttsScript: 'shh',
+    expressiveScript: 'shhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Soft rounded-lips "shhh" hush — no vowel at the end!'
   },
@@ -35936,6 +36545,7 @@ const PHONEME_SPECS = {
     id: 'ch',
     ipa: '/tʃ/',
     ttsScript: 'ch',
+    expressiveScript: 'chuh!',
     synthType: 'unvoiced_affricate',
     coachTip: 'Train-chug burst: crisp /t/ straight into tight /sh/!'
   },
@@ -35943,6 +36553,7 @@ const PHONEME_SPECS = {
     id: 'th',
     ipa: '/θ/',
     ttsScript: 'thh',
+    expressiveScript: 'thhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Tongue tip gently between teeth, soft air stream as in thin.'
   },
@@ -35950,6 +36561,7 @@ const PHONEME_SPECS = {
     id: 'ck',
     ipa: '/k/',
     ttsScript: 'k',
+    expressiveScript: 'kuh!',
     synthType: 'unvoiced_stop',
     coachTip: 'Two letters, one crisp /k/ burst as in duck!'
   },
@@ -35957,6 +36569,7 @@ const PHONEME_SPECS = {
     id: 'ng',
     ipa: '/ŋ/',
     ttsScript: 'nng',
+    expressiveScript: 'nggg!',
     synthType: 'nasal',
     coachTip: 'Back-of-tongue nasal ring as in ring and song — no hard g!'
   },
@@ -35964,6 +36577,7 @@ const PHONEME_SPECS = {
     id: 'ee',
     ipa: '/iː/',
     ttsScript: 'eee',
+    expressiveScript: 'eee!',
     synthType: 'long_vowel',
     coachTip: 'Happy smiling long /ee/ as in bee and tree!'
   },
@@ -35971,6 +36585,7 @@ const PHONEME_SPECS = {
     id: 'oo',
     ipa: '/uː/',
     ttsScript: 'ooo',
+    expressiveScript: 'ooo!',
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and spoon!'
   },
@@ -35980,6 +36595,7 @@ const PHONEME_SPECS = {
     id: 'th_unvoiced',
     ipa: '/θ/',
     ttsScript: 'thh',
+    expressiveScript: 'thhh!',
     synthType: 'unvoiced_fricative',
     coachTip: 'Quiet airy tongue-between-teeth /th/ as in thumb and moth.'
   },
@@ -35987,6 +36603,7 @@ const PHONEME_SPECS = {
     id: 'th_voiced',
     ipa: '/ð/',
     ttsScript: 'thzz',
+    expressiveScript: 'thhh!',
     synthType: 'voiced_fricative',
     coachTip: 'Tickly buzzy tongue-between-teeth /th/ as in this and that.'
   },
@@ -35994,6 +36611,7 @@ const PHONEME_SPECS = {
     id: 'oo_long',
     ipa: '/uː/',
     ttsScript: 'ooo',
+    expressiveScript: 'ooo!',
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and zoo.'
   },
@@ -36001,6 +36619,7 @@ const PHONEME_SPECS = {
     id: 'oo_short',
     ipa: '/ʊ/',
     ttsScript: 'ooh',
+    expressiveScript: 'uuh!',
     synthType: 'short_vowel',
     coachTip: 'Short gentle /oo/ as in book and foot.'
   }
@@ -36041,7 +36660,7 @@ let masterGainCtx = null;
 let noiseBuffer = null;
 
 let muted = false;
-let phonemeMode = 'hybrid'; // 'hybrid' | 'synth' | 'tts'
+let phonemeMode = 'expressive'; // 'expressive' | 'hybrid' | 'synth' (legacy 'tts' -> 'expressive')
 let selectedVoiceURI = null;
 let duckFactor = 1.0;
 let duckSafetyTimer = null;
@@ -37082,8 +37701,9 @@ function isMuted() {
 }
 
 function setPhonemeMode(mode) {
-  if (mode === 'hybrid' || mode === 'synth' || mode === 'tts') {
-    phonemeMode = mode;
+  const normalized = mode === 'tts' ? 'expressive' : mode;
+  if (normalized === 'expressive' || normalized === 'hybrid' || normalized === 'synth') {
+    phonemeMode = normalized;
   }
 }
 
@@ -37209,12 +37829,12 @@ function playPhoneme(phonemeId, { stretch = false } = {}) {
   const spec = PHONEME_SPECS[phonemeId];
   if (!spec && !phonemeId) return Promise.resolve();
 
-  if (phonemeMode === 'tts' && spec) {
-    if (!isVoiceEnabled()) return Promise.resolve();
-    const synth = getSpeechSynthesis();
-    if (synth) {
-      return speakTextInternal(spec.ttsScript, { rate: stretch ? 0.65 : 0.95, pitch: 1.08 }, gen);
-    }
+  if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && spec && isVoiceEnabled()) {
+    return speakViaToddlerLabOrFallback(
+      spec.expressiveScript || spec.ttsScript,
+      { rate: stretch ? 0.85 : 0.96, pitch: 1.08 },
+      gen
+    );
   }
 
   if (!isSfxEnabled()) return Promise.resolve();
@@ -37248,6 +37868,65 @@ async function playBlendSequence(
 
   stopAll();
   const gen = playbackGen;
+
+  if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && isVoiceEnabled()) {
+    if (!stretchedOnly) {
+      const expressiveGap = Math.min(gapMs, 180);
+      for (let i = 0; i < phonemeIds.length; i++) {
+        if (gen !== playbackGen) return;
+        onIndex(i);
+        await playPhoneme(phonemeIds[i], { stretch: false });
+        if (gen !== playbackGen) return;
+        if (i < phonemeIds.length - 1 && expressiveGap > 0) {
+          await waitCancelable(muted ? Math.min(expressiveGap, 120) : expressiveGap, gen);
+        }
+      }
+      if (gen !== playbackGen) return;
+      await waitCancelable(muted ? 100 : 180, gen);
+      if (gen !== playbackGen) return;
+
+      onSweep();
+      playSparkle();
+      for (let i = 0; i < phonemeIds.length; i++) {
+        if (gen !== playbackGen) return;
+        onIndex(i);
+        await waitCancelable(160, gen);
+      }
+      if (gen !== playbackGen) return;
+
+      if (speakWhole && wholeWord) {
+        await waitCancelable(muted ? 80 : 140, gen);
+        if (gen !== playbackGen) return;
+        onWord(wholeWord);
+        const spokenWord = String(wholeWord).endsWith('!') ? wholeWord : `${wholeWord}!`;
+        await speakWord(spokenWord);
+      }
+      return;
+    }
+
+    onSweep();
+    for (let i = 0; i < phonemeIds.length; i++) {
+      if (gen !== playbackGen) return;
+      onIndex(i);
+      await playPhoneme(phonemeIds[i], { stretch: true });
+      if (gen !== playbackGen) return;
+      if (i < phonemeIds.length - 1) {
+        await waitCancelable(50, gen);
+      }
+    }
+    if (gen !== playbackGen) return;
+
+    if (!speakWhole && wholeWord) {
+      playSparkle();
+    } else if (speakWhole && wholeWord) {
+      await waitCancelable(muted ? 80 : 140, gen);
+      if (gen !== playbackGen) return;
+      onWord(wholeWord);
+      const spokenWord = String(wholeWord).endsWith('!') ? wholeWord : `${wholeWord}!`;
+      await speakWord(spokenWord);
+    }
+    return;
+  }
 
   if (!stretchedOnly) {
     for (let i = 0; i < phonemeIds.length; i++) {
@@ -37479,6 +38158,7 @@ function playTapUI() {
 
 return {
   PHONEME_SPECS,
+  isVoiceEnabled,
   unlock,
   setMuted,
   isMuted,
@@ -37541,6 +38221,7 @@ const {
 
 const {
   PHONEME_SPECS,
+  isVoiceEnabled,
   unlock,
   setMuted,
   isMuted,
@@ -37608,7 +38289,7 @@ const LEITNER_INTERVALS_MS = [
 
 const DEFAULT_SETTINGS = {
   muted: false,
-  phonemeMode: 'hybrid',
+  phonemeMode: 'expressive',
   voiceURI: '',
   showUpperHints: false,
   gentleSpellHints: true,
@@ -37639,6 +38320,10 @@ function loadState() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
     const parsed = JSON.parse(raw);
+    const mergedSettings = { ...base.settings, ...(parsed.settings || {}) };
+    if (mergedSettings.phonemeMode === 'tts') {
+      mergedSettings.phonemeMode = 'expressive';
+    }
     return {
       ...base,
       ...parsed,
@@ -37651,7 +38336,7 @@ function loadState() {
         words: { ...(parsed.leitner?.words || {}) },
         graphemes: { ...(parsed.leitner?.graphemes || {}) },
       },
-      settings: { ...base.settings, ...(parsed.settings || {}) },
+      settings: mergedSettings,
     };
   } catch {
     return base;
@@ -37897,10 +38582,41 @@ function nextToken() {
 
 function syncAudioSettings() {
   setMuted(Boolean(state.settings.muted));
-  setPhonemeMode(state.settings.phonemeMode || 'hybrid');
+  setPhonemeMode(state.settings.phonemeMode || 'expressive');
   if (state.settings.voiceURI) {
     setVoiceURI(state.settings.voiceURI);
   }
+}
+
+function getExpressiveSound(graphemeOrPhonemeId) {
+  const pId = getPhonemeId(graphemeOrPhonemeId);
+  const spec = (PHONEME_SPECS && (PHONEME_SPECS[pId] || PHONEME_SPECS[graphemeOrPhonemeId])) || null;
+  return (spec && (spec.expressiveScript || spec.ttsScript)) || String(graphemeOrPhonemeId || '');
+}
+
+function isExpressiveOrHybridPromptMode() {
+  const mode = state.settings.phonemeMode || 'expressive';
+  return mode !== 'synth' && isVoiceEnabled();
+}
+
+function updateGuideText(elementId, text) {
+  const el = document.getElementById(elementId);
+  if (el) el.textContent = text;
+}
+
+function openHowTo() {
+  unlock();
+  playTapUI();
+  const modal = document.getElementById('al-howto-modal');
+  if (!modal) return;
+  modal.hidden = false;
+  document.getElementById('btn-al-howto-close')?.focus();
+}
+
+function closeHowTo() {
+  stopAll();
+  const modal = document.getElementById('al-howto-modal');
+  if (modal) modal.hidden = true;
 }
 
 function getTotalStars() {
@@ -38143,6 +38859,7 @@ const meetState = {
   subMode: 'explore', // 'explore' | 'find'
   exploreIndex: 0,
   graphemes: [],
+  currentSampleWord: '',
   findQueue: [],
   findIndex: 0,
   findMisses: 0,
@@ -38231,6 +38948,8 @@ async function renderMeetExplore() {
     ? normalizeWordEntry(gObj.sampleWord)
     : substageWords.find((w) => w && w.graphemes.includes(gId));
 
+  meetState.currentSampleWord = (sampleEntry && sampleEntry.word) || '';
+
   if (sampleEntry && sampleEntry.word) {
     sampleRow.hidden = false;
     renderArtSafely(sampleArt, sampleEntry.artKey, sampleEntry.word, 42);
@@ -38246,6 +38965,7 @@ async function renderMeetExplore() {
   nextBtn.querySelector('span:first-child').textContent =
     meetState.exploreIndex >= list.length - 1 ? 'Play Find It!' : 'Next';
 
+  updateGuideText('meet-guide-text', `Tap "${gObj.label}" to hear its sound, then tap Next or try Find It!`);
   announce(`Meet block ${gObj.label}`);
   await playPhoneme(getPhonemeId(gId), { stretch: true });
 }
@@ -38263,6 +38983,7 @@ function startMeetFindRound() {
   document.getElementById('meet-complete-banner').hidden = true;
   document.getElementById('meet-find-choices').hidden = false;
   document.getElementById('meet-find-feedback').textContent = '';
+  updateGuideText('meet-guide-text', 'Listen closely, then tap the Alphablock that makes that sound!');
   presentMeetFindQuestion();
 }
 
@@ -38280,6 +39001,7 @@ async function presentMeetFindQuestion() {
 
   renderProgressDots('meet-find-progress', meetState.findQueue.length, meetState.findIndex);
   document.getElementById('meet-find-feedback').textContent = '';
+  updateGuideText('meet-guide-text', 'Listen closely, then tap the Alphablock that makes that sound!');
 
   const row = document.getElementById('meet-find-choices');
   row.innerHTML = '';
@@ -38306,7 +39028,12 @@ async function presentMeetFindQuestion() {
         document.getElementById('meet-find-feedback').textContent = `Yes! ${gObj.label}!`;
         announce(`Correct! ${gObj.label}`);
         await playSparkle();
-        await playPhoneme(getPhonemeId(targetId), { stretch: true });
+        if (token !== sessionToken) return;
+        if (isExpressiveOrHybridPromptMode()) {
+          await speakPrompt(`Yes! That's ${getExpressiveSound(targetId)}`);
+        } else {
+          await playPhoneme(getPhonemeId(targetId), { stretch: true });
+        }
         await delay(550);
         if (token !== sessionToken) return;
         meetState.findIndex += 1;
@@ -38321,15 +39048,23 @@ async function presentMeetFindQuestion() {
         setBlockState(blockEl, 'fizzle');
         document.getElementById('meet-find-feedback').textContent = `That one says "${gObj.label}". Listen again!`;
         announce(`That block says ${gObj.label}. Try again.`);
-        await playPhoneme(getPhonemeId(gId), { stretch: true });
+        if (isExpressiveOrHybridPromptMode()) {
+          const pickedSound = getExpressiveSound(gId).replace(/!+$/, '');
+          const targetSound = getExpressiveSound(targetId);
+          await speakPrompt(`That block says ${pickedSound}. Listen for ${targetSound}`);
+        } else {
+          await playPhoneme(getPhonemeId(gId), { stretch: true });
+        }
         if (token !== sessionToken) return;
         setBlockState(blockEl, 'idle');
 
         if (meetState.findMisses >= 2 && elementsById[targetId]) {
           setBlockState(elementsById[targetId], 'glow-hint');
-          await delay(250);
-          if (token === sessionToken) {
-            await playPhoneme(getPhonemeId(targetId), { stretch: true });
+          if (!isExpressiveOrHybridPromptMode()) {
+            await delay(250);
+            if (token === sessionToken) {
+              await playPhoneme(getPhonemeId(targetId), { stretch: true });
+            }
           }
         }
       }
@@ -38340,7 +39075,12 @@ async function presentMeetFindQuestion() {
 
   await delay(180);
   if (token !== sessionToken) return;
-  await playPhoneme(getPhonemeId(targetId), { stretch: true });
+  if (isExpressiveOrHybridPromptMode()) {
+    const targetSound = getExpressiveSound(targetId).replace(/!+$/, '');
+    await speakPrompt(`Can you find ${targetSound}?`);
+  } else {
+    await playPhoneme(getPhonemeId(targetId), { stretch: true });
+  }
 }
 
 async function completeMeetRound() {
@@ -38356,6 +39096,7 @@ async function completeMeetRound() {
   document.getElementById('meet-find-feedback').textContent = '';
   const banner = document.getElementById('meet-complete-banner');
   banner.hidden = false;
+  updateGuideText('meet-guide-text', 'Yay! Try Hold Hands & Spell or explore the Next Group!');
   announce('Round complete! You earned a star!');
   triggerConfetti();
 
@@ -38420,6 +39161,7 @@ async function presentSpellWord() {
   document.getElementById('spell-word-banner').hidden = true;
   document.getElementById('spell-feedback').textContent = 'Tap the blocks to build this word!';
   document.getElementById('btn-spell-undo').disabled = true;
+  updateGuideText('spell-guide-text', 'Tap a block for the glowing yellow stepping stone — or tap Sound By Sound for a hint!');
 
   const trayCount = Math.min(7, Math.max(5, entry.graphemes.length + 3));
   const rawTray = pickSpellTray(entry.word, state.currentSubstage, trayCount) || entry.graphemes;
@@ -38430,7 +39172,11 @@ async function presentSpellWord() {
 
   await delay(220);
   if (token === sessionToken) {
-    await speakWord(entry.word);
+    if (isExpressiveOrHybridPromptMode()) {
+      await speakPrompt(`Let's spell ${entry.word}!`);
+    } else {
+      await speakWord(entry.word);
+    }
   }
 }
 
@@ -38564,25 +39310,24 @@ async function celebrateSpellSuccess(token) {
 
   await playBlendSequence(spellState.entry.phonemes, spellState.entry.word, {
     gapMs: 140,
-    speakWhole: true,
+    speakWhole: false,
     onIndex: (idx) => {
       placedBlocks.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
     },
     onSweep: () => {
       placedBlocks.forEach((el) => setBlockState(el, 'active'));
     },
-    onWord: () => {
-      placedBlocks.forEach((el) => setBlockState(el, 'happy'));
-    },
   });
 
   if (token !== sessionToken) return;
+  placedBlocks.forEach((el) => setBlockState(el, 'happy'));
 
   document.getElementById('spell-magic-burst').hidden = false;
   document.getElementById('spell-sky-art').classList.add('is-celebrating');
   document.getElementById('spell-word-text').textContent = spellState.entry.word;
   document.getElementById('spell-word-banner').hidden = false;
   document.getElementById('spell-feedback').textContent = `Word Magic! You spelled "${spellState.entry.word}"!`;
+  updateGuideText('spell-guide-text', 'Word Magic! Tap Next Word to spell another!');
   announce(`Word Magic! You spelled ${spellState.entry.word}!`);
 
   if (!state.spelledWords.includes(spellState.entry.word)) {
@@ -38596,7 +39341,7 @@ async function celebrateSpellSuccess(token) {
   triggerConfetti();
 
   playWordMagic();
-  await delay(260);
+  await speakPrompt(`Word magic! You spelled ${spellState.entry.word}!`);
   if (token === sessionToken) playStarEarned();
 }
 
@@ -38661,6 +39406,7 @@ function presentReadWord() {
 
   const instructionEl = document.getElementById('read-instruction');
   instructionEl.textContent = 'Tap each block from left to right to sound out the word!';
+  updateGuideText('read-guide-text', 'Step 1: Tap each block from left to right to light up its gold dot.');
 
   const rowContainer = document.getElementById('read-blocks-row');
   rowContainer.innerHTML = '';
@@ -38769,6 +39515,7 @@ async function handleReadBlockTap(idx, token) {
       blendBtn.disabled = false;
       blendBtn.classList.add('is-ready');
       document.getElementById('read-instruction').textContent = 'Great sounding out! Now tap Blend!';
+      updateGuideText('read-guide-text', 'Step 2: All dots are gold! Tap Blend! or swipe across the blocks!');
       announce('All sounds ready! Tap Blend!');
     }
   } else {
@@ -38809,6 +39556,7 @@ async function soundOutAllReadBlocks() {
     blendBtn.disabled = false;
     blendBtn.classList.add('is-ready');
     document.getElementById('read-instruction').textContent = 'Now tap Blend!';
+    updateGuideText('read-guide-text', 'Step 2: All dots are gold! Tap Blend! or swipe across the blocks!');
   }
 }
 
@@ -38844,6 +39592,7 @@ async function triggerReadBlend() {
   readState.blended = true;
   document.getElementById('btn-read-hear-word').hidden = false;
   document.getElementById('read-instruction').textContent = 'Which picture matches the word you read?';
+  updateGuideText('read-guide-text', 'Step 3: Pictures are awake! Tap the picture that matches the word!');
   updateReadCloudReveal(true);
   announce('Pictures awake! Choose the matching picture.');
 }
@@ -38895,6 +39644,7 @@ async function handleReadChoicePick(choice, btn) {
     document.getElementById('read-success-word').textContent = readState.entry.word;
     document.getElementById('read-success-banner').hidden = false;
     document.getElementById('read-instruction').textContent = `Word Magic! You read "${readState.entry.word}"!`;
+    updateGuideText('read-guide-text', 'Great reading! Tap Next Word to keep going!');
     announce(`Correct! You read ${readState.entry.word}!`);
 
     if (!state.readWords.includes(readState.entry.word)) {
@@ -38908,7 +39658,7 @@ async function handleReadChoicePick(choice, btn) {
     triggerConfetti();
 
     playWordMagic();
-    await speakWord(readState.entry.word);
+    await speakPrompt(`Word magic! You read ${readState.entry.word}!`);
     if (token === sessionToken) playStarEarned();
   } else {
     readState.misses += 1;
@@ -38918,6 +39668,11 @@ async function handleReadChoicePick(choice, btn) {
 
     document.getElementById('read-instruction').textContent = 'Look closely at the letters and blend again!';
     announce('Look back at the letters and try again.');
+
+    if (isExpressiveOrHybridPromptMode()) {
+      await speakPrompt("Let's sound it out again!");
+      if (token !== sessionToken) return;
+    }
 
     await playBlendSequence(readState.entry.phonemes, readState.entry.word, {
       gapMs: 130,
@@ -38984,6 +39739,13 @@ function updateSandboxControls() {
   document.getElementById('btn-sandbox-magic').disabled = sandboxState.busy || len < 2;
   document.getElementById('btn-sandbox-undo').disabled = sandboxState.busy || len === 0;
   document.getElementById('btn-sandbox-clear').disabled = sandboxState.busy || len === 0;
+  if (len === 0) {
+    updateGuideText('sandbox-guide-text', 'Tap 2 to 6 blocks below to put them on the meadow, then tap Word Magic!');
+  } else if (len === 1) {
+    updateGuideText('sandbox-guide-text', 'Add at least 1 more block, then tap Word Magic!');
+  } else {
+    updateGuideText('sandbox-guide-text', 'Ready! Tap ✨ Word Magic! to blend your blocks together!');
+  }
 }
 
 function renderSandboxRow(linked, overrideIds) {
@@ -39158,7 +39920,7 @@ async function runSandboxMagic() {
   if (status === 'curated') {
     await playBlendSequence(phonemeIds, word, {
       gapMs: 130,
-      speakWhole: true,
+      speakWhole: false,
       onIndex: (idx) => {
         if (token !== sessionToken) return;
         els.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
@@ -39167,12 +39929,9 @@ async function runSandboxMagic() {
         if (token !== sessionToken) return;
         els.forEach((el) => setBlockState(el, 'active'));
       },
-      onWord: () => {
-        if (token !== sessionToken) return;
-        els.forEach((el) => setBlockState(el, 'happy'));
-      },
     });
     if (token !== sessionToken) return;
+    els.forEach((el) => setBlockState(el, 'happy'));
 
     sandboxState.lastCuratedWord = word;
     const artKey = res.artKey || res.entry?.artKey || word;
@@ -39193,9 +39952,9 @@ async function runSandboxMagic() {
     triggerConfetti();
 
     playWordMagic();
-    if (isNew) {
-      await delay(240);
-      if (token === sessionToken) playStarEarned();
+    await speakPrompt(`Word magic! ${word}!`);
+    if (isNew && token === sessionToken) {
+      playStarEarned();
     }
   } else if (
     status === 'bonus' ||
@@ -39205,7 +39964,7 @@ async function runSandboxMagic() {
   ) {
     await playBlendSequence(phonemeIds, word, {
       gapMs: 130,
-      speakWhole: true,
+      speakWhole: false,
       onIndex: (idx) => {
         if (token !== sessionToken) return;
         els.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
@@ -39214,18 +39973,16 @@ async function runSandboxMagic() {
         if (token !== sessionToken) return;
         els.forEach((el) => setBlockState(el, 'active'));
       },
-      onWord: () => {
-        if (token !== sessionToken) return;
-        els.forEach((el) => setBlockState(el, 'happy'));
-      },
     });
     if (token !== sessionToken) return;
+    els.forEach((el) => setBlockState(el, 'happy'));
 
     document.getElementById('sandbox-bonus-word').textContent = word;
     document.getElementById('sandbox-sky-bonus').hidden = false;
     document.getElementById('sandbox-magic-burst').hidden = false;
     announce(`Sparkly real word: ${word}!`);
     playSparkle();
+    await speakPrompt(`Word magic! ${word}!`);
   } else {
     // Nonword -> sound out -> comic pause -> playful fizzle, keep blocks on meadow!
     await playBlendSequence(phonemeIds, '', {
@@ -39253,7 +40010,10 @@ async function runSandboxMagic() {
     document.getElementById('sandbox-fizzle-puffs').hidden = false;
     announce('Playful fizzle! Swap a block to try another word.');
 
-    await delay(900);
+    await speakPrompt('Hmm, silly word! Swap a block and try again!');
+    if (token !== sessionToken) return;
+
+    await delay(250);
     if (token !== sessionToken) return;
     els.forEach((el) => setBlockState(el, 'idle'));
   }
@@ -39445,7 +40205,7 @@ function populateParentControls() {
   bandSelect.value = state.currentBand;
   populateSubstageOptions();
 
-  document.getElementById('parent-audio-mode').value = state.settings.phonemeMode || 'hybrid';
+  document.getElementById('parent-audio-mode').value = state.settings.phonemeMode || 'expressive';
   populateVoiceOptions();
 
   document.getElementById('toggle-upper').checked = Boolean(state.settings.showUpperHints);
@@ -39525,6 +40285,55 @@ function wireGlobalEvents() {
     });
   }
 
+  // How to Play modal triggers & controls
+  document.getElementById('btn-al-howto')?.addEventListener('click', openHowTo);
+  document.getElementById('btn-home-howto')?.addEventListener('click', openHowTo);
+  document.getElementById('btn-al-howto-close')?.addEventListener('click', () => {
+    playTapUI();
+    closeHowTo();
+  });
+
+  const howToModal = document.getElementById('al-howto-modal');
+  if (howToModal) {
+    howToModal.addEventListener('click', (e) => {
+      if (e.target === howToModal) {
+        playTapUI();
+        closeHowTo();
+      }
+    });
+    howToModal.querySelectorAll('[data-howto-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetMode = btn.dataset.howtoMode;
+        unlock();
+        playTapUI();
+        closeHowTo();
+        if (targetMode) showScreen(targetMode);
+      });
+    });
+  }
+
+  document.getElementById('btn-al-howto-read')?.addEventListener('click', () => {
+    unlock();
+    stopAll();
+    speakPrompt(
+      'Welcome to Alphaland! Start in Meet the Blocks to tap each Alphablock and hear its letter sound. ' +
+      'Next, try Hold Hands and Spell to build words on the glowing stepping stones. ' +
+      'In Read and Match, sound out each block left to right, then tap Blend to wake up the pictures. ' +
+      'Or explore Word Magic Meadow to mix your own words!'
+    );
+  });
+
+  // Live coaching strip speak-aloud buttons
+  alRoot.querySelectorAll('.al-guide-speak-btn[data-guide-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      unlock();
+      stopAll();
+      const targetEl = document.getElementById(btn.dataset.guideTarget);
+      const text = targetEl ? targetEl.textContent.trim() : '';
+      if (text) speakPrompt(text);
+    });
+  });
+
   // Home mode cards
   alRoot.querySelectorAll('.mode-card[data-mode]').forEach((card) => {
     card.addEventListener('click', () => {
@@ -39549,8 +40358,19 @@ function wireGlobalEvents() {
 
   document.getElementById('btn-meet-listen')?.addEventListener('click', () => {
     unlock();
+    stopAll();
     const gId = meetState.graphemes[meetState.exploreIndex];
-    if (gId) playPhoneme(getPhonemeId(gId), { stretch: true });
+    if (!gId) return;
+    if (isExpressiveOrHybridPromptMode()) {
+      const gObj = getGraphemeObj(gId);
+      const sound = getExpressiveSound(gId);
+      const phrase = meetState.currentSampleWord
+        ? `${sound} ${gObj.label} as in ${meetState.currentSampleWord}!`
+        : `${sound} ${gObj.cue || ''}`.trim();
+      speakPrompt(phrase);
+    } else {
+      playPhoneme(getPhonemeId(gId), { stretch: true });
+    }
   });
 
   document.getElementById('btn-meet-prev')?.addEventListener('click', () => {
@@ -39575,8 +40395,15 @@ function wireGlobalEvents() {
 
   document.getElementById('btn-meet-find-replay')?.addEventListener('click', () => {
     unlock();
+    stopAll();
     const targetId = meetState.findQueue[meetState.findIndex];
-    if (targetId) playPhoneme(getPhonemeId(targetId), { stretch: true });
+    if (!targetId) return;
+    if (isExpressiveOrHybridPromptMode()) {
+      const targetSound = getExpressiveSound(targetId).replace(/!+$/, '');
+      speakPrompt(`Can you find ${targetSound}?`);
+    } else {
+      playPhoneme(getPhonemeId(targetId), { stretch: true });
+    }
   });
 
   document.getElementById('btn-meet-go-spell')?.addEventListener('click', () => {
@@ -39695,10 +40522,18 @@ function wireGlobalEvents() {
     if (sandboxState.lastCuratedWord) speakWord(sandboxState.lastCuratedWord);
   });
 
-  // Keyboard shortcuts for Word Magic Meadow
+  // Keyboard shortcuts for How to Play modal & Word Magic Meadow
   const parentDialog = document.getElementById('parent-dialog');
   document.addEventListener('keydown', (e) => {
     if (!isAlphalandActive()) return;
+    const modal = document.getElementById('al-howto-modal');
+    if (modal && !modal.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeHowTo();
+      }
+      return;
+    }
     const voiceModal = document.getElementById('voice-settings-modal');
     if (voiceModal && !voiceModal.classList.contains('hidden')) return;
     if (currentView !== 'sandbox' || (parentDialog && parentDialog.open) || sandboxState.busy) return;
@@ -39784,11 +40619,11 @@ function applySettings() {
         }
       }
 
-      if (
-        typeof hs.alPhonemeMode === 'string' &&
-        (hs.alPhonemeMode === 'hybrid' || hs.alPhonemeMode === 'synth' || hs.alPhonemeMode === 'tts')
-      ) {
-        state.settings.phonemeMode = hs.alPhonemeMode;
+      if (typeof hs.alPhonemeMode === 'string') {
+        const normalizedMode = hs.alPhonemeMode === 'tts' ? 'expressive' : hs.alPhonemeMode;
+        if (normalizedMode === 'expressive' || normalizedMode === 'hybrid' || normalizedMode === 'synth') {
+          state.settings.phonemeMode = normalizedMode;
+        }
       }
       if (typeof hs.alShowUpperHints === 'boolean' && hs.alShowUpperHints !== state.settings.showUpperHints) {
         state.settings.showUpperHints = hs.alShowUpperHints;
@@ -39807,7 +40642,7 @@ function applySettings() {
     }
 
     ensureValidBandAndSubstage();
-    setPhonemeMode(state.settings.phonemeMode || 'hybrid');
+    setPhonemeMode(state.settings.phonemeMode || 'expressive');
     if (typeof syncMasterGain === 'function') {
       syncMasterGain();
     }
@@ -39831,6 +40666,7 @@ function open() {
 
 function stop() {
   nextToken();
+  closeHowTo();
   sandboxState.busy = false;
   meetState.findLocked = false;
   spellState.locked = false;
@@ -39888,6 +40724,8 @@ return {
   open,
   stop,
   applySettings,
+  openHowTo,
+  closeHowTo,
   getSubstagesForBand: getSubstagesForBandPublic,
   getProgressSummary,
   resetProgress,
