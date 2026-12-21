@@ -3275,7 +3275,7 @@
                     <span class="menu-sub">Stack, Add &amp; Split!</span>
                 </div>
 
-                <div data-view="fan" class="menu-card border-b-8 border-cyan-400 squish-btn">
+                <div data-view="fan" class="menu-card border-b-8 border-cyan-400 squish-btn hidden">
                     <div class="menu-icon">
                         <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <!-- Soft warm ceiling medallion halo -->
@@ -4125,7 +4125,7 @@
                             </div>
                             <span class="text-indigo-500 font-black text-base leading-none flex-shrink-0">›</span>
                         </button>
-                        <button type="button" data-open-submenu="fan" class="game-submenu-trigger min-w-0 p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/70 border-2 border-slate-200 hover:border-indigo-300 text-left flex items-center justify-between gap-1.5 squish-btn transition-colors">
+                        <button type="button" data-open-submenu="fan" class="game-submenu-trigger hidden min-w-0 p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/70 border-2 border-slate-200 hover:border-indigo-300 text-left flex items-center justify-between gap-1.5 squish-btn transition-colors">
                             <div class="flex items-center gap-2 min-w-0">
                                 <span class="text-xl leading-none flex-shrink-0">🪭</span>
                                 <div class="min-w-0">
@@ -4366,6 +4366,18 @@
                                 <div class="text-[11px] font-bold text-slate-500 leading-tight">Hide the top title banner to maximize card space</div>
                             </div>
                             <input id="opt-minimize-header" type="checkbox">
+                            <div class="toggle-slider"></div>
+                        </label>
+
+                        <!-- Show Fan Factory Game in Menus -->
+                        <label class="toggle-switch flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer">
+                            <div class="pr-2 min-w-0">
+                                <div class="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                                    <span>🪭</span><span>Show Fan Factory in Menus</span>
+                                </div>
+                                <div class="text-[11px] font-bold text-slate-500 leading-tight">Hidden by default — turn on to show Fan Factory in Home &amp; game menus</div>
+                            </div>
+                            <input id="opt-show-fan-game" type="checkbox">
                             <div class="toggle-slider"></div>
                         </label>
                     </div>
@@ -8263,6 +8275,7 @@ const DEFAULT_SETTINGS = {
     requireHoldHome: false,   // Toddler Lock: require double-tap on Home button to exit a game
     speechRate: 'normal',     // 'slow' (0.82), 'normal' (0.96), 'fast' (1.10)
     minimizeMenuHeader: false, // Minimize upper title banner on Main Menu to just show cards
+    showFanGame: false,        // Show Fan Factory game card in Home & settings menus (hidden by default)
     dragSpeed: 'normal',      // 1-finger drag sensitivity ('slow': 0.55x, 'normal': 1.0x, 'fast': 1.75x)
     voiceVolume: 1.0,         // Spoken voice / TTS volume (0.0 .. 1.0)
     sfxVolume: 0.85,          // Sound effects volume (0.0 .. 1.0)
@@ -8469,6 +8482,26 @@ const app = {
         if (optToggle) optToggle.checked = isMin;
     },
 
+    applyFanVisibilityState() {
+        const show = !!(this.settings && this.settings.showFanGame);
+        document.querySelectorAll('.menu-card[data-view="fan"]').forEach(el => {
+            el.classList.toggle('hidden', !show);
+        });
+        document.querySelectorAll('.game-submenu-trigger[data-open-submenu="fan"]').forEach(el => {
+            el.classList.toggle('hidden', !show);
+        });
+        const fanSubOpt = document.querySelector('#settings-submenu-select option[value="fan"]');
+        if (fanSubOpt) {
+            fanSubOpt.hidden = !show;
+            fanSubOpt.disabled = !show;
+        }
+        const optToggle = document.getElementById('opt-show-fan-game');
+        if (optToggle) optToggle.checked = show;
+        if (!show && this.currentView === 'fan') {
+            this.switchView('menu');
+        }
+    },
+
     applyAllGameSettings() {
         if (typeof phonicsGame !== 'undefined' && phonicsGame.applySettings) phonicsGame.applySettings();
         if (typeof numberGame !== 'undefined' && numberGame.applyMaxNumberSetting) numberGame.applyMaxNumberSetting();
@@ -8488,6 +8521,9 @@ const app = {
         } catch (e) {}
         if (typeof this.applyMenuHeaderState === 'function') {
             this.applyMenuHeaderState();
+        }
+        if (typeof this.applyFanVisibilityState === 'function') {
+            this.applyFanVisibilityState();
         }
         if (typeof this.applySolarCreditsState === 'function') {
             this.applySolarCreditsState();
@@ -8621,6 +8657,7 @@ const app = {
             this.pendingGameIntro = null;
             this.isOpeningView = false;
             this.applyMenuHeaderState();
+            this.applyFanVisibilityState();
             soundFX.playPop();
             return;
         }
@@ -13588,7 +13625,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const openSettingsSubmenu = (gameKey) => {
         const meta = GAME_SUBMENU_META[gameKey];
-        if (!meta) {
+        if (!meta || (gameKey === 'fan' && !(app.settings && app.settings.showFanGame))) {
             showMainSettings();
             return;
         }
@@ -13641,6 +13678,7 @@ window.addEventListener('DOMContentLoaded', () => {
         setChk('opt-confetti-enabled', s.confettiEnabled);
         setChk('opt-hold-home', s.requireHoldHome);
         setChk('opt-minimize-header', s.minimizeMenuHeader);
+        setChk('opt-show-fan-game', !!s.showFanGame);
 
         // 1. Phonics A-Z ('letters')
         setVal('opt-phonics-detail', s.phonicsDetail || 'full');
@@ -13873,6 +13911,12 @@ window.addEventListener('DOMContentLoaded', () => {
     bindCheckOpt('opt-confetti-enabled', 'confettiEnabled');
     bindCheckOpt('opt-hold-home', 'requireHoldHome');
     bindCheckOpt('opt-minimize-header', 'minimizeMenuHeader');
+    bindCheckOpt('opt-show-fan-game', 'showFanGame', () => {
+        app.applyFanVisibilityState();
+        if (!app.settings.showFanGame && activeSettingsSubmenu === 'fan') {
+            showMainSettings();
+        }
+    });
 
     // 1. Phonics A-Z ('letters')
     bindSelectOpt('opt-phonics-detail', 'phonicsDetail');
@@ -14109,6 +14153,7 @@ window.addEventListener('DOMContentLoaded', () => {
         app.applyMenuHeaderState();
     });
     app.applyMenuHeaderState();
+    app.applyFanVisibilityState();
 
     // Setup Collapsible Bottom Trays across all docks
     document.querySelectorAll('.controls-dock').forEach(dock => {
