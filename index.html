@@ -8768,14 +8768,27 @@ const geminiTTS = {
         }
     },
 
-    async fetchAudio(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, fallbackText = null) {
+    buildCacheKey(model, voice, text, style = null) {
+        const cleanText = cleanSpokenText(text);
+        const styleClean = (typeof style === 'string' && style.trim() && /^gemini-3\.8/i.test(model)) ? style.trim() : '';
+        if (!styleClean) return `${model}:${voice}:${cleanText}`;
+        let h = 2166136261;
+        for (let i = 0; i < styleClean.length; i++) {
+            h ^= styleClean.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return `${model}:${voice}:s2:${cleanText}:${(h >>> 0).toString(36)}`;
+    },
+
+    async fetchAudio(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, fallbackText = null, style = null) {
         const key = customKey || getApiKey();
         if (!key) throw new Error("No API key available");
         const cleanText = cleanSpokenText(text);
         if (!cleanText) return null;
         const plainFallbackText = cleanSpokenText(fallbackText || text) || cleanText;
+        const styleClean = (typeof style === 'string' && style.trim() && /^gemini-3\.8/i.test(model)) ? style.trim() : null;
 
-        const cacheKey = `${model}:${voice}:${cleanText}`;
+        const cacheKey = this.buildCacheKey(model, voice, cleanText, styleClean);
 
         // 1. Check memory cache
         if (this.memCache.has(cacheKey)) {
@@ -8802,6 +8815,13 @@ const geminiTTS = {
 
         const fetchPromise = (async () => {
             // Multi-schema fallback chain for Gemini TTS (strictly verbatim text!)
+            const g38Part = styleClean
+                ? { text: cleanText, speech_metadata: { style: styleClean } }
+                : { text: cleanText };
+            const g25Text = plainFallbackText.length <= 6
+                ? `Say clearly: ${plainFallbackText}`
+                : plainFallbackText;
+
             const strategies = [
                 {
                     id: 'gemini38-prebuilt',
@@ -8809,7 +8829,7 @@ const geminiTTS = {
                     body: {
                         contents: [{
                             role: "user",
-                            parts: [{ text: cleanText }]
+                            parts: [g38Part]
                         }],
                         generationConfig: {
                             responseModalities: ["AUDIO"],
@@ -8827,7 +8847,7 @@ const geminiTTS = {
                     id: 'gemini25-fallback',
                     model: 'gemini-2.5-flash-preview-tts',
                     body: {
-                        contents: [{ parts: [{ text: plainFallbackText }] }],
+                        contents: [{ parts: [{ text: g25Text }] }],
                         generationConfig: {
                             responseModalities: ["AUDIO"],
                             speechConfig: {
@@ -8849,7 +8869,7 @@ const geminiTTS = {
                             parts: [{
                                 text: cleanText,
                                 speech_metadata: {
-                                    style: "warm, cheerful, expressive early-childhood educator speaking clearly and naturally to an advanced two-year-old toddler"
+                                    style: styleClean || "warm, cheerful, expressive early-childhood educator speaking clearly and naturally to an advanced two-year-old toddler"
                                 }
                             }]
                         }],
@@ -8912,7 +8932,14 @@ const geminiTTS = {
                         pcmBytes[i] = binaryStr.charCodeAt(i);
                     }
 
-                    const wavBuffer = pcmToWav(pcmBytes, 24000, 1, 16);
+                    // Gemini 3.8 TTS returns complete RIFF WAV by default; earlier models return headerless 24kHz L16 PCM
+                    const isRiffWav = pcmBytes.length >= 12 &&
+                        pcmBytes[0] === 0x52 && pcmBytes[1] === 0x49 &&
+                        pcmBytes[2] === 0x46 && pcmBytes[3] === 0x46;
+                    const wavBuffer = isRiffWav
+                        ? pcmBytes.buffer.slice(pcmBytes.byteOffset, pcmBytes.byteOffset + pcmBytes.byteLength)
+                        : pcmToWav(pcmBytes, 24000, 1, 16);
+
                     this.workingStrategy = strat.id;
                     try {
                         localStorage.setItem('tlh_isolated_v3_working_strat', strat.id);
@@ -8953,7 +8980,7 @@ const geminiTTS = {
         }
     },
 
-    async play(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, onPlayStart = null, onPlayEnd = null, fallbackText = null) {
+    async play(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, onPlayStart = null, onPlayEnd = null, fallbackText = null, style = null) {
         this.stop();
         const myReqId = ++this.playReqId;
 
@@ -8970,12 +8997,13 @@ const geminiTTS = {
 
         const cleanText = cleanSpokenText(text);
         if (!cleanText) return;
+        const styleClean = (typeof style === 'string' && style.trim() && /^gemini-3\.8/i.test(model)) ? style.trim() : null;
 
         if (typeof app !== 'undefined' && app.setSpeakingUI) {
             app.setSpeakingUI(true);
         }
 
-        const cacheKey = `${model}:${voice}:${cleanText}`;
+        const cacheKey = this.buildCacheKey(model, voice, cleanText, styleClean);
 
         const playAudioBuffer = async (audioBuf) => {
             if (myReqId !== this.playReqId) return;
@@ -9026,7 +9054,7 @@ const geminiTTS = {
                 return;
             }
 
-            wavBuf = await this.fetchAudio(cleanText, model, voice, customKey, fallbackText);
+            wavBuf = await this.fetchAudio(cleanText, model, voice, customKey, fallbackText, styleClean);
             if (!wavBuf || myReqId !== this.playReqId) {
                 if (myReqId === this.playReqId && typeof app !== 'undefined' && app.setSpeakingUI) {
                     app.setSpeakingUI(false);
@@ -9156,12 +9184,18 @@ const geminiTTS = {
         const warmStep = async () => {
             if (app.currentView !== viewName || (typeof precacheManager !== 'undefined' && precacheManager.state === 'running')) return;
             if (idx >= phrases.length) return;
-            const phrase = cleanSpokenText(phrases[idx++]);
-            const cacheKey = `${model}:${voice}:${phrase}`;
-            if (!this.hasCached(cacheKey) && !this.knownDbKeys.has(cacheKey)) {
-                try {
-                    await this.fetchAudio(phrase, model, voice, key);
-                } catch (e) {}
+            const rawItem = phrases[idx++];
+            const isObj = rawItem && typeof rawItem === 'object';
+            const phrase = cleanSpokenText(isObj ? rawItem.text : rawItem);
+            const fallbackText = isObj ? (rawItem.fallbackText || phrase) : phrase;
+            const style = isObj ? (rawItem.style || null) : null;
+            if (phrase) {
+                const cacheKey = this.buildCacheKey(model, voice, phrase, style);
+                if (!this.hasCached(cacheKey) && !this.knownDbKeys.has(cacheKey)) {
+                    try {
+                        await this.fetchAudio(phrase, model, voice, key, fallbackText, style);
+                    } catch (e) {}
+                }
             }
             this.warmUpTimer = setTimeout(warmStep, delayMs);
         };
@@ -9197,8 +9231,19 @@ const precacheManager = {
     getCoreWordPool() {
         const list = [];
         const seen = new Set();
-        const add = (txt) => {
-            const c = cleanSpokenText(txt);
+        const add = (item) => {
+            if (item && typeof item === 'object' && item.text) {
+                const c = cleanSpokenText(item.text);
+                const fb = cleanSpokenText(item.fallbackText || item.text) || c;
+                const st = (typeof item.style === 'string' && item.style.trim()) ? item.style.trim() : null;
+                const dedupeKey = st ? `${c}::${st}` : c;
+                if (c && !seen.has(dedupeKey)) {
+                    seen.add(dedupeKey);
+                    list.push({ text: c, fallbackText: fb, style: st });
+                }
+                return;
+            }
+            const c = cleanSpokenText(item);
             if (c && !seen.has(c)) {
                 seen.add(c);
                 list.push(c);
@@ -9445,7 +9490,10 @@ const precacheManager = {
         this.cachedCount = 0;
 
         for (const word of this.allWords) {
-            const cacheKey = `${model}:${voice}:${word}`;
+            const isObj = word && typeof word === 'object';
+            const wText = isObj ? word.text : word;
+            const wStyle = isObj ? (word.style || null) : null;
+            const cacheKey = geminiTTS.buildCacheKey(model, voice, wText, wStyle);
             if (geminiTTS.hasCached(cacheKey) || geminiTTS.knownDbKeys.has(cacheKey)) {
                 this.cachedCount++;
             } else {
@@ -9545,10 +9593,14 @@ const precacheManager = {
         }
 
         const word = this.uncachedQueue.shift();
+        const isObj = word && typeof word === 'object';
+        const wText = isObj ? word.text : word;
+        const wFallback = isObj ? (word.fallbackText || wText) : wText;
+        const wStyle = isObj ? (word.style || null) : null;
         const model = getTtsModel();
         const voice = getTtsVoice();
         const key = getApiKey();
-        const cacheKey = `${model}:${voice}:${word}`;
+        const cacheKey = geminiTTS.buildCacheKey(model, voice, wText, wStyle);
 
         // Verify if cached while in queue
         if (geminiTTS.hasCached(cacheKey) || geminiTTS.knownDbKeys.has(cacheKey)) {
@@ -9560,10 +9612,10 @@ const precacheManager = {
         }
 
         const cfg = this.getTierConfig();
-        this.updateUI(`Caching "${word}"...`);
+        this.updateUI(`Caching "${wFallback}"...`);
 
         try {
-            await geminiTTS.fetchAudio(word, model, voice, key);
+            await geminiTTS.fetchAudio(wText, model, voice, key, wFallback, wStyle);
             if (this.state !== 'running') {
                 this.cachedCount++;
                 this.updateUI();
@@ -11341,6 +11393,7 @@ const app = {
         }
 
         let geminiRaw = (opts && typeof opts.geminiText === 'string' && opts.geminiText.trim()) ? opts.geminiText : null;
+        let geminiStyleRaw = (opts && typeof opts.geminiStyle === 'string' && opts.geminiStyle.trim()) ? opts.geminiStyle.trim() : null;
 
         if (this.pendingGameIntro) {
             const intro = this.pendingGameIntro;
@@ -11351,6 +11404,7 @@ const app = {
             if (geminiRaw && !geminiRaw.trim().startsWith(intro)) {
                 geminiRaw = `${intro} ${geminiRaw}`;
             }
+            geminiStyleRaw = null;
         }
 
         const clean = cleanSpokenText(text);
@@ -11384,10 +11438,12 @@ const app = {
 
         const key = getApiKey();
         const activeModel = getTtsModel();
-        const geminiClean = (geminiRaw && /^gemini-3\.8/i.test(activeModel))
+        const isGemini38 = /^gemini-3\.8/i.test(activeModel);
+        const geminiClean = (geminiRaw && isGemini38)
             ? (cleanSpokenText(geminiRaw) || clean)
             : clean;
-        const cacheKey = `${activeModel}:${getTtsVoice()}:${geminiClean}`;
+        const geminiStyle = (geminiStyleRaw && isGemini38) ? geminiStyleRaw : null;
+        const cacheKey = geminiTTS.buildCacheKey(activeModel, getTtsVoice(), geminiClean, geminiStyle);
         const isCached = key && geminiTTS.hasCached(cacheKey);
         const canUseGemini = key && (!geminiTTS.isCoolingDown() || isCached);
 
@@ -11412,7 +11468,7 @@ const app = {
                 fireEnd();
             };
 
-            geminiTTS.play(geminiClean, activeModel, getTtsVoice(), key, onGeminiStart, onGeminiEnd, clean).catch((err) => {
+            geminiTTS.play(geminiClean, activeModel, getTtsVoice(), key, onGeminiStart, onGeminiEnd, clean, geminiStyle).catch((err) => {
                 console.warn('Gemini TTS fallback to Device Voice:', err);
                 if (token === this.speechToken && !endFired) {
                     if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
@@ -32999,21 +33055,32 @@ function getWarmupPhrases() {
   const seen = new Set();
   const out = [];
   const add = (p) => {
+    if (p && typeof p === 'object' && p.text) {
+      const k = p.text + '::' + (p.style || '');
+      if (!seen.has(k)) {
+        seen.add(k);
+        out.push(p);
+      }
+      return;
+    }
     const s = String(p || '').trim();
     if (s && !seen.has(s)) {
       seen.add(s);
       out.push(s);
     }
   };
-  const coreExpressivePhonemes = ["/sː/","/æ/","/t/","/p/","/ɪ/","/nː/","/mː/","/d/","/ɡ/","/ɑ/","/k/","/ɛ/","/ʌ/","/ɹː/","/h/","/b/","/fː/","/lː/","/dʒ/","/vː/","/w/","/ks/","/j/","/zː/","/kw/","/ʃː/","/tʃ/","/θː/","/ŋː/","/iː/","/uː/","/ðː/","/ʊ/"];
-  for (const script of coreExpressivePhonemes) {
-    add(script);
+  const coreExpressivePhonemes = [{"text":"sss.","fallbackText":"sss.","style":"Calm American English kindergarten phonics teacher holding the unvoiced snake 's' sound as in 'sun', pure crisp hiss, no vowel"},{"text":"/æ/","fallbackText":"ah.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the short 'a' vowel sound as in 'apple' and 'ant', bright and steady, no gasping"},{"text":"/t/","fallbackText":"tuh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp, unvoiced 't' sound as in 'tap', short clean consonant"},{"text":"puh.","fallbackText":"puh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp, soft unvoiced 'p' lip-pop sound as in 'pig', short clean consonant"},{"text":"ih.","fallbackText":"ih.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the short 'i' vowel sound as in 'igloo' and 'sit', crisp and distinct from 'eh'"},{"text":"nnn.","fallbackText":"nnn.","style":"Calm American English kindergarten phonics teacher holding the clear nasal 'n' consonant sound as in 'nest' and 'net', tongue behind top teeth, clear 'nnn', not 'm' and not 'o'"},{"text":"mmm.","fallbackText":"mmm.","style":"Calm American English kindergarten phonics teacher holding the warm hummed 'm' consonant sound as in 'mat' and 'moon', lips gently closed, clear 'mmm'"},{"text":"/d/","fallbackText":"duh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp, voiced 'd' consonant sound as in 'dog' and 'dad', short clean tap"},{"text":"/ɡ/","fallbackText":"guh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp, voiced hard 'g' sound as in 'goat' and 'gas', short clean consonant, no gasping"},{"text":"/ɑ/","fallbackText":"aw.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the short 'o' vowel sound as in 'octopus' and 'hot', open rounded 'ah/aw', not long 'oh'"},{"text":"/k/","fallbackText":"kuh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp, unvoiced hard 'k' sound as in 'cat' and 'kid', short clean consonant, no gasping"},{"text":"/ɛ/","fallbackText":"eh.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the short 'e' vowel sound as in 'egg' and 'bed', steady and clear"},{"text":"uh.","fallbackText":"uh.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the short 'u' vowel sound as in 'umbrella' and 'cup', short and calm"},{"text":"rrr.","fallbackText":"rrr.","style":"Calm American English kindergarten phonics teacher smoothly holding the American English 'r' sound as in 'red' and 'rabbit', clear 'rrr', no vowel"},{"text":"huh.","fallbackText":"huh.","style":"Calm American English kindergarten phonics teacher demonstrating a soft, breathy unvoiced 'h' sound as in 'hat' and 'hop', light and calm"},{"text":"/b/","fallbackText":"buh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp, voiced 'b' lip-pop consonant sound as in 'bat' and 'ball', short and clean"},{"text":"fff.","fallbackText":"fff.","style":"Calm American English kindergarten phonics teacher holding the soft unvoiced 'f' consonant sound as in 'fish' and 'fun', top teeth on bottom lip blowing steady air, no gasping"},{"text":"lll.","fallbackText":"lll.","style":"Calm American English kindergarten phonics teacher smoothly holding the clear English 'l' sound as in 'lion' and 'log', tongue behind top teeth, clear 'lll'"},{"text":"juh.","fallbackText":"juh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp voiced 'j' consonant sound as in 'jam' and 'jet', short and clear"},{"text":"vvv.","fallbackText":"vvv.","style":"Calm American English kindergarten phonics teacher holding the voiced buzzing 'v' consonant sound as in 'van' and 'violin', teeth on lip with clear buzz"},{"text":"wuh.","fallbackText":"wuh.","style":"Calm American English kindergarten phonics teacher demonstrating a light, quick 'w' glide sound as in 'web' and 'wet', short and clear"},{"text":"/ks/","fallbackText":"ks.","style":"Calm American English kindergarten phonics teacher demonstrating the crisp 'ks' sound of letter X as in the end of 'fox' and 'box', short and clear"},{"text":"yuh.","fallbackText":"yuh.","style":"Calm American English kindergarten phonics teacher demonstrating a light, quick 'y' consonant glide sound as in 'yes' and 'yellow', distinct from 'ee'"},{"text":"zzz.","fallbackText":"zzz.","style":"Calm American English kindergarten phonics teacher holding the voiced buzzing bee 'z' consonant sound as in 'zip' and 'zebra', clear steady 'zzz'"},{"text":"kwuh.","fallbackText":"kwuh.","style":"Calm American English kindergarten phonics teacher demonstrating the crisp 'kw' sound of 'qu' as in 'queen' and 'quack', short and clear, not 'coo'"},{"text":"shh.","fallbackText":"shh.","style":"Calm American English kindergarten phonics teacher holding the soft 'sh' digraph sound as in 'ship' and 'shoe', smooth steady 'shhh'"},{"text":"chh.","fallbackText":"chh.","style":"Calm American English kindergarten phonics teacher demonstrating a crisp unvoiced 'ch' train sound as in 'chip' and 'chin', short and clear"},{"text":"/θː/","fallbackText":"th.","style":"Calm American English kindergarten phonics teacher holding the soft unvoiced 'th' sound as in 'thin' and 'thumb', tongue tip between teeth blowing steady air, not 's' and not a gasp"},{"text":"nng.","fallbackText":"nng.","style":"Calm American English kindergarten phonics teacher holding the back-of-tongue nasal 'ng' sound as in the end of 'ring' and 'song', clear resonant 'ng', not 'um'"},{"text":"eee.","fallbackText":"eee.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the long 'ee' vowel sound as in 'bee' and 'tree', bright and steady"},{"text":"ooo.","fallbackText":"ooo.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the long 'oo' vowel sound as in 'moon' and 'spoon', smooth rounded 'oo', not 'woo'"},{"text":"/ðə/","fallbackText":"thuh.","style":"Calm American English kindergarten phonics teacher demonstrating the soft voiced 'th' sound as at the start of 'this' and 'that', brief gentle tongue-between-teeth 'th', NOT 'z' and NOT 'v'"},{"text":"/ʊ/","fallbackText":"uh.","style":"Calm American English kindergarten phonics teacher clearly pronouncing the short 'oo' vowel sound as in 'book' and 'foot', brief and gentle"}];
+  for (const item of coreExpressivePhonemes) {
+    add(item);
   }
   for (const phrase of [
     'Alphaland!',
     'Word magic!',
     'Hold hands!',
     'Great reading!',
+    'Can you find',
+    'That block says',
+    'Listen for',
     'Hmm, silly word! Swap a block and try again!'
   ]) {
     add(phrase);
@@ -37135,8 +37202,9 @@ const PHONEME_SPECS = {
     id: 's',
     ipa: '/s/',
     ttsScript: 'sss',
-    expressiveScript: 'sss.',
-    geminiIpa: '/sː/',
+    expressiveScript: "sss.",
+    geminiIpa: "sss.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the unvoiced snake 's' sound as in 'sun', pure crisp hiss, no vowel",
     synthType: 'unvoiced_fricative',
     coachTip: 'Gentle snake hiss through closed teeth — pure air, no "suh"!'
   },
@@ -37144,8 +37212,9 @@ const PHONEME_SPECS = {
     id: 'a',
     ipa: '/æ/',
     ttsScript: 'aah',
-    expressiveScript: 'ah.',
-    geminiIpa: '/æ/',
+    expressiveScript: "ah.",
+    geminiIpa: "/æ/",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the short 'a' vowel sound as in 'apple' and 'ant', bright and steady, no gasping",
     synthType: 'short_vowel',
     coachTip: 'Short, bright open /a/ as in apple and ant.'
   },
@@ -37153,8 +37222,9 @@ const PHONEME_SPECS = {
     id: 't',
     ipa: '/t/',
     ttsScript: 't',
-    expressiveScript: 'tuh.',
-    geminiIpa: '/t/',
+    expressiveScript: "tuh.",
+    geminiIpa: "/t/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, unvoiced 't' sound as in 'tap', short clean consonant",
     synthType: 'unvoiced_stop',
     coachTip: 'Tiny crisp tongue-tip tap — no "tuh"!'
   },
@@ -37162,8 +37232,9 @@ const PHONEME_SPECS = {
     id: 'p',
     ipa: '/p/',
     ttsScript: 'p',
-    expressiveScript: 'puh.',
-    geminiIpa: '/p/',
+    expressiveScript: "puh.",
+    geminiIpa: "puh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, soft unvoiced 'p' lip-pop sound as in 'pig', short clean consonant",
     synthType: 'unvoiced_stop',
     coachTip: 'Soft lip puff of air — whisper quiet, no "puh"!'
   },
@@ -37171,8 +37242,9 @@ const PHONEME_SPECS = {
     id: 'i',
     ipa: '/ɪ/',
     ttsScript: 'ih',
-    expressiveScript: 'ih.',
-    geminiIpa: '/ɪ/',
+    expressiveScript: "ih.",
+    geminiIpa: "ih.",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the short 'i' vowel sound as in 'igloo' and 'sit', crisp and distinct from 'eh'",
     synthType: 'short_vowel',
     coachTip: 'Short, quick /i/ as in igloo and pin.'
   },
@@ -37180,8 +37252,9 @@ const PHONEME_SPECS = {
     id: 'n',
     ipa: '/n/',
     ttsScript: 'nnn',
-    expressiveScript: 'nnn.',
-    geminiIpa: '/nː/',
+    expressiveScript: "nnn.",
+    geminiIpa: "nnn.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the clear nasal 'n' consonant sound as in 'nest' and 'net', tongue behind top teeth, clear 'nnn', not 'm' and not 'o'",
     synthType: 'nasal',
     coachTip: 'Tongue behind top teeth, hum softly through the nose — no "nuh"!'
   },
@@ -37189,8 +37262,9 @@ const PHONEME_SPECS = {
     id: 'm',
     ipa: '/m/',
     ttsScript: 'mmm',
-    expressiveScript: 'mmm.',
-    geminiIpa: '/mː/',
+    expressiveScript: "mmm.",
+    geminiIpa: "mmm.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the warm hummed 'm' consonant sound as in 'mat' and 'moon', lips gently closed, clear 'mmm'",
     synthType: 'nasal',
     coachTip: 'Lips closed gently, tasty "mmm" hum — no "muh"!'
   },
@@ -37198,8 +37272,9 @@ const PHONEME_SPECS = {
     id: 'd',
     ipa: '/d/',
     ttsScript: 'd',
-    expressiveScript: 'duh.',
-    geminiIpa: '/d/',
+    expressiveScript: "duh.",
+    geminiIpa: "/d/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, voiced 'd' consonant sound as in 'dog' and 'dad', short clean tap",
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced tongue tap — short and snappy, no "duh"!'
   },
@@ -37207,8 +37282,9 @@ const PHONEME_SPECS = {
     id: 'g',
     ipa: '/ɡ/',
     ttsScript: 'g',
-    expressiveScript: 'guh.',
-    geminiIpa: '/ɡ/',
+    expressiveScript: "guh.",
+    geminiIpa: "/ɡ/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, voiced hard 'g' sound as in 'goat' and 'gas', short clean consonant, no gasping",
     synthType: 'voiced_stop',
     coachTip: 'Quick throat bounce — clipped clean, no "guh"!'
   },
@@ -37216,8 +37292,9 @@ const PHONEME_SPECS = {
     id: 'o',
     ipa: '/ɒ/',
     ttsScript: 'oh',
-    expressiveScript: 'aw.',
-    geminiIpa: '/ɑ/',
+    expressiveScript: "aw.",
+    geminiIpa: "/ɑ/",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the short 'o' vowel sound as in 'octopus' and 'hot', open rounded 'ah/aw', not long 'oh'",
     synthType: 'short_vowel',
     coachTip: 'Round open /o/ as in octopus and hot.'
   },
@@ -37225,8 +37302,9 @@ const PHONEME_SPECS = {
     id: 'c',
     ipa: '/k/',
     ttsScript: 'k',
-    expressiveScript: 'kuh.',
-    geminiIpa: '/k/',
+    expressiveScript: "kuh.",
+    geminiIpa: "/k/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, unvoiced hard 'k' sound as in 'cat' and 'kid', short clean consonant, no gasping",
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — same sound as k, no "cuh"!'
   },
@@ -37234,8 +37312,9 @@ const PHONEME_SPECS = {
     id: 'k',
     ipa: '/k/',
     ttsScript: 'k',
-    expressiveScript: 'kuh.',
-    geminiIpa: '/k/',
+    expressiveScript: "kuh.",
+    geminiIpa: "/k/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, unvoiced hard 'k' sound as in 'cat' and 'kid', short clean consonant, no gasping",
     synthType: 'unvoiced_stop',
     coachTip: 'Crisp back-of-mouth click — pure air burst, no "kuh"!'
   },
@@ -37243,8 +37322,9 @@ const PHONEME_SPECS = {
     id: 'e',
     ipa: '/ɛ/',
     ttsScript: 'eh',
-    expressiveScript: 'eh.',
-    geminiIpa: '/ɛ/',
+    expressiveScript: "eh.",
+    geminiIpa: "/ɛ/",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the short 'e' vowel sound as in 'egg' and 'bed', steady and clear",
     synthType: 'short_vowel',
     coachTip: 'Short relaxed /e/ as in egg and bed.'
   },
@@ -37252,8 +37332,9 @@ const PHONEME_SPECS = {
     id: 'u',
     ipa: '/ʌ/',
     ttsScript: 'uh',
-    expressiveScript: 'uh.',
-    geminiIpa: '/ʌ/',
+    expressiveScript: "uh.",
+    geminiIpa: "uh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the short 'u' vowel sound as in 'umbrella' and 'cup', short and calm",
     synthType: 'short_vowel',
     coachTip: 'Short bouncy /u/ as in umbrella and cup.'
   },
@@ -37261,8 +37342,9 @@ const PHONEME_SPECS = {
     id: 'r',
     ipa: '/r/',
     ttsScript: 'rrr',
-    expressiveScript: 'rrr.',
-    geminiIpa: '/ɹː/',
+    expressiveScript: "rrr.",
+    geminiIpa: "rrr.",
+    geminiStyle: "Calm American English kindergarten phonics teacher smoothly holding the American English 'r' sound as in 'red' and 'rabbit', clear 'rrr', no vowel",
     synthType: 'liquid',
     coachTip: 'Smooth curled-tongue "rrr" — avoid turning it into "ruh"!'
   },
@@ -37270,8 +37352,9 @@ const PHONEME_SPECS = {
     id: 'h',
     ipa: '/h/',
     ttsScript: 'hhh',
-    expressiveScript: 'huh.',
-    geminiIpa: '/h/',
+    expressiveScript: "huh.",
+    geminiIpa: "huh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a soft, breathy unvoiced 'h' sound as in 'hat' and 'hop', light and calm",
     synthType: 'unvoiced_fricative',
     coachTip: 'Warm quiet breath out like misting a mirror — no "huh"!'
   },
@@ -37279,8 +37362,9 @@ const PHONEME_SPECS = {
     id: 'b',
     ipa: '/b/',
     ttsScript: 'b',
-    expressiveScript: 'buh.',
-    geminiIpa: '/b/',
+    expressiveScript: "buh.",
+    geminiIpa: "/b/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, voiced 'b' lip-pop consonant sound as in 'bat' and 'ball', short and clean",
     synthType: 'voiced_stop',
     coachTip: 'Quick voiced lip pop — crisp and clipped, no "buh"!'
   },
@@ -37288,8 +37372,9 @@ const PHONEME_SPECS = {
     id: 'f',
     ipa: '/f/',
     ttsScript: 'fff',
-    expressiveScript: 'fff.',
-    geminiIpa: '/fː/',
+    expressiveScript: "fff.",
+    geminiIpa: "fff.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the soft unvoiced 'f' consonant sound as in 'fish' and 'fun', top teeth on bottom lip blowing steady air, no gasping",
     synthType: 'unvoiced_fricative',
     coachTip: 'Top teeth lightly on bottom lip, blow soft air — no "fuh"!'
   },
@@ -37297,8 +37382,9 @@ const PHONEME_SPECS = {
     id: 'l',
     ipa: '/l/',
     ttsScript: 'lll',
-    expressiveScript: 'lll.',
-    geminiIpa: '/lː/',
+    expressiveScript: "lll.",
+    geminiIpa: "lll.",
+    geminiStyle: "Calm American English kindergarten phonics teacher smoothly holding the clear English 'l' sound as in 'lion' and 'log', tongue behind top teeth, clear 'lll'",
     synthType: 'liquid',
     coachTip: 'Tip of tongue on ridge behind teeth, smooth "lll" — no "luh"!'
   },
@@ -37306,8 +37392,9 @@ const PHONEME_SPECS = {
     id: 'j',
     ipa: '/dʒ/',
     ttsScript: 'j',
-    expressiveScript: 'juh.',
-    geminiIpa: '/dʒ/',
+    expressiveScript: "juh.",
+    geminiIpa: "juh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp voiced 'j' consonant sound as in 'jam' and 'jet', short and clear",
     synthType: 'voiced_affricate',
     coachTip: 'Crisp voiced /j/ burst as in jam — keep it short, no "juh"!'
   },
@@ -37315,8 +37402,9 @@ const PHONEME_SPECS = {
     id: 'v',
     ipa: '/v/',
     ttsScript: 'vvv',
-    expressiveScript: 'vvv.',
-    geminiIpa: '/vː/',
+    expressiveScript: "vvv.",
+    geminiIpa: "vvv.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the voiced buzzing 'v' consonant sound as in 'van' and 'violin', teeth on lip with clear buzz",
     synthType: 'voiced_fricative',
     coachTip: 'Teeth on lip like f, add a gentle buzz — no "vuh"!'
   },
@@ -37324,8 +37412,9 @@ const PHONEME_SPECS = {
     id: 'w',
     ipa: '/w/',
     ttsScript: 'wuh',
-    expressiveScript: 'wuh.',
-    geminiIpa: '/w/',
+    expressiveScript: "wuh.",
+    geminiIpa: "wuh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a light, quick 'w' glide sound as in 'web' and 'wet', short and clear",
     synthType: 'glide',
     coachTip: 'Tight round lips gliding open quickly — keep it light!'
   },
@@ -37333,8 +37422,9 @@ const PHONEME_SPECS = {
     id: 'x',
     ipa: '/ks/',
     ttsScript: 'ks',
-    expressiveScript: 'ks.',
-    geminiIpa: '/ks/',
+    expressiveScript: "ks.",
+    geminiIpa: "/ks/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating the crisp 'ks' sound of letter X as in the end of 'fox' and 'box', short and clear",
     synthType: 'unvoiced_affricate',
     coachTip: 'Two fast friends together: crisp /k/ plus /s/ hiss!'
   },
@@ -37342,8 +37432,9 @@ const PHONEME_SPECS = {
     id: 'y',
     ipa: '/j/',
     ttsScript: 'yuh',
-    expressiveScript: 'yuh.',
-    geminiIpa: '/j/',
+    expressiveScript: "yuh.",
+    geminiIpa: "yuh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a light, quick 'y' consonant glide sound as in 'yes' and 'yellow', distinct from 'ee'",
     synthType: 'glide',
     coachTip: 'Quick high tongue glide as in yellow — keep the tail short!'
   },
@@ -37351,8 +37442,9 @@ const PHONEME_SPECS = {
     id: 'z',
     ipa: '/z/',
     ttsScript: 'zzz',
-    expressiveScript: 'zzz.',
-    geminiIpa: '/zː/',
+    expressiveScript: "zzz.",
+    geminiIpa: "zzz.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the voiced buzzing bee 'z' consonant sound as in 'zip' and 'zebra', clear steady 'zzz'",
     synthType: 'voiced_fricative',
     coachTip: 'Buzzy bee sound with closed teeth — no "zuh"!'
   },
@@ -37362,8 +37454,9 @@ const PHONEME_SPECS = {
     id: 'qu',
     ipa: '/kw/',
     ttsScript: 'kw',
-    expressiveScript: 'kwuh.',
-    geminiIpa: '/kw/',
+    expressiveScript: "kwuh.",
+    geminiIpa: "kwuh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating the crisp 'kw' sound of 'qu' as in 'queen' and 'quack', short and clear, not 'coo'",
     synthType: 'stop_glide',
     coachTip: 'Crisp /k/ burst flowing right into a /w/ lip glide!'
   },
@@ -37371,8 +37464,9 @@ const PHONEME_SPECS = {
     id: 'sh',
     ipa: '/ʃ/',
     ttsScript: 'shh',
-    expressiveScript: 'shh.',
-    geminiIpa: '/ʃː/',
+    expressiveScript: "shh.",
+    geminiIpa: "shh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the soft 'sh' digraph sound as in 'ship' and 'shoe', smooth steady 'shhh'",
     synthType: 'unvoiced_fricative',
     coachTip: 'Soft rounded-lips "shhh" hush — no vowel at the end!'
   },
@@ -37380,8 +37474,9 @@ const PHONEME_SPECS = {
     id: 'ch',
     ipa: '/tʃ/',
     ttsScript: 'ch',
-    expressiveScript: 'ch.',
-    geminiIpa: '/tʃ/',
+    expressiveScript: "chh.",
+    geminiIpa: "chh.",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp unvoiced 'ch' train sound as in 'chip' and 'chin', short and clear",
     synthType: 'unvoiced_affricate',
     coachTip: 'Train-chug burst: crisp /t/ straight into tight /sh/!'
   },
@@ -37389,8 +37484,9 @@ const PHONEME_SPECS = {
     id: 'th',
     ipa: '/θ/',
     ttsScript: 'thh',
-    expressiveScript: 'th.',
-    geminiIpa: '/θː/',
+    expressiveScript: "th.",
+    geminiIpa: "/θː/",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the soft unvoiced 'th' sound as in 'thin' and 'thumb', tongue tip between teeth blowing steady air, not 's' and not a gasp",
     synthType: 'unvoiced_fricative',
     coachTip: 'Tongue tip gently between teeth, soft air stream as in thin.'
   },
@@ -37398,8 +37494,9 @@ const PHONEME_SPECS = {
     id: 'ck',
     ipa: '/k/',
     ttsScript: 'k',
-    expressiveScript: 'kuh.',
-    geminiIpa: '/k/',
+    expressiveScript: "kuh.",
+    geminiIpa: "/k/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating a crisp, unvoiced hard 'k' sound as in 'cat' and 'kid', short clean consonant, no gasping",
     synthType: 'unvoiced_stop',
     coachTip: 'Two letters, one crisp /k/ burst as in duck!'
   },
@@ -37407,8 +37504,9 @@ const PHONEME_SPECS = {
     id: 'ng',
     ipa: '/ŋ/',
     ttsScript: 'nng',
-    expressiveScript: 'ng.',
-    geminiIpa: '/ŋː/',
+    expressiveScript: "nng.",
+    geminiIpa: "nng.",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the back-of-tongue nasal 'ng' sound as in the end of 'ring' and 'song', clear resonant 'ng', not 'um'",
     synthType: 'nasal',
     coachTip: 'Back-of-tongue nasal ring as in ring and song — no hard g!'
   },
@@ -37416,8 +37514,9 @@ const PHONEME_SPECS = {
     id: 'ee',
     ipa: '/iː/',
     ttsScript: 'eee',
-    expressiveScript: 'ee.',
-    geminiIpa: '/iː/',
+    expressiveScript: "eee.",
+    geminiIpa: "eee.",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the long 'ee' vowel sound as in 'bee' and 'tree', bright and steady",
     synthType: 'long_vowel',
     coachTip: 'Happy smiling long /ee/ as in bee and tree!'
   },
@@ -37425,8 +37524,9 @@ const PHONEME_SPECS = {
     id: 'oo',
     ipa: '/uː/',
     ttsScript: 'ooo',
-    expressiveScript: 'oo.',
-    geminiIpa: '/uː/',
+    expressiveScript: "ooo.",
+    geminiIpa: "ooo.",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the long 'oo' vowel sound as in 'moon' and 'spoon', smooth rounded 'oo', not 'woo'",
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and spoon!'
   },
@@ -37436,8 +37536,9 @@ const PHONEME_SPECS = {
     id: 'th_unvoiced',
     ipa: '/θ/',
     ttsScript: 'thh',
-    expressiveScript: 'th.',
-    geminiIpa: '/θː/',
+    expressiveScript: "th.",
+    geminiIpa: "/θː/",
+    geminiStyle: "Calm American English kindergarten phonics teacher holding the soft unvoiced 'th' sound as in 'thin' and 'thumb', tongue tip between teeth blowing steady air, not 's' and not a gasp",
     synthType: 'unvoiced_fricative',
     coachTip: 'Quiet airy tongue-between-teeth /th/ as in thumb and moth.'
   },
@@ -37445,8 +37546,9 @@ const PHONEME_SPECS = {
     id: 'th_voiced',
     ipa: '/ð/',
     ttsScript: 'thzz',
-    expressiveScript: 'th.',
-    geminiIpa: '/ðː/',
+    expressiveScript: "thuh.",
+    geminiIpa: "/ðə/",
+    geminiStyle: "Calm American English kindergarten phonics teacher demonstrating the soft voiced 'th' sound as at the start of 'this' and 'that', brief gentle tongue-between-teeth 'th', NOT 'z' and NOT 'v'",
     synthType: 'voiced_fricative',
     coachTip: 'Tickly buzzy tongue-between-teeth /th/ as in this and that.'
   },
@@ -37454,8 +37556,9 @@ const PHONEME_SPECS = {
     id: 'oo_long',
     ipa: '/uː/',
     ttsScript: 'ooo',
-    expressiveScript: 'oo.',
-    geminiIpa: '/uː/',
+    expressiveScript: "ooo.",
+    geminiIpa: "ooo.",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the long 'oo' vowel sound as in 'moon' and 'spoon', smooth rounded 'oo', not 'woo'",
     synthType: 'long_vowel',
     coachTip: 'Long rounded /oo/ as in moon and zoo.'
   },
@@ -37463,8 +37566,9 @@ const PHONEME_SPECS = {
     id: 'oo_short',
     ipa: '/ʊ/',
     ttsScript: 'ooh',
-    expressiveScript: 'uh.',
-    geminiIpa: '/ʊ/',
+    expressiveScript: "uh.",
+    geminiIpa: "/ʊ/",
+    geminiStyle: "Calm American English kindergarten phonics teacher clearly pronouncing the short 'oo' vowel sound as in 'book' and 'foot', brief and gentle",
     synthType: 'short_vowel',
     coachTip: 'Short gentle /oo/ as in book and foot.'
   }
@@ -38657,7 +38761,7 @@ function speakViaToddlerLabOrFallback(text, opts = {}, gen = playbackGen) {
       }
 
       try {
-        const speakOpts = (opts && opts.geminiText) ? { geminiText: String(opts.geminiText) } : null;
+        const speakOpts = (opts && (opts.geminiText || opts.geminiStyle)) ? { geminiText: opts.geminiText ? String(opts.geminiText) : null, geminiStyle: opts.geminiStyle ? String(opts.geminiStyle) : null } : null;
         appRef.speak(str, null, finish, speakOpts);
       } catch {
         finish();
@@ -38678,7 +38782,7 @@ function playPhoneme(phonemeId, { stretch = false } = {}) {
   if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && spec && isVoiceEnabled()) {
     return speakViaToddlerLabOrFallback(
       spec.expressiveScript || spec.ttsScript,
-      { rate: stretch ? 0.85 : 0.96, pitch: 1.08, geminiText: spec.geminiIpa || null },
+      { rate: stretch ? 0.85 : 0.96, pitch: 1.08, geminiText: spec.geminiIpa || null, geminiStyle: spec.geminiStyle || null },
       gen
     );
   }
@@ -38693,9 +38797,9 @@ function speakWord(word, { rate = 0.9, pitch = 1.08 } = {}) {
   return speakViaToddlerLabOrFallback(word, { rate, pitch }, gen);
 }
 
-function speakPrompt(text, { rate = 0.95, pitch = 1.06, geminiText = null } = {}) {
+function speakPrompt(text, { rate = 0.95, pitch = 1.06, geminiText = null, geminiStyle = null } = {}) {
   const gen = playbackGen;
-  return speakViaToddlerLabOrFallback(text, { rate, pitch, geminiText }, gen);
+  return speakViaToddlerLabOrFallback(text, { rate, pitch, geminiText, geminiStyle }, gen);
 }
 
 async function playBlendSequence(
@@ -39901,14 +40005,15 @@ async function presentMeetFindQuestion() {
         document.getElementById('meet-find-feedback').textContent = `That one says "${gObj.label}". Listen again!`;
         announce(`That block says ${gObj.label}. Try again.`);
         if (isExpressiveOrHybridPromptMode()) {
-          const pickedSound = getExpressiveSound(gId).replace(/[.!]+$/, '');
-          const targetSound = getExpressiveSound(targetId).replace(/[.!]+$/, '');
-          const pickedIpa = getGeminiIpaSound(gId);
-          const targetIpa = getGeminiIpaSound(targetId);
-          await speakPrompt(
-            `That block says ${pickedSound}. Listen for ${targetSound}.`,
-            { geminiText: `That block says ${pickedIpa}. Listen for ${targetIpa}.` }
-          );
+          await speakPrompt('That block says');
+          if (token !== sessionToken) return;
+          await playPhoneme(getPhonemeId(gId), { stretch: true });
+          if (token !== sessionToken) return;
+          await delay(140);
+          if (token !== sessionToken) return;
+          await speakPrompt('Listen for');
+          if (token !== sessionToken) return;
+          await playPhoneme(getPhonemeId(targetId), { stretch: true });
         } else {
           await playPhoneme(getPhonemeId(gId), { stretch: true });
         }
@@ -39933,9 +40038,9 @@ async function presentMeetFindQuestion() {
   await delay(180);
   if (token !== sessionToken) return;
   if (isExpressiveOrHybridPromptMode()) {
-    const targetSound = getExpressiveSound(targetId).replace(/[.!]+$/, '');
-    const targetIpa = getGeminiIpaSound(targetId);
-    await speakPrompt(`Can you find ${targetSound}?`, { geminiText: `Can you find ${targetIpa}?` });
+    await speakPrompt('Can you find');
+    if (token !== sessionToken) return;
+    await playPhoneme(getPhonemeId(targetId), { stretch: true });
   } else {
     await playPhoneme(getPhonemeId(targetId), { stretch: true });
   }
@@ -41214,24 +41319,18 @@ function wireGlobalEvents() {
     setMeetSubMode('find');
   });
 
-  document.getElementById('btn-meet-listen')?.addEventListener('click', () => {
+  document.getElementById('btn-meet-listen')?.addEventListener('click', async () => {
     unlock();
     stopAll();
+    const token = nextToken();
     const gId = meetState.graphemes[meetState.exploreIndex];
     if (!gId) return;
-    if (isExpressiveOrHybridPromptMode()) {
-      const gObj = getGraphemeObj(gId);
-      const sound = getExpressiveSound(gId).replace(/[.!]+$/, '');
-      const ipaSound = getGeminiIpaSound(gId);
-      const phrase = meetState.currentSampleWord
-        ? `${sound}, as in ${meetState.currentSampleWord}.`
-        : `${sound}. ${gObj.cue || ''}`.trim();
-      const geminiPhrase = meetState.currentSampleWord
-        ? `${ipaSound}, as in ${meetState.currentSampleWord}.`
-        : `${ipaSound}. ${gObj.cue || ''}`.trim();
-      speakPrompt(phrase, { geminiText: geminiPhrase });
-    } else {
-      playPhoneme(getPhonemeId(gId), { stretch: true });
+    await playPhoneme(getPhonemeId(gId), { stretch: true });
+    if (token !== sessionToken) return;
+    if (isExpressiveOrHybridPromptMode() && meetState.currentSampleWord) {
+      await delay(120);
+      if (token !== sessionToken) return;
+      await speakPrompt(`as in ${meetState.currentSampleWord}.`);
     }
   });
 
@@ -41255,17 +41354,18 @@ function wireGlobalEvents() {
     }
   });
 
-  document.getElementById('btn-meet-find-replay')?.addEventListener('click', () => {
+  document.getElementById('btn-meet-find-replay')?.addEventListener('click', async () => {
     unlock();
     stopAll();
+    const token = nextToken();
     const targetId = meetState.findQueue[meetState.findIndex];
     if (!targetId) return;
     if (isExpressiveOrHybridPromptMode()) {
-      const targetSound = getExpressiveSound(targetId).replace(/[.!]+$/, '');
-      const targetIpa = getGeminiIpaSound(targetId);
-      speakPrompt(`Can you find ${targetSound}?`, { geminiText: `Can you find ${targetIpa}?` });
+      await speakPrompt('Can you find');
+      if (token !== sessionToken) return;
+      await playPhoneme(getPhonemeId(targetId), { stretch: true });
     } else {
-      playPhoneme(getPhonemeId(targetId), { stretch: true });
+      await playPhoneme(getPhonemeId(targetId), { stretch: true });
     }
   });
 
