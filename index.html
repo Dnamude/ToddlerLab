@@ -8780,6 +8780,60 @@ const geminiTTS = {
         return `${model}:${voice}:s2:${cleanText}:${(h >>> 0).toString(36)}`;
     },
 
+    trimAudioSilence(ctx, audioBuf) {
+        try {
+            if (!ctx || !audioBuf || audioBuf.length < 2400) return audioBuf;
+            const sr = audioBuf.sampleRate;
+            const len = audioBuf.length;
+            const ch0 = audioBuf.getChannelData(0);
+            const thresh = 0.005; // -46dB: keeps quiet f/th/h air while stripping dead padding
+            let first = 0;
+            while (first < len && Math.abs(ch0[first]) < thresh) first++;
+            if (first >= len) return audioBuf;
+            let last = len - 1;
+            while (last > first && Math.abs(ch0[last]) < thresh) last--;
+
+            const padLead = Math.floor(sr * 0.015);
+            const padTail = Math.floor(sr * 0.045);
+            const start = Math.max(0, first - padLead);
+            const end = Math.min(len, last + 1 + padTail);
+            const newLen = end - start;
+            if (newLen < Math.floor(sr * 0.08) || (len - newLen) < Math.floor(sr * 0.07)) {
+                return audioBuf;
+            }
+
+            const trimmed = ctx.createBuffer(audioBuf.numberOfChannels, newLen, sr);
+            const fadeSamples = Math.min(Math.floor(sr * 0.005), Math.floor(newLen / 4));
+            for (let c = 0; c < audioBuf.numberOfChannels; c++) {
+                const src = audioBuf.getChannelData(c);
+                const dst = trimmed.getChannelData(c);
+                dst.set(src.subarray(start, end));
+                if (start > 0 && fadeSamples > 0) {
+                    for (let i = 0; i < fadeSamples; i++) dst[i] *= i / fadeSamples;
+                }
+                if (end < len && fadeSamples > 0) {
+                    for (let i = 0; i < fadeSamples; i++) dst[newLen - 1 - i] *= i / fadeSamples;
+                }
+            }
+            return trimmed;
+        } catch (e) {
+            return audioBuf;
+        }
+    },
+
+    prefetch(text, fallbackText = null, style = null) {
+        const key = getApiKey();
+        if (!key || this.isCoolingDown()) return;
+        const cleanText = cleanSpokenText(text);
+        if (!cleanText) return;
+        const model = getTtsModel();
+        const voice = getTtsVoice();
+        const styleClean = (typeof style === 'string' && style.trim() && /^gemini-3\.8/i.test(model)) ? style.trim() : null;
+        const cacheKey = this.buildCacheKey(model, voice, cleanText, styleClean);
+        if (this.decodedCache.has(cacheKey) || this.inFlight.has(cacheKey)) return;
+        this.fetchAudio(cleanText, model, voice, key, fallbackText, styleClean).catch(() => {});
+    },
+
     async fetchAudio(text, model = getTtsModel(), voice = getTtsVoice(), customKey = null, fallbackText = null, style = null) {
         const key = customKey || getApiKey();
         if (!key) throw new Error("No API key available");
@@ -8802,7 +8856,7 @@ const geminiTTS = {
             this.memCache.set(cacheKey, dbCached);
             if (soundFX.ctx && !this.decodedCache.has(cacheKey)) {
                 soundFX.ctx.decodeAudioData(dbCached.slice(0))
-                    .then(ab => this.decodedCache.set(cacheKey, ab))
+                    .then(ab => this.decodedCache.set(cacheKey, this.trimAudioSilence(soundFX.ctx, ab)))
                     .catch(() => {});
             }
             return dbCached;
@@ -8950,10 +9004,10 @@ const geminiTTS = {
                     await ttsDB.set(cacheKey, wavBuffer);
                     this.knownDbKeys.add(cacheKey);
 
-                    // Pre-decode into AudioBuffer
+                    // Pre-decode into AudioBuffer (with leading/trailing silence trimmed for snappy playback)
                     if (soundFX.ctx) {
                         soundFX.ctx.decodeAudioData(wavBuffer.slice(0))
-                            .then(ab => this.decodedCache.set(cacheKey, ab))
+                            .then(ab => this.decodedCache.set(cacheKey, this.trimAudioSilence(soundFX.ctx, ab)))
                             .catch(() => {});
                     }
 
@@ -9072,7 +9126,7 @@ const geminiTTS = {
 
             let audioBuf = this.decodedCache.get(cacheKey);
             if (!audioBuf) {
-                audioBuf = await soundFX.ctx.decodeAudioData(wavBuf.slice(0));
+                audioBuf = this.trimAudioSilence(soundFX.ctx, await soundFX.ctx.decodeAudioData(wavBuf.slice(0)));
                 this.decodedCache.set(cacheKey, audioBuf);
             }
             await playAudioBuffer(audioBuf);
@@ -33086,7 +33140,13 @@ function getWarmupPhrases() {
     add(phrase);
   }
   for (const entry of WORD_BANK) {
-    if (entry && entry.word) add(entry.word);
+    if (entry && entry.word) {
+      if (entry.substage === 'red-1') {
+        add(`Let's spell ${entry.word}!`);
+        add(`${entry.word}! You spelled ${entry.word}! Word magic!`);
+      }
+      add(entry.word);
+    }
   }
   return out;
 }
@@ -38802,6 +38862,27 @@ function speakPrompt(text, { rate = 0.95, pitch = 1.06, geminiText = null, gemin
   return speakViaToddlerLabOrFallback(text, { rate, pitch, geminiText, geminiStyle }, gen);
 }
 
+function prefetchPrompt(text, { geminiText = null, geminiStyle = null } = {}) {
+  if (muted || !isVoiceEnabled() || !text) return;
+  const tlh = getTLH();
+  if (tlh && tlh.geminiTTS && typeof tlh.geminiTTS.prefetch === 'function') {
+    const t = geminiText ? String(geminiText) : String(text);
+    const fb = String(text);
+    tlh.geminiTTS.prefetch(t, fb, geminiStyle ? String(geminiStyle) : null);
+  }
+}
+
+function prefetchPhoneme(phonemeId) {
+  if (muted || !isVoiceEnabled()) return;
+  if (phonemeMode !== 'expressive' && phonemeMode !== 'tts') return;
+  const spec = PHONEME_SPECS[phonemeId];
+  if (!spec) return;
+  prefetchPrompt(spec.expressiveScript || spec.ttsScript, {
+    geminiText: spec.geminiIpa || null,
+    geminiStyle: spec.geminiStyle || null,
+  });
+}
+
 async function playBlendSequence(
   phonemeIds,
   wholeWord = null,
@@ -38821,32 +38902,24 @@ async function playBlendSequence(
 
   if ((phonemeMode === 'expressive' || phonemeMode === 'tts') && isVoiceEnabled()) {
     if (!stretchedOnly) {
-      const expressiveGap = Math.min(gapMs, 180);
+      const expressiveGap = Math.min(gapMs, 110);
       for (let i = 0; i < phonemeIds.length; i++) {
         if (gen !== playbackGen) return;
         onIndex(i);
         await playPhoneme(phonemeIds[i], { stretch: false });
         if (gen !== playbackGen) return;
         if (i < phonemeIds.length - 1 && expressiveGap > 0) {
-          await waitCancelable(muted ? Math.min(expressiveGap, 120) : expressiveGap, gen);
+          await waitCancelable(muted ? Math.min(expressiveGap, 60) : expressiveGap, gen);
         }
       }
-      if (gen !== playbackGen) return;
-      await waitCancelable(muted ? 100 : 180, gen);
       if (gen !== playbackGen) return;
 
       onSweep();
       playSparkle();
-      for (let i = 0; i < phonemeIds.length; i++) {
-        if (gen !== playbackGen) return;
-        onIndex(i);
-        await waitCancelable(160, gen);
-      }
+      await waitCancelable(muted ? 30 : 45, gen);
       if (gen !== playbackGen) return;
 
       if (speakWhole && wholeWord) {
-        await waitCancelable(muted ? 80 : 140, gen);
-        if (gen !== playbackGen) return;
         onWord(wholeWord);
         const spokenWord = String(wholeWord).endsWith('!') ? wholeWord : `${wholeWord}!`;
         await speakWord(spokenWord);
@@ -39121,6 +39194,8 @@ return {
   playPhoneme,
   speakWord,
   speakPrompt,
+  prefetchPrompt,
+  prefetchPhoneme,
   playBlendSequence,
   playPop,
   playRemove,
@@ -39183,6 +39258,8 @@ const {
   playPhoneme,
   speakWord,
   speakPrompt,
+  prefetchPrompt,
+  prefetchPhoneme,
   playBlendSequence,
   playPop,
   playRemove,
@@ -39805,6 +39882,21 @@ function renderHome() {
       pillsEl.appendChild(btn);
     });
   }
+  prefetchSubstageSpellPrompts();
+}
+
+function prefetchSubstageSpellPrompts() {
+  try {
+    const rawWords = getWordsForSubstage(state.currentSubstage, { includePrior: false });
+    const fallbackWords = rawWords.length ? rawWords : getWordsForSubstage(state.currentSubstage, { includePrior: true });
+    const entries = fallbackWords.map(normalizeWordEntry).filter(Boolean);
+    const ordered = orderByLeitner(entries, (w) => w.word, 'words').slice(0, 2);
+    ordered.forEach((entry) => {
+      if (!entry || !entry.word) return;
+      prefetchPrompt(`Let's spell ${entry.word}!`);
+      prefetchPrompt(`${entry.word}! You spelled ${entry.word}! Word magic!`);
+    });
+  } catch {}
 }
 
 /* ==========================================================================
@@ -40092,11 +40184,22 @@ function buildSpellQueue() {
   return ordered.slice(0, Math.min(5, ordered.length));
 }
 
+function prefetchSpellWordAudio(entry) {
+  if (!entry || !entry.word) return;
+  prefetchPrompt(`${entry.word}! You spelled ${entry.word}! Word magic!`);
+  if (Array.isArray(entry.phonemes)) {
+    entry.phonemes.forEach((pId) => prefetchPhoneme(pId));
+  }
+}
+
 function startSpellMode() {
   updateBandChip('spell-band-badge');
   renderSubstageDots('spell-substage-dots', () => startSpellMode());
   spellState.queue = buildSpellQueue();
   spellState.index = 0;
+  if (spellState.queue[0]) {
+    prefetchPrompt(`Let's spell ${spellState.queue[0].word}!`);
+  }
   presentSpellWord();
 }
 
@@ -40113,6 +40216,14 @@ async function presentSpellWord() {
   spellState.placed = [];
   spellState.misses = 0;
   spellState.locked = false;
+
+  // Proactively warm up current celebration + phonemes and next word prompt while child looks & taps
+  prefetchSpellWordAudio(entry);
+  const nextEntry = spellState.queue[spellState.index + 1];
+  if (nextEntry && nextEntry.word) {
+    prefetchPrompt(`Let's spell ${nextEntry.word}!`);
+    prefetchSpellWordAudio(nextEntry);
+  }
 
   renderProgressDots('spell-round-progress', spellState.queue.length, spellState.index);
 
@@ -40133,7 +40244,7 @@ async function presentSpellWord() {
   renderSpellStones(false);
   renderSpellTray();
 
-  await delay(220);
+  await delay(30);
   if (token === sessionToken) {
     if (isExpressiveOrHybridPromptMode()) {
       await speakPrompt(`Let's spell ${entry.word}!`);
@@ -40227,10 +40338,11 @@ async function handleSpellTrayTap(gId, blockEl) {
     document.getElementById('btn-spell-undo').disabled = spellState.locked || spellState.placed.length === 0;
     document.getElementById('spell-feedback').textContent = '';
 
-    await playPhoneme(getPhonemeId(gId), { stretch: true });
+    const isFinalBlock = spellState.placed.length === targetGraphemes.length;
+    await playPhoneme(getPhonemeId(gId), { stretch: !isFinalBlock });
     if (token !== sessionToken) return;
 
-    if (spellState.placed.length === targetGraphemes.length) {
+    if (isFinalBlock) {
       await celebrateSpellSuccess(token);
     }
   } else {
@@ -40267,12 +40379,15 @@ async function celebrateSpellSuccess(token) {
 
   const stonesEl = document.getElementById('spell-stones');
   const placedBlocks = Array.from(stonesEl.querySelectorAll('.ab-block'));
+  const word = spellState.entry.word;
+  const celebrationLine = `${word}! You spelled ${word}! Word magic!`;
+  prefetchPrompt(celebrationLine);
 
-  await delay(250);
+  await delay(40);
   if (token !== sessionToken) return;
 
-  await playBlendSequence(spellState.entry.phonemes, spellState.entry.word, {
-    gapMs: 140,
+  await playBlendSequence(spellState.entry.phonemes, word, {
+    gapMs: 65,
     speakWhole: false,
     onIndex: (idx) => {
       placedBlocks.forEach((el, i) => setBlockState(el, i === idx ? 'active' : 'idle'));
@@ -40287,24 +40402,24 @@ async function celebrateSpellSuccess(token) {
 
   document.getElementById('spell-magic-burst').hidden = false;
   document.getElementById('spell-sky-art').classList.add('is-celebrating');
-  document.getElementById('spell-word-text').textContent = spellState.entry.word;
+  document.getElementById('spell-word-text').textContent = word;
   document.getElementById('spell-word-banner').hidden = false;
-  document.getElementById('spell-feedback').textContent = `Word Magic! You spelled "${spellState.entry.word}"!`;
+  document.getElementById('spell-feedback').textContent = `${word}! You spelled "${word}"! Word Magic!`;
   updateGuideText('spell-guide-text', 'Word Magic! Tap Next Word to spell another!');
-  announce(`Word Magic! You spelled ${spellState.entry.word}!`);
+  announce(celebrationLine);
 
-  if (!state.spelledWords.includes(spellState.entry.word)) {
-    state.spelledWords.push(spellState.entry.word);
+  if (!state.spelledWords.includes(word)) {
+    state.spelledWords.push(word);
   }
-  if (!state.discoveredWords.includes(spellState.entry.word)) {
-    state.discoveredWords.push(spellState.entry.word);
+  if (!state.discoveredWords.includes(word)) {
+    state.discoveredWords.push(word);
   }
-  recordLeitner('words', spellState.entry.word, spellState.misses === 0);
+  recordLeitner('words', word, spellState.misses === 0);
   awardStar(state.currentBand);
   triggerConfetti();
 
   playWordMagic();
-  await speakPrompt(`Word magic! You spelled ${spellState.entry.word}!`);
+  await speakPrompt(celebrationLine);
   if (token === sessionToken) playStarEarned();
 }
 
@@ -40621,7 +40736,7 @@ async function handleReadChoicePick(choice, btn) {
     triggerConfetti();
 
     playWordMagic();
-    await speakPrompt(`Word magic! You read ${readState.entry.word}!`);
+    await speakPrompt(`${readState.entry.word}! You read ${readState.entry.word}! Word magic!`);
     if (token === sessionToken) playStarEarned();
   } else {
     readState.misses += 1;
@@ -40915,7 +41030,7 @@ async function runSandboxMagic() {
     triggerConfetti();
 
     playWordMagic();
-    await speakPrompt(`Word magic! ${word}!`);
+    await speakPrompt(`${word}! Word magic!`);
     if (isNew && token === sessionToken) {
       playStarEarned();
     }
@@ -40945,7 +41060,7 @@ async function runSandboxMagic() {
     document.getElementById('sandbox-magic-burst').hidden = false;
     announce(`Sparkly real word: ${word}!`);
     playSparkle();
-    await speakPrompt(`Word magic! ${word}!`);
+    await speakPrompt(`${word}! Word magic!`);
   } else {
     // Nonword -> sound out -> comic pause -> playful fizzle, keep blocks on meadow!
     await playBlendSequence(phonemeIds, '', {
