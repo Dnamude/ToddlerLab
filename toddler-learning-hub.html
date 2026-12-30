@@ -40094,18 +40094,12 @@ async function presentMeetFindQuestion() {
         meetState.findMisses += 1;
         playGentleNudge();
         setBlockState(blockEl, 'fizzle');
-        document.getElementById('meet-find-feedback').textContent = `That one says "${gObj.label}". Listen again!`;
+        document.getElementById('meet-find-feedback').textContent = `That one says "${gObj.label}". Try another block!`;
         announce(`That block says ${gObj.label}. Try again.`);
         if (isExpressiveOrHybridPromptMode()) {
           await speakPrompt('That block says');
           if (token !== sessionToken) return;
           await playPhoneme(getPhonemeId(gId), { stretch: true });
-          if (token !== sessionToken) return;
-          await delay(140);
-          if (token !== sessionToken) return;
-          await speakPrompt('Listen for');
-          if (token !== sessionToken) return;
-          await playPhoneme(getPhonemeId(targetId), { stretch: true });
         } else {
           await playPhoneme(getPhonemeId(gId), { stretch: true });
         }
@@ -40114,12 +40108,6 @@ async function presentMeetFindQuestion() {
 
         if (meetState.findMisses >= 2 && elementsById[targetId]) {
           setBlockState(elementsById[targetId], 'glow-hint');
-          if (!isExpressiveOrHybridPromptMode()) {
-            await delay(250);
-            if (token === sessionToken) {
-              await playPhoneme(getPhonemeId(targetId), { stretch: true });
-            }
-          }
         }
       }
     });
@@ -40350,24 +40338,16 @@ async function handleSpellTrayTap(gId, blockEl) {
     playGentleNudge();
     setBlockState(blockEl, 'fizzle');
     const gObj = getGraphemeObj(gId);
-    document.getElementById('spell-feedback').textContent = `That block says "${gObj.label}". Listen for the next sound!`;
-    announce(`That block says ${gObj.label}. Try another sound.`);
+    document.getElementById('spell-feedback').textContent = `That block says "${gObj.label}". Try another block!`;
+    announce(`That block says ${gObj.label}. Try another block.`);
 
     await playPhoneme(getPhonemeId(gId), { stretch: true });
     if (token !== sessionToken) return;
     setBlockState(blockEl, 'idle');
 
-    if (spellState.misses === 2) {
-      await delay(220);
-      if (token !== sessionToken) return;
-      await playPhoneme(getPhonemeId(neededId), { stretch: true });
-    } else if (spellState.misses >= 3 && state.settings.gentleSpellHints) {
+    if (spellState.misses >= 2 && state.settings.gentleSpellHints) {
       const match = spellState.trayElements.find((item) => item.gId === neededId);
       if (match) setBlockState(match.el, 'glow-hint');
-      await delay(200);
-      if (token === sessionToken) {
-        await playPhoneme(getPhonemeId(neededId), { stretch: true });
-      }
     }
   }
 }
